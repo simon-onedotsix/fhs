@@ -27,7 +27,7 @@ export function MeetBlock({ bg }) {
 	return (
 		<section className={c('section', bg)} aria-labelledby="meet-h" id="meet">
 			<div className={c('wrap')}>
-				<div className={c('head')}><h2 className={c('ruled')} id="meet-h">Who should you meet?</h2><p>Tell us your brief. We shortlist the companies worth your time and plan both days around them.</p></div>
+				<div className={c('head')}><h2 className={c('ruled')} id="meet-h">Let’s build your network together</h2><p>Tell us your brief. We shortlist the companies worth your time and plan both days around them.</p></div>
 				<MeetWidget page={MEET_PATH} />
 				<p style={{ margin: '24px auto 0', maxWidth: 'none', textAlign: 'center' }}><a className={c('link')} href={`${MEET_PATH}?flow=profile`}>Or start from your role and company</a></p>
 			</div>

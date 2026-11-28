@@ -15,7 +15,8 @@ export default function WhoToMeet() {
 			head={<meta name="robots" content="noindex" />}>
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
-					<h1 id="hero-h">Who should you <span className={c('accent')}>meet?</span></h1>
+					{/* two lines at every width (display type sets on fewer lines: shrink, never add a line); "network together" is ~7.75x the size */}
+					<h1 id="hero-h" style={{ fontSize: 'clamp(40px, 6.4vw, 84px)' }}>Let’s build your<br /> <span className={c('accent')}>network</span> together</h1>
 					<p className={c('lede')}>{profile
 						? 'Tell us your role and company. We suggest who to meet, you check it, and we send your plan for both days.'
 						: 'Tell us your brief. We shortlist the companies worth your time and plan both days around them.'}</p>
