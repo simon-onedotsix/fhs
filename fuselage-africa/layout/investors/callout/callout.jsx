@@ -16,8 +16,7 @@ export const Callout = () => {
                 </div>
 
                 <div className="container formatted">
-                    <p>By positioning FHS Africa in Africa&apos;s most dynamic markets, we offer investors a well-rounded view of the continent&apos;s hospitality potential. FHS Africa is where global capital meets African opportunity, and by alternating between these leading cities i.e., South Africa & Kenya, the forum provides diverse experiences, deeper regional insights, and exposure to different investment landscapes. In its last edition, FHS Africa generated an impressive <strong>$365 million in business opportunities</strong> and deal volume, as reported by JLL - solidifying its role as a catalyst for transformative investments across Africa.</p>
-                    <p>For investors looking to capitalise on Africa&apos;s transformative growth, FHS Africa stands as the essential destination for understanding, connecting with, and ultimately investing in one of the world&apos;s most exciting hospitality markets.</p>
+                    <p>FHS Africa is where global capital meets African opportunity. In 2026, investors made up 19% of the room, representing USD 59.8 billion in assets under management, and JLL reported USD 594 million in business opportunities. In 2027 the forum comes to Kampala, Uganda, on 28-29 April, with an Investment Council, an Executive Investor Breakfast and Project Showcase, and hosted meetings that put investors in front of the right partners</p>
                 </div>
 
             </div>

@@ -26,12 +26,8 @@ export const PageHeader = () => {
             </div>
 
             <div className={CSS.hero}>
-                <Image src={`/assets/img/africa/investors/investor-hero.jpg`} layout={`fill`} alt="" priority />
+                <Image src={`/assets/img/africa/investors/investor-hero-2027.jpg`} layout={`fill`} alt="" priority />
             </div>
-            
-            <section className={CSS.graphic}>
-                <Image src={`/assets/img/africa/homepage/brand-pattern-horizontal.jpg`} layout={`fill`} width={1920} height={1000} alt="" priority />
-            </section>
 
         </section>
     )

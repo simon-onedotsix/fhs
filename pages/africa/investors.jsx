@@ -44,7 +44,7 @@ export default function Investors ({ articles, speakers }) {
             <section className="block bg-dark">
                 <div className="container maxw-40 columns-2 gap-sm mx-auto">
                     <InvestorImpact figure={100} unit={"+"} label={"Investors"} />
-                    <InvestorImpact prefix={'$'} figure={59.8} decimals={1} unit={'B'} label={"AUM"} />
+                    <InvestorImpact prefix={'$'} figure={59.8} decimals={1} unit={'Bn'} label={"AUM"} />
                 </div>
                 <div className="container center">
                     <Pop inline><ArrowButton href={`/africa/sample-attendee-list-download`} theme={{ arrow: `var(--primary)`, border: `var(--primary)`, label: `white`}}>Access Attendee List</ArrowButton></Pop>
