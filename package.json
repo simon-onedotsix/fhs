@@ -10,7 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@apollo/client": "^3.6.6",
+    "@apollo/client": "^4.3.8",
     "@hubspot/api-client": "^11.1.0",
     "@splidejs/react-splide": "^0.7.7",
     "@studio-freight/lenis": "^1.0.29",
@@ -31,7 +31,7 @@
     "motion-plus": "https://api.motion.dev/registry.tgz?package=motion-plus&version=2.6.1&token=6ccee797b95a6e1fe024bfdb6622b843482745837e7c089ba58065777af8fcac",
     "next": "12.1.6",
     "next-hubspot": "^2.0.0",
-    "next-intl": "^4.0.2",
+    "next-intl": "4.1.0",
     "next-sitemap": "^4.2.3",
     "next-themes": "^0.2.1",
     "prop-types": "^15.8.1",
@@ -43,6 +43,7 @@
     "react-scroll-parallax": "^3.2.0",
     "react-smart-ticker": "^1.6.3",
     "react-social-media-embed": "^2.5.17",
+    "rxjs": "^7.8.2",
     "simplebar-react": "^2.4.1",
     "swiper": "^8.2.2",
     "swr": "^2.2.4",

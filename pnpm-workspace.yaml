@@ -1,0 +1,6 @@
+allowBuilds:
+  core-js: set this to true or false
+  swiper: set this to true or false
+# next-intl 4.1.0 alone still resolves use-intl to the newest 4.x, whose intl-messageformat 12 Next 12 cannot compile
+overrides:
+  use-intl: 4.1.0
