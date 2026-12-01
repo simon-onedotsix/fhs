@@ -56,10 +56,6 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="season-title">Six summits, <br>four continents</h2><p class="shead__intro">One platform across the Middle East, Africa, Europe and Latin America. Every summit has its own site, programme and team.</p>
 </div>
   <ul class="wrap summits" role="list">
-    <li data-ends="2026-11-11"><a class="summits__item" href="/egypt">
-      <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Cairo</span><span class="summits__date">10–11 November 2026</span>
-      <span class="summits__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
     <li data-ends="2027-02-24"><a class="summits__item" href="/living">
       <img src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Paris</span><span class="summits__date">23–24 February 2027</span>
@@ -80,6 +76,10 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Ras Al Khaimah</span><span class="summits__date">November 2027</span>
       <span class="summits__go">Visit FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
+    <li data-ends="2027-12-31"><a class="summits__item" href="/egypt">
+      <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
+      <span class="summits__city">Cairo</span><span class="summits__date">2027</span>
+      <span class="summits__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
   </ul>
 </section>
 

@@ -28,8 +28,8 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <div class="hero__stage" data-stage>
     <video class="hero__film" data-film muted playsinline loop preload="none" aria-hidden="true"
            poster="/corporate/assets/img/film/poster.webp">
-      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-1080.mp4" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-720.mp4" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-540.mp4" type="video/mp4">
-      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-1080.webm" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-720.webm" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v1/fhs-film-540.webm" type="video/webm">
+      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-1080.mp4" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-720.mp4" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-540.mp4" type="video/mp4">
+      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-1080.webm" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-720.webm" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-540.webm" type="video/webm">
     </video>
 
     <div class="hero__veil" data-veil aria-hidden="true"></div>
@@ -59,12 +59,9 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 
     <nav class="hero__bar" aria-label="The 2026–27 season" data-bar>
       <ol class="bar">
-        <li data-ends="2026-11-11" style="--ev:#F5812C"><a class="bar__item is-next" href="/egypt">
-          <img class="bar__logo bar__logo--egypt" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200">
-          <span class="bar__city">Cairo<span class="bar__flag">Next</span></span><time datetime="2026-11-10">10–11 November 2026</time></a></li>
-        <li data-ends="2027-02-24" style="--ev:#9F007E"><a class="bar__item" href="/living">
+        <li data-ends="2027-02-24" style="--ev:#9F007E"><a class="bar__item is-next" href="/living">
           <img class="bar__logo bar__logo--living" src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200">
-          <span class="bar__city">Paris</span><time datetime="2027-02-23">23–24 February 2027</time></a></li>
+          <span class="bar__city">Paris<span class="bar__flag">Next</span></span><time datetime="2027-02-23">23–24 February 2027</time></a></li>
         <li data-ends="2027-03-16" style="--ev:#C89868"><a class="bar__item" href="https://brahic.com/">
           <img class="bar__logo bar__logo--brahic" src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200">
           <span class="bar__city">Rio de Janeiro</span><time datetime="2027-03-15">15–16 March 2027</time></a></li>
@@ -77,6 +74,9 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
         <li data-ends="2027-11-30" style="--ev:#EF3340"><a class="bar__item" href="/world">
           <img class="bar__logo bar__logo--world" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200">
           <span class="bar__city">Ras Al Khaimah</span><time datetime="2027-11">November 2027</time></a></li>
+        <li data-ends="2027-12-31" style="--ev:#F5812C"><a class="bar__item" href="/egypt">
+          <img class="bar__logo bar__logo--egypt" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200">
+          <span class="bar__city">Cairo</span><time datetime="2027">2027</time></a></li>
       </ol>
     </nav>
 
@@ -96,20 +96,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   </div>
   <div class="wrap season__body">
     <ol class="index" data-index>
-      <li class="index__item is-active" data-ends="2026-11-11" data-photo="cairo" style="--ev:#F5812C">
-        <a class="index__link" href="/egypt">
-          <span class="index__city">Cairo</span>
-          <span class="index__meta">
-            <img class="index__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
-            <time datetime="2026-11-10">10–11 November 2026</time>
-            <span class="index__venue">Sofitel Downtown Cairo Nile</span>
-          </span>
-          <span class="index__note">First edition. FHS Living day on 11 November.</span>
-          <span class="index__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
-        </a>
-        <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/cairo-1.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-1.jpg" alt="Five panellists in conversation on an open-air stage in Cairo, the FHS Egypt panel screen behind them" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/cairo-2.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-2.jpg" alt="Two women in conversation with drinks at the FHS Egypt launch reception terrace in Cairo" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/cairo-3.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-3.jpg" alt="Guests seated on an open-air terrace in Cairo watching a presentation at the FHS Egypt launch reception" loading="lazy" width="900" height="600"></picture></div>
-      </li>
-      <li class="index__item" data-ends="2027-02-24" data-photo="paris" style="--ev:#9F007E">
+      <li class="index__item is-active" data-ends="2027-02-24" data-photo="paris" style="--ev:#9F007E">
         <a class="index__link" href="/living">
           <span class="index__city">Paris</span>
           <span class="index__meta">
@@ -173,6 +160,18 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
           <span class="index__go">Visit FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/rak-1.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-1.jpg" alt="Four panellists on the FHS World Summit Stage in front of an audience" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/rak-2.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-2.jpg" alt="A group of delegates laughing and posing together at an FHS World evening networking event" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/rak-3.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-3.jpg" alt="Delegates walking through the warm-lit Madinat Jumeirah arcade at FHS World" loading="lazy" width="900" height="600"></picture></div>
+      </li>
+      <li class="index__item" data-ends="2027-12-31" data-photo="cairo" style="--ev:#F5812C">
+        <a class="index__link" href="/egypt">
+          <span class="index__city">Cairo</span>
+          <span class="index__meta">
+            <img class="index__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
+            <time datetime="2027">2027</time>
+          </span>
+          <span class="index__note">Dates and venue to be announced.</span>
+          <span class="index__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+        </a>
+        <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/cairo-1.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-1.jpg" alt="Five panellists in conversation on an open-air stage in Cairo, the FHS Egypt panel screen behind them" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/cairo-2.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-2.jpg" alt="Two women in conversation with drinks at the FHS Egypt launch reception terrace in Cairo" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/cairo-3.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-3.jpg" alt="Guests seated on an open-air terrace in Cairo watching a presentation at the FHS Egypt launch reception" loading="lazy" width="900" height="600"></picture></div>
       </li>
     </ol>
     <div class="season__view" aria-hidden="true" data-view>

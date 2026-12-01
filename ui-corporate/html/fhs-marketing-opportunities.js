@@ -51,12 +51,6 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="summits-title">Choose your <br>summit</h2><p class="shead__intro">Each summit has its own programme, audience and partnership team. Start with the market you want to reach.</p>
 </div>
   <ol class="wrap psum__list">
-    <li data-ends="2026-11-11"><a class="psum__row" href="/egypt/why-partner">
-      <img class="psum__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
-      <span class="psum__city">Cairo</span>
-      <time class="psum__date">10–11 November 2026</time>
-      <span class="psum__go">Partner with FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
-    </a></li>
     <li data-ends="2027-02-24"><a class="psum__row" href="/living/partners">
       <img class="psum__logo" src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy">
       <span class="psum__city">Paris</span>
@@ -86,6 +80,12 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <span class="psum__city">Ras Al Khaimah</span>
       <time class="psum__date">November 2027</time>
       <span class="psum__go">Partner with FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+    </a></li>
+    <li data-ends="2027-12-31"><a class="psum__row" href="/egypt/why-partner">
+      <img class="psum__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
+      <span class="psum__city">Cairo</span>
+      <time class="psum__date">2027</time>
+      <span class="psum__go">Partner with FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
   </ol>
 </section>

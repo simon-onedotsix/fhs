@@ -45,7 +45,7 @@ export function CorporatePage({ path, title, description, css = [], js = [], htm
 				<meta property="og:image" content={`${SITE}${ASSETS}/assets/img/room/plenary.jpg`} />
 				<meta name="twitter:card" content="summary_large_image" />
 				<meta name="theme-color" content="#3D1A51" />
-				<link rel="icon" href={`${ASSETS}/assets/logos/fhs-mark-reversa.svg`} type="image/svg+xml" />
+				<link rel="icon" href={`${ASSETS}/assets/logos/fhs-favicon.svg`} type="image/svg+xml" />
 				{/* Neue Haas Grotesk Display, the brand font, from The Bench's Adobe Fonts web kit (Adobe hosts the files
 				    under its licence). In this kit Roman is weight 500 and Medium 600 */}
 				<link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />

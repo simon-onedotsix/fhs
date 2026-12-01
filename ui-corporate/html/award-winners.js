@@ -469,7 +469,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <section class="aw-close" aria-labelledby="close-aw">
   <div class="wrap aw-close__grid">
     <h2 class="h2" id="close-aw">The next <br>stage</h2>
-    <p class="aw-close__copy">The 2026–27 season opens in Cairo on 10 November 2026. <a class="link" href="/#season">See the six summits <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></a></p>
+    <p class="aw-close__copy">The 2026–27 season continues in Paris on 23 February 2027. <a class="link" href="/#season">See the six summits <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></a></p>
   </div>
 </section>
 

@@ -124,10 +124,6 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="summit-title">Summit <br>contacts</h2><p class="shead__intro">Registration, programme and partnership teams for each summit, on each summit’s own site.</p>
 </div>
   <ul class="wrap summits" role="list">
-    <li data-ends="2026-11-11"><a class="summits__item" href="/egypt/contact-us">
-      <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Cairo</span>
-      <span class="summits__go">Contact FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
     <li data-ends="2027-02-24"><a class="summits__item" href="/living/contact">
       <img src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Paris</span>
@@ -148,6 +144,10 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Ras Al Khaimah</span>
       <span class="summits__go">Contact FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
+    <li data-ends="2027-12-31"><a class="summits__item" href="/egypt/contact-us">
+      <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
+      <span class="summits__city">Cairo</span>
+      <span class="summits__go">Contact FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
   </ul>
 </section>
 

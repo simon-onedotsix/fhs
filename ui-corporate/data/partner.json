@@ -26,15 +26,6 @@
  ],
  "summits": [
   {
-   "name": "FHS Egypt",
-   "logo": "fhs-egypt.png",
-   "w": 392,
-   "city": "Cairo",
-   "date": "10–11 November 2026",
-   "url": "https://futurehospitality.com/egypt/why-partner",
-   "ends": "2026-11-11"
-  },
-  {
    "name": "FHS Living",
    "logo": "fhs-living.png",
    "w": 392,
@@ -78,6 +69,15 @@
    "date": "November 2027",
    "url": "https://futurehospitality.com/world/why-partner",
    "ends": "2027-11-30"
+  },
+  {
+   "name": "FHS Egypt",
+   "logo": "fhs-egypt.png",
+   "w": 392,
+   "city": "Cairo",
+   "date": "2027",
+   "url": "https://futurehospitality.com/egypt/why-partner",
+   "ends": "2027-12-31"
   }
  ],
  "options": [
