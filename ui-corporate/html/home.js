@@ -28,8 +28,8 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <div class="hero__stage" data-stage>
     <video class="hero__film" data-film muted playsinline loop preload="none" aria-hidden="true"
            poster="/corporate/assets/img/film/poster.webp">
-      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-1080.mp4" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-720.mp4" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-540.mp4" type="video/mp4">
-      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-1080.webm" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-720.webm" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v2/fhs-film-540.webm" type="video/webm">
+      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-1080.mp4" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-720.mp4" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-540.mp4" type="video/mp4">
+      <source data-src="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-1080.webm" data-src-mid="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-720.webm" data-src-small="https://pub-ec0bd70272c6486aa07ae79696c9dd89.r2.dev/corporate/film/v3/fhs-film-540.webm" type="video/webm">
     </video>
 
     <div class="hero__veil" data-veil aria-hidden="true"></div>
