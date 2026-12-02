@@ -721,6 +721,10 @@ export default function Page({ seomatic, partners }) {
                                 <p className={M.reasonTitle}>Delivery is under way</p>
                                 <p className={M.reasonText}>SAR 24bn is committed across the masterplan, with 13 hotels and 5,142 keys signed with Hilton, Marriott, IHG, Radisson and Archipelago.</p>
                             </li>
+                            <li>
+                                <p className={M.reasonTitle}>Open to all visitors</p>
+                                <p className={M.reasonText}>Non-Muslim visitors are welcome. The venue and programme sit outside the Haram area.</p>
+                            </li>
                         </ul>
                     </div>
                 </div>
