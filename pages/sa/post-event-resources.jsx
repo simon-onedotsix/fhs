@@ -64,10 +64,10 @@ export default function PostEvent ({ cmsEntryData }) {
     function formHandler ( e ) {
         e.preventDefault()
 
-        // SET HUBSPOT LIST ID BELOW
+        // the site's HubSpot list ID is set in pages/api/delegate-auth.js
         const reqBody = {
             email: emailInputRef.current.value,
-            hubspotListId: '3233'
+            site: 'sa'
         }
 
         fetch('/api/delegate-auth', {

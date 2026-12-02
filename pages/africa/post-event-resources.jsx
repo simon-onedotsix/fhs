@@ -62,10 +62,10 @@ export default function Page ({ seomatic, entry }) {
     function formHandler ( e ) {
         e.preventDefault()
 
-        // SET HUBSPOT LIST ID BELOW
+        // the site's HubSpot list ID is set in pages/api/delegate-auth.js
         const reqBody = {
             email: emailInputRef.current.value,
-            hubspotListId: '2875'
+            site: 'africa'
         }
 
         fetch('/api/delegate-auth', {
