@@ -1,20 +1,4 @@
-export default async (req, res) => {
-    if (req.query.token === null) {
-        return res.status(401).json({ message: 'No preview token' })
-    }
-    if (req.query.uri === null) {
-        return res.status(401).json({ message: 'No URI provided' })
-    }
-    res.setPreviewData(
-        {
-            token: req.query.token,
-            secret: req.query.secret,
-            xcraft: req.query['x-craft-live-preview']
-        },
-        {
-            maxAge: 60
-        }
-    )
-    res.redirect(`/`)
+import preview from '../../lib/preview'
 
-}
+// always the home page, whatever slug Craft sends
+export default (req, res) => preview(req, res, '/', '')
