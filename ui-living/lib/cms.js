@@ -158,10 +158,26 @@ export const loadPartners = loader('partners', async () => {
 // every partner once, with its tier in the singular ("Media Partner") and the slug of its page /living/partners/<slug>
 export const partnerList = ({ tiers }) => tiers.flatMap(t => t.items.map(x => ({ ...x, slug: x.slug || slugify(x.name), tier: t.tier.replace(/([^s])s$/, '$1') })))
 
-// Swapcard's profile text is the partner's own HTML: keep the text and its formatting, drop anything that could run
+// Swapcard's profile text is the partner's own HTML: keep the text and its formatting, drop anything that could run.
+// An allowlist: every tag is rebuilt from its name alone, so none of the partner's attributes survive except a link's
+// http(s)/mailto href, and any other < or > is escaped as text
+const KEEP = new Set(['p', 'br', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'a'])
+const esc = s => s.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+function cleanTag(t) {
+	const m = /^<(\/?)([a-z][a-z0-9]*)\b([^>]*)>$/i.exec(t)
+	const name = m && m[2].toLowerCase()
+	if (!KEEP.has(name)) return ''
+	if (m[1]) return name === 'br' ? '' : `</${name}>`
+	if (name !== 'a') return `<${name}>`
+	const href = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(m[3])
+	const url = href && (href[1] ?? href[2] ?? href[3]).trim()
+	return url && /^(https?:\/\/|mailto:)/i.test(url) ? `<a href="${esc(url)}" rel="nofollow noopener">` : '<a>'
+}
 function clean(html) {
-	return html.replace(/<(script|style|iframe|object|embed|form)\b[\s\S]*?<\/\1>/gi, '').replace(/<(script|iframe|object|embed|link|meta)\b[^>]*>/gi, '')
-		.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+	// split keeps each tag at an odd index (a < starts one only before a letter, /, ! or ?, as in browsers); the text
+	// between is escaped
+	return html.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '').split(/(<[a-z/!?][^>]*>)/i)
+		.map((t, i) => i % 2 ? cleanTag(t) : t.replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('')
 }
 
 // The Paris running order as the programme team keeps it in Swapcard (rules in ./programme.js)
