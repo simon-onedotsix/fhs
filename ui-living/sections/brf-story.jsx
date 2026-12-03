@@ -8,8 +8,8 @@ export function BrfStory({ brf, dubai, concl }) {
 	return (
 		<section className={c('section dark')} id="dubai" aria-labelledby="brf-h">
 			<div className={c('wrap')}>
-				<div className={c('head')}>
-					<h2 className={c('ruled')} id="brf-h">From Branded Residences Forum to FHS Living.</h2>
+				<div className={c('head head--name')}>
+					<div><h2 className={c('ruled')} id="brf-h">From Branded Residences Forum<br />to FHS Living.</h2></div>
 					<p>Four editions in Dubai, Bangkok and Riyadh since 2024. In August 2026 the forum became FHS Living, across nine asset classes.</p>
 				</div>
 				<ol className={c('brf')}>

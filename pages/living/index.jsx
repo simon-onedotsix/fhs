@@ -1,5 +1,6 @@
 import { LivingPage } from '../../ui-living/site/page'
 import { c } from '../../ui-living/lib/c'
+import { asOf } from '../../ui-living/lib/format'
 import { LayersHero, FILM_POSTER } from '../../ui-living/sections/layers-hero'
 import { Idea } from '../../ui-living/sections/idea'
 import { Classdex } from '../../ui-living/sections/classdex'
@@ -42,7 +43,7 @@ export default function Living(p) {
 				<div className={c('atlas__stage')}>
 					<div className={c('atlas__copy')}>
 						<h2 className={c('ruled')} id="ed-h">One conference. Four cities.</h2>
-						<p className={c('lede')} style={{ marginTop: 22 }}>A dedicated FHS Living programme inside Future Hospitality Summit events in Dubai, Cairo and Madinah, and a standalone Europe Edition in Paris.</p>
+						<p className={c('lede')} style={{ marginTop: 22 }}>A dedicated FHS Living programme inside Future Hospitality Summit events in Dubai, Cairo and Madinah, and a standalone edition in Paris.</p>
 					</div>
 					<MapLayer atlas={p.atlas} />
 				</div>
@@ -52,7 +53,7 @@ export default function Living(p) {
 			<BrfStory brf={p.brf} dubai={p.dubai} concl={p.concl} />
 			<AdvisorsWall advisors={p.advisors} bg="tint" />
 			{p.speakers.length > 0 && <SpeakerStrip people={p.speakers.slice(0, 10)} total={p.speakers.length} />}
-			<PartnerSection partners={p.partners} bg="tint" />
+			<PartnerSection partners={p.partners} bg="tint"><p className={c('note-line')}>As of {p.date}. More to be confirmed soon.</p></PartnerSection>
 			{p.cases.length > 0 && <CaseStrip cases={p.cases} />}
 			<PartnersReads report={p.dubai.report} />
 			<Closer />
@@ -66,6 +67,7 @@ export async function getStaticProps() {
 	return {
 		revalidate: REVALIDATE,
 		props: {
+			date: asOf(),
 			classes: facts.classes,
 			advisors: advisors.people,
 			speakers,

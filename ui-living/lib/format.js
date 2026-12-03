@@ -26,6 +26,8 @@ export function trange(a, b) {
 	return `${sa}–${sb}`
 }
 
+// "2 December 2026" in Paris time: the date a self-refreshing page was last drawn (Lyza, 30 Nov 2026: "As of [date]")
+export const asOf = (d = new Date()) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 export const money = n => '€' + n.toLocaleString('en-GB')
 
 const utc = iso => new Date(iso + 'T12:00:00Z')

@@ -53,6 +53,26 @@ export function noOrphans(rootEl) {
 	}
 }
 
+// A brand or event name, and a day-month date, never breaks across two lines (Ahmed, 3 Dec 2026; design principle 2a).
+// Text comes from our pages, Craft and Swapcard alike, so the rendered text is joined: no-break spaces inside the name, a
+// no-break hyphen in "Start-up", a word joiner after the en dash of "23–24 February". Longest names first.
+const NAMES = ['Future Hospitality Summit', 'Branded Residences Forum', 'Accor One Living', 'FHS Saudi Arabia', 'FHS Living',
+	'FHS World', 'FHS Africa', 'FHS Egypt', 'The Bench', 'Europe Edition', 'Start-up Den', 'Start Up Den']
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+const JOINS = [
+	...NAMES.map(n => [new RegExp(n.replace(/-/g, '[-‑]').replace(/ /g, '[  ]+'), 'g'), n.replace(/ /g, ' ').replace(/-/g, '‑')]),
+	[new RegExp(`\\b(\\d{1,2})(?:([–-])⁠?(\\d{1,2}))?[  ]+(${MONTHS})\\b`, 'g'), (m, a, d, b, mo) => `${a}${d ? d + '⁠' + b : ''} ${mo}`],
+]
+export function keepNames(rootEl) {
+	const tw = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT)
+	for (let n; (n = tw.nextNode());) {
+		if (n.parentElement?.closest('script, style, textarea, [contenteditable]')) continue
+		let t = n.data
+		for (const [re, to] of JOINS) t = t.replace(re, to)
+		if (t !== n.data) n.data = t
+	}
+}
+
 // The shell every FHS Living page shares: head tags, events bar, header, footer. `path` and `image` override the
 // canonical URL and share image for pages under a section (a case study page sits under page "case-studies").
 export function LivingPage({ page, path, image, title, description, head, children }) {
@@ -68,7 +88,7 @@ export function LivingPage({ page, path, image, title, description, head, childr
 		return () => { [html.backgroundColor, body.backgroundColor] = prev }
 	}, [])
 
-	useEffect(() => noOrphans(root.current), [])  // no single word alone on a last line (noOrphans, below)
+	useEffect(() => { keepNames(root.current); noOrphans(root.current) }, [])  // names on one line (keepNames), then no single word alone on a last line (noOrphans)
 
 	return (
 		<>

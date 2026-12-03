@@ -1225,3 +1225,15 @@
 .root .cmspeople__head { margin-bottom: 28px; }
 .root .cmspeople__head h3 { color: var(--purple); margin: 0 0 8px; }
 .root .cmspeople .actions { margin-top: 32px; }
+
+/* About: the nine asset classes as a list (Lyza, 30 Nov 2026), magenta facet bullets as in the running order */
+.root .classlist { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-template-columns: max-content max-content; justify-content: start; gap: 10px 32px; }
+.root .classlist li { font-size: var(--fs-body); line-height: 1.4; padding-left: 18px; position: relative; }
+.root .classlist li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 9px; background: var(--magenta); clip-path: var(--facet); }
+@media (max-width: 480px) { .root .classlist { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr; } }
+
+/* A heading that carries a long brand name (design principle 2a, 3 Dec 2026): the full width, and the type shrinks only
+   when "Branded Residences Forum" (12.5em wide, measured) would not fit the column, so the name never breaks */
+.root .head--name { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.root .head--name > div { container-type: inline-size; }
+.root .head--name h2 { font-size: min(var(--fs-h2), calc(100cqi / 12.8)); }

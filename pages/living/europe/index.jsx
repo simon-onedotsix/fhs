@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { LivingPage } from '../../../ui-living/site/page'
 import { c } from '../../../ui-living/lib/c'
 import { FitTitle } from '../../../ui-living/sections/fit'
-import { img } from '../../../ui-living/lib/format'
+import { img, asOf } from '../../../ui-living/lib/format'
 import { R } from '../../../ui-living/lib/routes'
 import { Market } from '../../../ui-living/sections/market'
 import { MixBar } from '../../../ui-living/sections/mix-bar'
@@ -49,13 +49,13 @@ export default function Paris(p) {
 	const { f, delegate } = p
 	const theme = n => (p.programme.days.find(d => d.n === n) || {}).theme
 	return (
-		<LivingPage page="paris" title="FHS Living Paris | Europe Edition, 23–24 February 2027" description="The Europe Edition of FHS Living: two days at Pullman Paris Montparnasse where capital from Europe and the Middle East meets hospitality-led real estate.">
+		<LivingPage page="paris" title="FHS Living Paris | Europe Edition, 23–24 February 2027" description="FHS Living: two days at Pullman Paris Montparnasse where capital from Europe and the Middle East meets hospitality-led real estate.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
 						<FitTitle strict em={10.05} lines={['Where hospitality', <span key="2" className={c('accent')}>reimagines real estate.</span>]} />
 						<p className={c('page-hero__when')}>Paris, {f.event.dates}<span>{f.event.venue}</span></p>
-						<p className={c('lede')}>The Europe Edition of FHS Living: two days where real estate capital from Europe and the Middle East meets the operators and developers who make hospitality-led real estate perform.</p>
+						<p className={c('lede')}>Two days where real estate capital from Europe and the Middle East meets the operators and developers who make hospitality-led real estate perform.</p>
 						<div className={c('actions')}><Link href={R.register} prefetch={false}><a className={c('btn')}>Register Interest</a></Link><Link href={R.investors} prefetch={false}><a className={c('btn btn--ghost')}>Investor? Start here</a></Link></div>
 					</div>
 					<figure className={c('page-hero__fig')}><div className={c('diamond')}><img src={img('photo/auditorium-diamond.jpg')} width="894" height="630" alt="The plenary room at a Future Hospitality Summit event" {...HIGH} /></div></figure>
@@ -67,6 +67,7 @@ export default function Paris(p) {
 			<Room f={f} />
 			<Glance programme={p.programme} link={R.programme} linkLabel="The full running order" cta="View Agenda" bg="tint" />
 			<PartnerSection partners={p.partners}>
+				<p className={c('note-line')}>As of {p.date}. More to be confirmed soon.</p>
 				<Quote text={f.quote_partner.text} photo="advisors/jeff-tisdall.jpg" name={f.quote_partner.name} role={`${f.quote_partner.role}, ${f.quote_partner.note}`} style={{ marginTop: 'clamp(56px,6vw,88px)' }} />
 			</PartnerSection>
 			<AdvisorsWall advisors={p.advisors} bg="tint" />
@@ -116,6 +117,7 @@ export async function getStaticProps() {
 		revalidate: REVALIDATE,
 		props: {
 			f: facts,
+			date: asOf(),
 			advisors: advisors.people,
 			speakers,
 			flows,

@@ -7,12 +7,32 @@ import { img, trange } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { Passes, passOffer, bookBefore } from '../../ui-living/sections/passes'
 
-import { loadPasses, loadProgramme, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadPasses, loadProgramme, loadSpeakers, REVALIDATE } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
+import den from '../../ui-living/data/startup-den.json'
 
 const byStart = (a, b) => (a.start > b.start) - (a.start < b.start)
 
-export default function Programme({ programme, delegate, investor }) {
+// Swapcard keeps a session's list as one run of text ("... Circle 1 - Who carries ... Circle 2 - ..."): the intro,
+// then one bullet per item (Lyza, 30 Nov 2026: The Living Lab "more similar to the description layout on Swapcard")
+const ITEM = /\s*(?=\bCircle \d+\s*[-–:])/
+function Desc({ text, inline }) {
+	const Tag = inline ? 'span' : 'p'
+	const [intro, ...items] = text.split(ITEM)
+	if (items.length < 2) return <Tag className={c('slot__desc')}>{text}</Tag>
+	return (
+		<>
+			{intro && <Tag className={c('slot__desc')}>{intro}</Tag>}
+			<ul>{items.map(x => <li key={x}>{x.replace(/^Circle (\d+)\s*[-–:]\s*/, 'Circle $1: ')}</li>)}</ul>
+		</>
+	)
+}
+
+// the Start-up Den slot names its judges when Swapcard lists no speakers for it
+const isDen = t => new RegExp(den.session, 'i').test(t)
+const who = (title, names, judges) => (names?.length ? names.join(', ') : isDen(title) ? `Judges: ${judges.map(j => j.name).join(', ')}` : null)
+
+export default function Programme({ programme, judges, delegate, investor }) {
 	return (
 		<LivingPage page="programme" title="FHS Living | Programme, 23–24 February 2027" description="The FHS Living Paris running order: keynotes and panels in the mornings, then roundtables, masterclasses and hosted investor meetings.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
@@ -39,9 +59,9 @@ export default function Programme({ programme, delegate, investor }) {
 											<time>{trange(it.start, it.end)}</time>
 											<div>
 												<h4>{it.title}</h4>
-												{it.description && <p className={c('slot__desc')}>{it.description}</p>}
-												{it.speakers?.length > 0 && <p className={c('slot__who')}>{it.speakers.join(', ')}</p>}
-												{it.parallel && <ul>{it.parallel.map((x, i) => <li key={x}>{x}{it.parallelDescriptions?.[i] && <span className={c('slot__desc')}>{it.parallelDescriptions[i]}</span>}{it.parallelSpeakers?.[i]?.length > 0 && <span className={c('slot__who')}>{it.parallelSpeakers[i].join(', ')}</span>}</li>)}</ul>}
+												{it.description && <Desc text={it.description} />}
+												{who(it.title, it.speakers, judges) && <p className={c('slot__who')}>{who(it.title, it.speakers, judges)}</p>}
+												{it.parallel && <ul>{it.parallel.map((x, i) => <li key={x}>{x}{it.parallelDescriptions?.[i] && <Desc text={it.parallelDescriptions[i]} inline />}{who(x, it.parallelSpeakers?.[i], judges) && <span className={c('slot__who')}>{who(x, it.parallelSpeakers?.[i], judges)}</span>}</li>)}</ul>}
 												{it.format !== 'Break' && <span className={c('fmt')}>{it.format}</span>}
 											</div>
 										</li>
@@ -51,6 +71,23 @@ export default function Programme({ programme, delegate, investor }) {
 						))}
 					</div>
 					<p className={c('note-line')}>{programme.status} Speakers are announced as they are confirmed. Session titles may change as the programme develops.</p>
+				</div>
+			</section>
+
+			<section className={c('section section--tight')} aria-labelledby="den-h">
+				<div className={c('wrap')}>
+					<div className={c('head')}><h2 className={c('ruled')} id="den-h">The Start&#8209;up<br />Den judges.</h2><p>Judging the FHS Living Start-up Den on Day One.</p></div>
+					<ul className={c('directory')}>
+						{judges.map(j => {
+							const card = (
+								<figure>
+									<div className={c('window')}>{j.photo && <img src={j.photo} width="360" height="440" alt={j.name} loading="lazy" />}</div>
+									<figcaption><b>{j.name}</b><span>{j.title}</span><span>{j.company}</span><span className={c('focus')}>Start-up Den judge</span></figcaption>
+								</figure>
+							)
+							return <li key={j.name} className={c('person')}>{j.slug ? <Link href={`${R.speakers}/${j.slug}`} prefetch={false}><a>{card}</a></Link> : card}</li>
+						})}
+					</ul>
 				</div>
 			</section>
 
@@ -78,6 +115,11 @@ Programme.theme = 'living'
 const pass = (passes, title) => passes.passes.find(x => x.title.startsWith(title))
 
 export async function getStaticProps() {
-	const [programme, passes] = await Promise.all([loadProgramme(), loadPasses()])
-	return { props: { programme, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
+	const [programme, passes, { people }] = await Promise.all([loadProgramme(), loadPasses(), loadSpeakers()])
+	// a judge in the Swapcard Speakers group is drawn from Swapcard and links to the speaker page; otherwise ui-living/data/startup-den.json
+	const judges = den.judges.map(j => {
+		const p = people.find(x => x.name.toLowerCase() === j.name.toLowerCase())
+		return p ? { name: p.name, title: p.title, company: p.company, photo: p.photo, slug: p.slug } : { ...j, slug: null }
+	})
+	return { props: { programme, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
 }

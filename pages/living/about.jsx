@@ -56,6 +56,7 @@ export default function About({ f, editions }) {
 					<div>
 						<h2 className={c('ruled')} id="story-h">From one asset class to nine.</h2>
 						<p className={c('lede')} style={{ marginTop: 20 }}>The Branded Residences Forum began with a simple idea: bring the people shaping branded residences into one room. The capital and developers behind those projects moved into student housing, senior living and co-living. In August 2026 the forum became FHS Living, one conference for all of it. Branded residences remain a core pillar.</p>
+						<ul className={c('classlist')} aria-label="The nine asset classes">{f.classes.map(cl => <li key={cl.slug}>{cl.name}</li>)}</ul>
 					</div>
 					<div className={c('photo photo--wide')}><img src={img('photo/brf-stage.jpg')} width="1200" height="900" alt="The Branded Residences Forum stage" loading="lazy" /></div>
 				</div>
@@ -63,7 +64,7 @@ export default function About({ f, editions }) {
 
 			<section className={c('section tint section--tight')} aria-labelledby="ed-h">
 				<div className={c('wrap')}>
-					<div className={c('head')}><h2 className={c('ruled')} id="ed-h">One conference. Four cities.</h2><p>A dedicated programme inside FHS events in Dubai, Cairo and Madinah, and a standalone Europe Edition in Paris.</p></div>
+					<div className={c('head')}><h2 className={c('ruled')} id="ed-h">One conference. Four cities.</h2><p>A dedicated programme inside FHS events in Dubai, Cairo and Madinah, and a standalone edition in Paris.</p></div>
 					<EditionsRail editions={editions} />
 				</div>
 			</section>

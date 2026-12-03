@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { LivingPage } from '../../ui-living/site/page'
 import { c } from '../../ui-living/lib/c'
 import { FitTitle } from '../../ui-living/sections/fit'
-import { img } from '../../ui-living/lib/format'
+import { img, asOf } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { Quote } from '../../ui-living/sections/quote'
 
@@ -14,15 +14,15 @@ import { slugify } from '../../ui-living/lib/cases'
 
 const MAIL = 'mailto:matthew.weihs@thebench.com?subject=FHS%20Living%20partnership'
 
-export default function Partners({ f, partners }) {
+export default function Partners({ f, partners, date }) {
 	const q = f.quote_partner
 	return (
-		<LivingPage page="partners" title="FHS Living | Partners" description="The partners behind the FHS Living Europe Edition, led by Founding Partner Accor One Living, and how to join them in Paris.">
+		<LivingPage page="partners" title="FHS Living | Partners" description="The partners behind FHS Living, led by Founding Partner Accor One Living, and how to join them in Paris.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
 						<FitTitle em={7.55} lines={['The companies', <span key="2" className={c('accent')}>behind the room.</span>]} />
-						<p className={c('lede')}>Partners of the Europe Edition keep Founding Partner status for future editions while they stay with us, and appear at FHS Living inside FHS events too.</p>
+						<p className={c('lede')}>Partners of the 2027 edition keep Founding Partner status for future editions while they stay with us, and appear at FHS Living inside FHS events too.</p>
 						<div className={c('actions')}><a className={c('btn')} href={MAIL}>Talk to Matthew Weihs</a><a className={c('btn btn--ghost')} href="#deliver-h">What partners get</a></div>
 					</div>
 					<figure className={c('page-hero__fig')}><div className={c('diamond')}><img src={img('dubai/roundtable.jpg')} width="1600" height="900" alt="A roundtable at FHS World, Dubai" {...HIGH} /></div></figure>
@@ -32,7 +32,7 @@ export default function Partners({ f, partners }) {
 			<section className={c('section')} aria-labelledby="tiers-h">
 				<div className={c('wrap')}>
 					<h2 className={c('sr')} id="tiers-h">Partners by tier</h2>
-					<p className={c('note-line')} style={{ marginTop: 0, marginBottom: 16 }}>Partners confirmed so far. More to be announced.</p>
+					<p className={c('note-line')} style={{ marginTop: 0, marginBottom: 16 }}>As of {date}. More to be confirmed soon.</p>
 					<div className={c('tiers')}>
 						{partners.tiers.map(t => (
 							<div key={t.tier} className={c('tier')}>
@@ -82,5 +82,5 @@ export default function Partners({ f, partners }) {
 Partners.theme = 'living'
 
 export async function getStaticProps() {
-	return { props: { f: facts, partners: await loadPartners() }, revalidate: REVALIDATE }
+	return { props: { f: facts, partners: await loadPartners(), date: asOf() }, revalidate: REVALIDATE }
 }

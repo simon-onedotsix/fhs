@@ -52,7 +52,7 @@ function Directory({ people, order, counts }) {
 export default function WhoIsInTheRoom({ f, adv }) {
 	const n = adv.people.length
 	return (
-		<LivingPage page="who-is-in-the-room" title="FHS Living | Founding Advisors" description={`Who you will meet at FHS Living: capital, developers, operators and enablers, and the ${n} Founding Advisors who shaped the Europe Edition.`}>
+		<LivingPage page="who-is-in-the-room" title="FHS Living | Founding Advisors" description={`Who you will meet at FHS Living: capital, developers, operators and enablers, and the ${n} Founding Advisors who shaped FHS Living.`}>
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -77,7 +77,7 @@ export default function WhoIsInTheRoom({ f, adv }) {
 
 			<section className={c('section tint')} id="directory" aria-labelledby="fa-h">
 				<div className={c('wrap')}>
-					<div className={c('head')}><h2 className={c('ruled')} id="fa-h">{n} Founding Advisors shaped the Europe Edition.</h2><p>Investors, developers, operators and advisors from across hospitality and real estate. Filter by the asset classes they focus on.</p></div>
+					<div className={c('head')}><h2 className={c('ruled')} id="fa-h">{n} Founding Advisors shaped FHS Living.</h2><p>Investors, developers, operators and advisors from across hospitality and real estate. Filter by the asset classes they focus on.</p></div>
 					<Directory people={adv.people} order={adv.order} counts={adv.counts} />
 				</div>
 			</section>
