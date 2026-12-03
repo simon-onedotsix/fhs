@@ -43,9 +43,9 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <div><dt>Approach</dt><dd>To create notable individual moments of inspiration for investment, connection or ideas.</dd></div>
     </dl>
     <div class="ab-intro__copy">
-      <p class="ab-intro__lead">In 2025 the FHS series welcomed more than <strong>3,000</strong> C-level decision-makers, including <strong>621 investors</strong> representing over <strong>USD 11tn</strong> in assets under management. <strong>29 hotel signings</strong> were announced on its stages.</p>
+      <p class="ab-intro__lead" data-balance>In 2026 the FHS series welcomed more than <strong>3,000</strong> C-level decision-makers, including <strong>496&nbsp;investors</strong> representing over <strong>USD&nbsp;14tn</strong> in assets under management. <strong>26&nbsp;signings and deals</strong> were announced on its stages.</p>
       <p>We cannot foresee the future of hospitality, but we can anticipate it, even create it. Each summit is built for its market, with its own programme, investors and partners.</p>
-      <p class="ab-intro__src">2025 series totals: The Bench, June 2026.</p>
+      <p class="ab-intro__src">2026 series totals: The Bench, December 2026.</p>
     </div>
   </div>
 </section>

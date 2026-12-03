@@ -48,13 +48,13 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
     <div class="hero__over" data-panel>
       <h1 class="hero__title" id="hero-title">Where hospitality <br>meets capital</h1>
       <p class="hero__lede">Future Hospitality Summit brings the investors, owners, operators and governments who shape hospitality into one room. Six summits on four continents this season.</p>
-        <dl class="figs" aria-label="The FHS series in 2025">
+        <dl class="figs" aria-label="The FHS series in 2026">
           <div><dt>C-level decision-makers</dt><dd>3,000+</dd></div>
-          <div><dt>Investors</dt><dd>621</dd></div>
-          <div><dt>Assets under management</dt><dd>USD 11tn</dd></div>
-          <div><dt>Hotel signings on stage</dt><dd>29</dd></div>
+          <div><dt>Investors</dt><dd>496</dd></div>
+          <div><dt>Assets under management</dt><dd>USD 14tn</dd></div>
+          <div><dt>Signings on stage</dt><dd>26</dd></div>
         </dl>
-        <p class="figs__src">The FHS series in 2025</p>
+        <p class="figs__src">The FHS series in 2026</p>
     </div>
 
     <nav class="hero__bar" aria-label="The 2026–27 season" data-bar>
@@ -184,7 +184,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <section class="signed" aria-labelledby="signed-title">
   <div class="wrap signed__head">
     <h2 class="h2" id="signed-title">Signed <br>on stage</h2>
-    <p class="signed__sum">In 2025 the FHS series brought together <strong>3,000+</strong> C-level decision-makers, including <strong>621 investors</strong> representing over <strong>USD 11tn</strong> in assets under management. It facilitated <strong>USD 3bn</strong> in business opportunities, and <strong>29 hotel signings</strong> were announced on stage. These are some of the latest.</p>
+    <p class="signed__sum" data-balance>In 2026 the FHS series brought together <strong>3,000+</strong> C-level decision-makers, including <strong>496&nbsp;investors</strong> representing over <strong>USD&nbsp;14tn</strong> in assets under management. Delegates reported more than <strong>USD&nbsp;2.9bn</strong> in business opportunities, and <strong>26&nbsp;signings and deals</strong> were announced on stage. These are some of the latest.</p>
   </div>
   <div class="wrap signed__body">
     <figure class="signed__photo" data-deal-photos aria-hidden="true">
@@ -219,7 +219,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
         <span class="ledger__what">Sofitel Jabal Omar Makkah, within walking distance of the Holy Mosque</span><span class="ledger__fig">1,141 rooms</span><span class="ledger__ed">FHS World 2025</span></a></li>
     </ol>
   </div>
-  <p class="wrap signed__src">2025 series totals: The Bench, June 2026. Signings as announced in the FHS press room.</p>
+  <p class="wrap signed__src">2026 series totals: The Bench, December 2026. Signings as announced in the FHS press room.</p>
 </section>
 
 <!-- THE ROOM: a ribbon of real FHS photography -->

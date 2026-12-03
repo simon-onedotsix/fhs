@@ -1,6 +1,6 @@
 {
  "_sources": {
-  "figures": "The Bench, FHS Living launch release, Hospitality Net, June 2026: https://www.hospitalitynet.org/news/4132884/",
+  "figures": "FHS 2026 post-event reports (World, Saudi Arabia, Africa, Egypt), Investor Relations attendance sheets and JLL Economic Impact Summaries, compiled by The Bench, 2 Dec 2026. Investors: World 157, Saudi Arabia 173, Africa 73, Egypt 93. AUM: 8.7tn + 4.8tn + 59.8bn + 600bn. Business opportunities: World 448m, Saudi Arabia 1.9bn, Africa 594m (Egypt pending JLL). Signings: 9 + 9 + 4 + 4 as listed in the reports. 3,000+ kept as before.",
   "summits": "Dates and venues as on the homepage (Craft homepage entry 77020, event pages, thebench.com/events); partner URLs checked 21 Oct 2026, each HTTP 200",
   "options": "Craft entry 292503 (live /fhs-marketing-opportunities, updated 28 Jan 2026), data/partner/craft-292503.json. Names verbatim; descriptions edited to the FHS house style only (British English, numbers, no 'unique'); example links verbatim",
   "contact": "hello@thebench.com, thebench.com/about (Get in touch)",
@@ -9,19 +9,19 @@
  "figures": [
   {
    "value": "3,000+",
-   "label": "C-level decision-makers across the 2025 series"
+   "label": "C-level decision-makers across the 2026 series"
   },
   {
-   "value": "621",
-   "label": "investors, representing over USD 11tn in assets under management"
+   "value": "496",
+   "label": "investors, representing over USD 14tn in assets under management"
   },
   {
-   "value": "USD 3bn",
-   "label": "in business opportunities facilitated"
+   "value": "USD 2.9bn",
+   "label": "in business opportunities reported"
   },
   {
-   "value": "29",
-   "label": "hotel signings announced on stage"
+   "value": "26",
+   "label": "signings and deals on stage"
   }
  ],
  "summits": [

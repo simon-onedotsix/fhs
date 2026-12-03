@@ -14,8 +14,8 @@
 #cp .defs dt { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .875rem; color: var(--violet); padding-top: .2rem; }
 #cp .defs dd { margin: 0; font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.35; }
 #cp .ab-intro__copy { display: grid; gap: 1.25rem; max-width: 38em; color: var(--ink-soft); }
-#cp .ab-intro__lead { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); line-height: 1.32; color: var(--ink); }
-#cp .ab-intro__lead strong { font-weight: 600; color: var(--violet); white-space: nowrap; }
+#cp .ab-intro__lead { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); line-height: 1.32; color: var(--ink); text-wrap: balance; }
+#cp .ab-intro__lead strong { font-weight: 600; color: var(--violet); }
 #cp .ab-intro__src { font-size: .8125rem; }
 /* the six summits (Violet) */
 #cp .ab-season { background: var(--violet); padding-block: var(--section); }

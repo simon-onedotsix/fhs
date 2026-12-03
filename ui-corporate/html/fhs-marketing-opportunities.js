@@ -34,15 +34,15 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <!-- WHY PARTNER -->
 <section class="pwhy" aria-labelledby="why-title">
   <div class="wrap shead ">
-  <h2 class="h2" id="why-title">The room <br>you join</h2><p class="shead__intro">Future Hospitality Summit brings together the owners, investors, operators and governments who decide where hospitality capital goes. This is who was in the room across the 2025 series.</p>
+  <h2 class="h2" id="why-title">The room <br>you join</h2><p class="shead__intro">Future Hospitality Summit brings together the owners, investors, operators and governments who decide where hospitality capital goes. This is who was in the room across the 2026 series.</p>
 </div>
   <dl class="wrap pfigs">
-    <div class="pfigs__row"><dt>C-level decision-makers across the 2025 series</dt><dd>3,000+</dd></div>
-    <div class="pfigs__row"><dt>investors, representing over USD 11tn in assets under management</dt><dd>621</dd></div>
-    <div class="pfigs__row"><dt>in business opportunities facilitated</dt><dd>USD 3bn</dd></div>
-    <div class="pfigs__row"><dt>hotel signings announced on stage</dt><dd>29</dd></div>
+    <div class="pfigs__row"><dt>C-level decision-makers across the 2026 series</dt><dd>3,000+</dd></div>
+    <div class="pfigs__row"><dt>investors, representing over USD 14tn in assets under management</dt><dd>496</dd></div>
+    <div class="pfigs__row"><dt>in business opportunities reported</dt><dd>USD 2.9bn</dd></div>
+    <div class="pfigs__row"><dt>signings and deals on stage</dt><dd>26</dd></div>
   </dl>
-  <p class="wrap pwhy__src">The FHS series in 2025. Source: The Bench, June 2026.</p>
+  <p class="wrap pwhy__src">The FHS series in 2026. Source: The Bench, December 2026.</p>
 </section>
 
 <!-- CHOOSE A SUMMIT -->

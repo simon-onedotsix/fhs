@@ -236,4 +236,39 @@
       if (ed && ed.checked !== b.checked) ed.click();
     });
   }
+
+  /* ---------- Balanced wrapping for long paragraphs ([data-balance]). CSS text-wrap: balance stops at six lines in
+     Chrome, so a long lead on a phone can still end on a short line. This tries narrower widths, never adding a line,
+     and keeps the one whose last line is longest against the widest. Without JavaScript it wraps as normal. ---------- */
+  const bal = $$('[data-balance]');
+  if (bal.length) {
+    const lines = el => {
+      const rows = [], r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        r.selectNodeContents(n);
+        for (const b of r.getClientRects()) {
+          if (b.width < 1) continue;
+          const row = rows.find(x => Math.abs(x.y - b.bottom) < 4);
+          if (row) { row.l = Math.min(row.l, b.left); row.r = Math.max(row.r, b.right); } else rows.push({ y: b.bottom, l: b.left, r: b.right });
+        }
+      }
+      return rows.sort((a, b) => a.y - b.y).map(x => x.r - x.l);
+    };
+    const score = ws => ws[ws.length - 1] / Math.max(...ws);
+    const fit = () => bal.forEach(el => {
+      el.style.maxWidth = '';
+      const full = el.getBoundingClientRect().width, n = lines(el).length;
+      let best = full, top = score(lines(el));
+      for (let w = full - 4; w > full * .7 && top < .75; w -= 4) {
+        el.style.maxWidth = w + 'px';
+        const ws = lines(el);
+        if (ws.length > n) break;
+        if (score(ws) > top) { top = score(ws); best = w; }
+      }
+      el.style.maxWidth = best === full ? '' : best + 'px';
+    });
+    let t;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  }
 })();
