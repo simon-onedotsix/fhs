@@ -30,11 +30,11 @@ function Partners({ partnerData, videoTestimonials, flags }) {
 	const {countryPavilions} = flags.fhisContentBlocks.find( block => block.__typename === 'fhisContentBlocks_countryPavilions_BlockType' )
 
 	// console.log('country pavilions:', countryPavilions)
-	
+	// console.log('swapcard partner data:', partnerData)
 
 	// use fieldDefinitions to automate partner categorisation (requires ID of the selectFieldDefinition used to tag categories inside SC studio)
 
-	const swapcardPartnerGroups = partnerData.event.fieldDefinitions.find( arr => arr.id === "RmllbGREZWZpbml0aW9uXzg1NTI0Ng==").optionsValues
+	const swapcardPartnerGroups = partnerData.event.fieldDefinitions.find( arr => arr.id === "RmllbGREZWZpbml0aW9uXzI5NjgyNg==").optionsValues
 	const partnersArray = []
 	
 	swapcardPartnerGroups.map(category => {
@@ -58,10 +58,10 @@ function Partners({ partnerData, videoTestimonials, flags }) {
 	
 
 
-	// console.log('swapcard partner data:', partnerData)
+
 	// console.log('content-blocks:', contentBlocks)
 	// console.log('vts:', videoTestimonials)
-	console.log('swapcard partner categories:', swapcardPartnerGroups )
+	// console.log('swapcard partner categories:', swapcardPartnerGroups )
 	// console.log('PARTNERS ARRAY:', partnersArray)
 	// console.log('flags:', countryPavilions)
 
@@ -108,7 +108,7 @@ function Partners({ partnerData, videoTestimonials, flags }) {
 
 			<section className='block pb-0'>
 				<div className='container center formatted'>
-					<p className='fs-1 fw-600'>2026 Partners</p>
+					<p className='fs-1 fw-600'>2027 Partners</p>
 				</div>
 			</section>
 
@@ -243,7 +243,7 @@ export async function getStaticProps() {
 			body: JSON.stringify({
 				query: `
 					query {
-						event(id: "${process.env.SWAPCARD_EVENT_ID_AE_2026}") {
+						event(id: "${process.env.SWAPCARD_EVENT_ID_AE_2027}") {
 							fieldDefinitions {
 								... on SelectFieldDefinition {
 									id
@@ -259,7 +259,7 @@ export async function getStaticProps() {
 								}
 							}
 						}
-						exhibitors(eventId: "${process.env.SWAPCARD_EVENT_ID_AE_2026}", page:1, pageSize: 200) {
+						exhibitors(eventId: "${process.env.SWAPCARD_EVENT_ID_AE_2027}", page:1, pageSize: 200) {
 							id
 							name
 							logoUrl
@@ -280,7 +280,7 @@ export async function getStaticProps() {
 					}
 				`,
 				variables: {
-					"eventId": process.env.SWAPCARD_EVENT_ID_AE_2026,
+					"eventId": process.env.SWAPCARD_EVENT_ID_AE_2027,
 					"page": 1
 				}
 			})
