@@ -12,7 +12,7 @@ import { loadAdvisors, REVALIDATE } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 
 const LINES = {
-	Capital: 'Family offices including from the Gulf, sovereign wealth funds, private equity, asset managers, pension funds, REITs and lenders.',
+	Capital: 'Family offices, sovereign wealth funds, private equity, asset managers, pension funds, REITs and lenders, from across Europe and beyond.',
 	Developers: 'Residential, mixed-use and hospitality developers building across Europe.',
 	'Operators and owners': 'Branded residences, student, senior, serviced and co-living operators, and hotel groups through their living arms.',
 	Enablers: 'Advisors, brokers, lawyers, designers and technology, selected.',

@@ -53,7 +53,7 @@ export default function Investors({ f, flows, investor, nAdv }) {
 						<div className={c('actions')}><a className={c('btn')} href={investor.url}>Apply for an Investor Pass</a><a className={c('btn btn--ghost')} href="#talk">Talk to us first</a></div>
 						<p className={c('page-hero__facts')}><span><b>Investor Pass {price}</b> refunded once your meetings take place</span></p>
 					</div>
-					<figure className={c('page-hero__fig')}><div className={c('diamond')}><img src={img('photo/meeting-gulf.jpg')} width="1600" height="1066" alt="A 1:1 meeting between delegates at a Future Hospitality Summit event" {...HIGH} /></div></figure>
+					<figure className={c('page-hero__fig')}><div className={c('diamond')}><img src={img('dubai/lounge-meeting.jpg')} width="1600" height="900" alt="Investors in a private meeting at FHS World, Dubai" {...HIGH} /></div></figure>
 				</div>
 			</section>
 
@@ -64,7 +64,7 @@ export default function Investors({ f, flows, investor, nAdv }) {
 				<div className={c('wrap capstack')}>
 					<div>
 						<h2 className={c('ruled')} id="types-h">Every layer of the capital stack.</h2>
-						<p className={c('lede')} style={{ marginTop: 20 }}>From sovereign wealth funds to lenders, from Europe and the Middle East. FHS Living puts every layer of capital in one room with the operators and developers who make hospitality-led real estate perform.</p>
+						<p className={c('lede')} style={{ marginTop: 20 }}>From sovereign wealth funds to lenders, from Europe and around the world. FHS Living puts every layer of capital in one room with the operators and developers who make hospitality-led real estate perform.</p>
 					</div>
 					<InvestorMix />
 				</div>
