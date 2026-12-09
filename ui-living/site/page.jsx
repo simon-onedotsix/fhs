@@ -6,6 +6,7 @@ import { R, SITE } from '../lib/routes'
 import { EventsBar } from './eventsbar'
 import { Header } from './header'
 import { Footer } from './footer'
+import { captureAttribution, trackBookingLinks } from '../lib/attribution'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -89,6 +90,9 @@ export function LivingPage({ page, path, image, title, description, head, childr
 	}, [])
 
 	useEffect(() => { keepNames(root.current); noOrphans(root.current) }, [])  // names on one line (keepNames), then no single word alone on a last line (noOrphans)
+
+	// ad click tracking (oppref, UTMs, click ids) carried onto booking links: ui-living/lib/attribution.js
+	useEffect(() => { captureAttribution(); return trackBookingLinks(root.current) }, [])
 
 	return (
 		<>
