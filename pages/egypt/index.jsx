@@ -6552,8 +6552,8 @@ export default function Home ({ data, content, partners, speakers }) {
 							</ButtonKeyline>
 						</Pop>
 						<Pop inline>
-							<ButtonKeyline decal={`fs-5`} href={`/egypt/2026-attendee-list-download`} >
-								View 2026 Attendee List
+							<ButtonKeyline decal={`fs-5`} href={`/egypt/2026-post-event-report`} >
+								Access Post-Event Report
 							</ButtonKeyline>
 						</Pop>
 					</div>
