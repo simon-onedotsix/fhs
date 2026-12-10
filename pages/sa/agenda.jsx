@@ -668,13 +668,13 @@ export default function Agenda ({ sessions, locations }) {
 				mainMenu={header.data.mainMenu}
 				ctas={header.data.event.headerCtas}
 			/>
-			<Notice2027 agenda />
+			{/* <Notice2027 agenda /> */}
 
 
 			{/* THEMES */}
-			<section className="block bg-primary no-print" style={{ position: 'relative', zIndex: 2}}>
+			{/* <section className="block bg-primary no-print" style={{ position: 'relative', zIndex: 2}}>
 				<ThemesSlider data={THEMES_DATA} link={'/sa/themes'} linkLabel={'Learn more'} />
-			</section>
+			</section> */}
 
 
 
@@ -685,7 +685,7 @@ export default function Agenda ({ sessions, locations }) {
 				{/* INTRO */}
                 <div className={`${CSS.titlebar} container`}>
 					<div className="formatted pb-sm">
-						<p className="fs-0 fw-500 c-secondary">2026 Agenda</p>
+						<p className="fs-0 fw-500 c-secondary">2027 Agenda</p>
 						<p>Programme is subject to change.</p>
 					</div>
 
@@ -1133,7 +1133,7 @@ export async function getStaticProps() {
 							}
 						}
 
-						plannings(eventId: "${process.env.SWAPCARD_EVENT_ID_SA_2026}", page: 1, pageSize: 500) {
+						plannings(eventId: "${process.env.SWAPCARD_EVENT_ID_SA_2027}", page: 1, pageSize: 500) {
 							id
 							titleTranslations {
 								value
@@ -1178,7 +1178,7 @@ export async function getStaticProps() {
 								photoUrl
 								organization
 								biography
-								withEvent(eventId: "${process.env.SWAPCARD_EVENT_ID_SA_2026}") {
+								withEvent(eventId: "${process.env.SWAPCARD_EVENT_ID_SA_2027}") {
 									eventProfile {
 										type
 										withEvent(eventId: "RXZlbnRfMTczOTgzMg==") {
@@ -1197,7 +1197,7 @@ export async function getStaticProps() {
 					}
 				`,
 				variables: {
-					"eventId": process.env.SWAPCARD_EVENT_ID_SA_2026,
+					"eventId": process.env.SWAPCARD_EVENT_ID_SA_2027,
 					"page": 1
 				}
 			})
