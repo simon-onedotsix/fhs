@@ -6589,7 +6589,7 @@ export default function Home ({ data, content, partners, speakers }) {
 					<ImpactCard figure={400} unit={`+`} label={"Delegates"} />
 					<ImpactCard figure={21} unit={"+"} label={"Countries"} />
 					<ImpactCard figure={27} unit={`%`} label={"Investors"} />
-					<ImpactCard figure={748} prefix={"$"} unit={"bn"} label={"in AUM"} />
+					<ImpactCard figure={600} prefix={"$"} unit={"bn"} label={"in AUM"} />
 				</div>
 
 			</section>
