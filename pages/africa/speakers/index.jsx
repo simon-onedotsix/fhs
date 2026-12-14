@@ -33,9 +33,10 @@ import CSS from '../../../css/app/speakers.module.css'
 const PRIORITY_SPEAKER_IDS = [
 	'RXZlbnRQZW9wbGVfNDkzODk4NzM=',
 	'RXZlbnRQZW9wbGVfNDkzODk2NzE=',
-	'RXZlbnRQZW9wbGVfNDkzODkyODc=',
+	'RXZlbnRQZW9wbGVfNTExMDE5MjE=',
 	'RXZlbnRQZW9wbGVfNDk1MDIzOTY=',
-	'RXZlbnRQZW9wbGVfNDkzOTAzOTQ='
+	'RXZlbnRQZW9wbGVfNDkzOTAzOTQ=',
+	'RXZlbnRQZW9wbGVfNDkzODkyODc=',
 ]
 
 
