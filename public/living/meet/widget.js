@@ -116,6 +116,7 @@ const TYPE_SHORT = {"Advisor / Consultant":"Adviser", "Developer":"Developer", "
   "Debt / Finance Provider":"Lender", "Legal / Structuring":"Law firm", "Capital Allocator (LP, Sovereign Wealth Fund, Pension Fund)":"Institutional investor",
   "Family Office / Private Investor":"Family office", "Capital (unspecified)":"Investor", "REIT":"REIT"};
 // a made-up name of the same shape for a locked row: the real name never reaches the page before the unlock
+const MEET_URL = "https://meetings.hubspot.com/matt-weihs/20-minute-meeting";   // Matthew Weihs's HubSpot meeting page
 const standIn = n => String(n).replace(/[A-Za-z]/g, (ch, i) => "abdeghiklmnoprstuvwy"[(i * 7 + n.length * 3) % 20]).replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase());
 function companies(){       // one merged list: live finds (they come with a reason, best fit first), then our database
   const seen = new Set(), out = [];
@@ -615,15 +616,24 @@ async function finale(){
   };
   // the ask after the plan: hosted meetings for the paying side, a priority request for capital (they are guests)
   const OFFER = {
-    meetings: ["Want these meetings set up for you?", "Partners get hosted 1:1 meetings with the investors in the room, set up by our team around their brief, and the companies on their list go to the top of our invitations. Ask, and our partnerships team will come back to you with a plan.", "Talk to us about hosted meetings", "Thank you. Our partnerships team has your list and will be in touch."],
+    meetings: ["Want these meetings set up for you?", "Partners get hosted 1:1 meetings with the investors in the room, set up by our team around their brief, and the companies on their list go to the top of our invitations. Book a call with Matthew Weihs and he will take you through it.", "Book a call with Matthew", "Pick a time in the tab that opened. Our partnerships team has your list too."],
     priority: ["Want us to prioritise these?", "Tell us these companies matter to you and our team will put them at the top of its invitations.", "Prioritise my picks", "Done. Our team has your list and will invite these companies first."],
   };
   const showOffer = () => {
     const box = $("#offer");
     if (!box || !box.hidden || !S.editPlan) return;
     const kind = ROLE_MIX[S.role] === "Capital" ? "priority" : "meetings", [h, t, b, done] = OFFER[kind];
-    box.innerHTML = `<h3>${h}</h3><p class="hint">${t}</p><button class="btn light" type="button" id="offerBtn">${b}</button>`;
+    // 15 Dec 2026 (Ahmed): "Book a call" opens Matthew's HubSpot meeting page (their email filled in where HubSpot takes it)
+    // and the same click alerts the team ("Hosted meetings requested"), which Ahmed forwards to Matthew
+    const meet = `${MEET_URL}?email=${encodeURIComponent(S.lead?.email || "")}`;
+    box.innerHTML = `<h3>${h}</h3><p class="hint">${t}</p>` + (kind === "meetings"
+      ? `<a class="btn light" id="offerBtn" href="${esc(meet)}" target="_blank" rel="noopener">${b}</a>`
+      : `<button class="btn light" type="button" id="offerBtn">${b}</button>`);
     box.hidden = false; track("offer_shown");
+    if (kind === "meetings") return void ($("#offerBtn").onclick = () => {
+      api("/api/interest", {plan:S.editPlan, kind}).catch(() => {}); track("offer_clicked");
+      setTimeout(() => { box.innerHTML = `<h3>${h}</h3><p class="hint" style="color:#fff">${done}</p>`; }, 300);
+    });
     $("#offerBtn").onclick = async () => {
       const ob = $("#offerBtn"); ob.disabled = true; ob.textContent = "Sending";
       const r = await api("/api/interest", {plan:S.editPlan, kind}).catch(() => ({}));
