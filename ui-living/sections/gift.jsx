@@ -107,6 +107,9 @@ function Box({ state, name, onOpen }) {
 						<span className={g.cardLabel}>From FHS{N}Living</span>  {/* the box tag says "For {name}"; the voucher answers it */}
 						<span className={g.cardText}>Two nights at the</span>
 						<span className={g.cardHotel}>Pullman{N}Paris{N}Montparnasse</span>
+						{/* Ahmed, 15 Dec: make clear on the card that this is the event's own hotel; a rubber stamp pressed on
+						    the corner as the last beat of the opening */}
+						<span className={g.cardStamp}><span>Host</span><span>hotel</span></span>
 					</span>
 					<span className={g.cardStub}>
 						<span className={g.cardSub}>22{N}&amp;{N}23{N}February{N}2027</span>
