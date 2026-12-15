@@ -9,7 +9,7 @@ import g from './gift.module.css'
 
 // The FHS Living Christmas gift (Ahmed and Matt, 15 Dec 2026). A personal link (/living/europe/christmas/<code>, the
 // first name looked up from HubSpot by the page, see ui-living/lib/gift-lookup.js) greets the visitor by name; they open a gift box and find two nights at the Pullman Paris Montparnasse, theirs if they register now and pay
-// for a Delegate Pass by 8 January 2027, limited to 10 passes (Ahmed, 15 Dec: not "first 10", which reads as if nobody
+// for a Delegate Pass before 25 December 2026 and pay by 8 January 2027, limited to 10 passes (Ahmed, 15 Dec: not "first 10", which reads as if nobody
 // has booked yet; the deadline moved from 31 December). Ahmed chose the box version and asked for an opening that
 // makes people smile. Choreography (times from the click) in gift.module.css. The first open is remembered in this
 // browser; a return visit shows the opened box and the gift at once.
@@ -197,11 +197,12 @@ export function GiftExperience({ name = '', code = '' }) {
 					<div className={`${g.layer} ${g.gift} ${gift ? g.lines : g.waiting}`} aria-hidden={!gift} role="status">
 						<p className={c('label')}>{name ? `${name}, your Christmas gift` : 'Your Christmas gift'}</p>
 						<Display active={gift}><span className={g.keep}>Two nights at the</span> <span className={g.keep}>Pullman, <span className={c('accent')}>on{N}us.</span></span></Display>
-						<p className={`${c('lede')} ${g.giftLede}`}>{`Register now and pay for your Delegate${N}Pass (€1,550${N}+${N}VAT) by 8${N}January, and we will cover your nights of 22 and 23${N}February${N}2027. The offer is limited to 10${N}passes.`}</p>
+						<p className={`${c('lede')} ${g.giftLede}`}>{`Register for your Delegate${N}Pass (€1,550${N}+${N}VAT) `}<strong className={g.deadline}>{`before 25${N}December`}</strong>{` and we will cover your nights of 22 and 23${N}February${N}2027. The offer is limited to 10${N}passes.`}</p>
 						<div className={c('actions')}>
 							<a className={`${c('btn')} ${g.breathe}`} href={BOOK} tabIndex={gift ? 0 : -1}>Register now</a>
 							<Link href={R.programme} prefetch={false}><a className={`${c('btn btn--ghost')} ${g.alt}`} tabIndex={gift ? 0 : -1}>See the programme</a></Link>
 						</div>
+						<p className={g.payBy}>{`Pay for your pass by 8${N}January${N}2027 to keep your gift.`}</p>
 						<p className={g.terms}>{`The Pullman${N}Paris${N}Montparnasse is where FHS${N}Living takes place. Once you have paid, we will be in touch with the details of your stay.`}</p>
 					</div>
 				</div>

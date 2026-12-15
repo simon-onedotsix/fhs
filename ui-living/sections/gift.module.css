@@ -63,7 +63,11 @@
   transition: opacity .1s var(--ease), transform .1s var(--ease), visibility 0s linear .1s; }
 .waiting { opacity: 0; visibility: hidden; pointer-events: none; }
 .still .lines > * { animation: none; }
-.hero p.terms { margin: 22px 0 0; font-size: var(--fs-meta); line-height: 1.5; color: var(--ink); max-width: 62ch; }
+/* the payment deadline, set apart with the brand's magenta rule (Ahmed: register before 25 December is the headline
+   ask; paying by 8 January is the highlighted line under the buttons) */
+.deadline { font-weight: 500; color: var(--purple); white-space: nowrap; }  /* the registration deadline, stressed in the offer line */
+.hero p.payBy { margin: 24px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--magenta); font-size: var(--fs-body); font-weight: 500; line-height: 1.35; color: var(--purple); max-width: 44ch; text-wrap: balance; }
+.hero p.terms { margin: 14px 0 0; font-size: var(--fs-meta); line-height: 1.5; color: var(--ink); max-width: 62ch; }
 
 .visual { display: flex; justify-content: center; align-items: flex-end; min-height: 540px; padding-top: 200px; }  /* room above the box for the hovering lid */
 
