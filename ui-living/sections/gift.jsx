@@ -170,8 +170,10 @@ export function GiftExperience({ name = '', code = '' }) {
 		if (stage !== 'closed') return
 		;(window.dataLayer = window.dataLayer || []).push({ event: 'living_gift_open' })
 		try { localStorage.setItem(storeKey(code), String(Date.now())) } catch (e) { /* ignore */ }
-		// tell HubSpot this person opened their gift (the page stamps living_christmas_gift_opened; fire and forget)
-		if (code) fetch(`/living/europe/christmas/${code}?opened=1`, { credentials: 'omit', keepalive: true }).catch(() => {})
+		// tell HubSpot this person opened their gift (the page stamps living_christmas_gift_opened; fire and forget).
+		// Same-origin cookies must go with it: Vercel's Security Checkpoint blocks requests without its cookie (15 Dec 2026,
+		// the first version sent none and no open was ever recorded)
+		if (code) fetch(`/living/europe/christmas/${code}?opened=1`, { keepalive: true }).catch(() => {})
 		opened.current = true
 		const q = reduced()
 		setStage('opening')
