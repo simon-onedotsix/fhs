@@ -1,0 +1,313 @@
+/* FHS Living Christmas gift page (pages/living/europe/gift.jsx). Brand: flat fills, no gradients or glows, square
+   corners, purple for the box, magenta for the ribbon and the action, the faceted diamond as the recurring shape (bow,
+   confetti, snow). The opening is unhurried and teases (Ahmed: "open in a very soothing way", then "a bit more slower and
+   teasing animation before the gift box opens"), in seconds from the click:
+     0.00 the box gives a small hop
+     0.30 TUG: the right ribbon end is pulled; it stretches down, the right loop shrinks, the knot slides over
+     0.90 a beat (the bow holds)                 1.15 TUG again, harder: the right loop all but disappears
+     1.70 the bow slips undone: the loops spin away, the knot pops, the ends are drawn up
+     2.10 the ribbon slides off, slowly: off the lid, then off the body (the band drawn into the knot from both sides),
+          all as opaque wipes (never faded, so no ghosts), gone by 2.80
+     2.75 the box shivers once, as if something inside is impatient
+     3.10 the lid dips, floats up and comes to hover, tilted, above the open box (the classic open-gift picture);
+          from 3.45 it passes BEHIND the card, settled by 5.0
+     3.40 brand-diamond confetti (magenta, purple, burgundy: it must read on cream) bursts from the box mouth, behind
+          lid, card and box, with seven big diamonds that float up slowly among the small ones
+     3.55 the card rises out of the box (always behind the box front, so it is IN the box), sways and settles by 5.35;
+          it rises pale and turns white as it clears the rim, its words fade in at 3.95, and it lives in a
+          'mouth' clipped at the box's base, so no part of it ever shows below the box
+     3.90 as the card comes out, the greeting lifts out (0.1s); 3.98 the gift kicker and headline come in together
+     4.60 a second, smaller and slower burst as the card reaches the top
+     5.85 the smile, once the confetti has thinned, as a little story: the box hops (5.85), the lid nods (5.95),
+          the tag swings (6.05), the card's diamond twinkles (6.15); afterwards the lid floats and nods every 9s
+     5.0+ settled, but alive: the card floats 4px and the lid sways on a slow loop, and a few diamonds drift up from
+          the box mouth; the Register button changes colour once at 6.85 to draw the eye
+   Layers: lid on top while closed, then lid 1 < card 2 < box body 3.
+   Idle: 1.2s after load, then every 3s, the lid and bow nudge up as if something inside wants out; the box stays put. */
+
+.hero { position: relative; overflow: hidden; min-height: min(800px, calc(100svh - 120px)); }
+.hero > *:not(.snow) { position: relative; z-index: 1; }
+.hero > div { align-items: center; }
+
+/* ---------- text: two stacked layers, so the column never empties and nothing below it moves ---------- */
+.stack { display: grid; scroll-margin-top: 96px; }
+.layer { grid-area: 1 / 1; min-width: 0; }
+.hero .display { font-size: var(--fs-mega); line-height: .95; letter-spacing: -.032em; font-weight: 500; margin: 0 0 24px; max-width: none; text-wrap: balance; }
+.hero .display:focus { outline: none; }  /* focus moves here after opening; the headline is not a control */
+/* from 901px the two headlines set on two hand-picked, balanced lines ("Two nights at the / Pullman, on us.",
+   "Merry Christmas, / Matthew."), with the display size scaled so the first line fills the column (design rules 1, 3, 6b);
+   phones keep the natural wrap, which already balances */
+@media (min-width: 901px) {
+  .keep { white-space: nowrap; }
+  .hero .display { font-size: clamp(46px, 5.3vw, 78px); }
+}
+/* wide screens: give the words more of the row (the box needs about 400px), so the headline can be bigger and
+   balance the box (round 11 review) */
+@media (min-width: 1280px) {
+  .hero > div.grid.grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .hero .display { font-size: clamp(46px, 6vw, 84px); }
+  .hero .boxBtn { --z: 1.3; }  /* .hero lifts it above the base .boxBtn rule, which comes later in the file */
+  /* the scene leans in towards the words (one composition, not two groups), and the body tier steps up with the
+     bigger headline; it is set as the token, so the lede, buttons and card text move together (still three sizes) */
+  .visual { position: relative; left: -24px; }
+  .hero { --fs-body: 19px; --fs-meta: 14px; }
+}
+.lines > * { animation: lineIn .45s var(--ease-out) both; }
+.lines > *:nth-child(3) { animation-delay: .04s; }
+.lines > *:nth-child(4) { animation-delay: .08s; }
+.lines > *:nth-child(5) { animation-delay: .12s; }
+/* kicker and headline arrive together, so there is never a frame with the kicker alone */
+/* opacity lands early, the lift finishes later: the words are solid at once and still glide into place */
+@keyframes lineIn { from { opacity: 0; transform: translateY(14px); } 18% { opacity: 1; } to { opacity: 1; transform: none; } }
+.out { opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none;
+  transition: opacity .1s var(--ease), transform .1s var(--ease), visibility 0s linear .1s; }
+.waiting { opacity: 0; visibility: hidden; pointer-events: none; }
+.still .lines > * { animation: none; }
+.hero p.terms { margin: 22px 0 0; font-size: var(--fs-meta); line-height: 1.5; color: var(--ink); max-width: 62ch; }
+
+.visual { display: flex; justify-content: center; align-items: flex-end; min-height: 540px; padding-top: 200px; }  /* room above the box for the hovering lid */
+
+/* ---------- snow: small white diamonds drifting down behind everything ---------- */
+.snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; animation: snowIn 2.4s linear both; }
+@keyframes snowIn { from { opacity: 0; } to { opacity: 1; } }
+.calm .snow { opacity: .55; transition: opacity 2s linear; }
+.flake { position: absolute; top: -30px; background: var(--white); clip-path: var(--facet); opacity: var(--op);
+  animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes fall {
+  from { transform: translate3d(0, -40px, 0) rotate(0deg); }
+  50% { transform: translate3d(calc(var(--drift) * -.5), 440px, 0) rotate(90deg); }
+  to { transform: translate3d(var(--drift), 940px, 0) rotate(180deg); }
+}
+
+/* ---------- the gift box: drawn at 320px wide, scaled with zoom (--z) ---------- */
+.boxBtn { --hop: -13px; --z: 1.24; --lx: -14px; --ly: -178px; --lr: -5deg; --cy: -174px;
+  appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; color: inherit; font: inherit;
+  transition: transform .45s var(--ease); }
+.boxBtn:hover:not(:disabled) { transform: translateY(-8px); }
+/* hover reward: the box lifts and the bow perks up (individual scale composes with the idle animation's transform) */
+.loop, .knot { transition: scale .3s var(--ease); }
+.boxBtn:hover:not(:disabled) .loop { scale: 1.1; }
+.boxBtn:hover:not(:disabled) .knot { scale: 1.18; }
+.boxBtn:active:not(:disabled) { transform: translateY(-6px) scale(.97); transition-duration: .08s; }
+.boxBtn:disabled { cursor: default; }
+.boxBtn:focus-visible { outline: 3px solid var(--magenta); outline-offset: 10px; }
+
+.box { position: relative; display: block; width: 320px; height: 300px; transform-origin: 50% 100%; zoom: var(--z); }
+.box > span { display: block; }
+.body { position: absolute; z-index: 3; left: 24px; bottom: 0; width: 272px; height: 184px; background: var(--purple); }
+.body > span { position: absolute; display: block; }
+.body::before { content: ""; position: absolute; left: 50%; top: 52%; width: 132px; height: 170px; margin: -85px 0 0 -66px; background: var(--ink);
+  clip-path: var(--facet); opacity: .8; }  /* tone-on-tone brand facet, the Quo BG-field idea, flat */
+.rim { left: 0; right: 0; top: 0; height: 8px; background: var(--ink); }  /* the lid's flat shadow; the box's inner edge once open */
+.bodyRibbon { left: 50%; top: 0; bottom: 0; width: 42px; margin-left: -21px; background: var(--magenta); }
+.bodyBand { left: 0; right: 0; top: 100px; height: 30px; background: var(--magenta); }
+.tag { left: 26px; top: 50px; z-index: 1; padding: 7px 12px 7px 10px; background: var(--cream-light); border-left: 3px solid var(--magenta);
+  font-size: calc(var(--fs-meta) / var(--z)); font-weight: 500; letter-spacing: .08em; color: var(--ink); white-space: nowrap;
+  transform: rotate(-6deg); transform-origin: 0 0; max-width: 228px; overflow: hidden; text-overflow: ellipsis; }
+
+.lid { position: absolute; z-index: 4; left: 4px; bottom: 190px; width: 312px; height: 60px; background: var(--purple); transform-origin: 22% 100%; }
+.lid > span { position: absolute; display: block; }
+.lidEdge { left: 0; right: 0; bottom: 0; height: 8px; background: var(--ink); }
+.lidRibbon { left: 50%; top: 0; bottom: 0; width: 42px; margin-left: -21px; background: var(--magenta); }
+.tail { top: -2px; left: 50%; width: 17px; height: 84px; background: var(--burgundy); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); transform-origin: 50% 0; }
+.tailL { margin-left: -24px; transform: rotate(20deg); }
+.tailR { margin-left: 7px; transform: rotate(-20deg); }
+.loop { bottom: 56px; left: 50%; width: 76px; height: 110px; background: var(--magenta); clip-path: var(--facet); transform-origin: 50% 100%; }
+.loop::after { content: ""; position: absolute; left: 25%; bottom: 0; width: 50%; height: 46%; background: var(--burgundy); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.loopL { margin-left: -76px; transform: rotate(-60deg); }
+.loopR { margin-left: 0; transform: rotate(60deg); }
+.knot { bottom: 46px; left: 50%; width: 34px; height: 40px; margin-left: -17px; background: var(--burgundy); clip-path: var(--facet); }
+
+.mouth { position: absolute; z-index: 2; left: -240px; right: -240px; top: -520px; bottom: 0; overflow: hidden; pointer-events: none; }
+/* the gift voucher: white face, a magenta ribbon down its left side with a burgundy knot over the top edge (the box's
+   ribbon, in miniature), the words, then a perforated cream stub with the dates and the brand diamond. The stub's foot
+   tucks into the box. Three sizes only: meta (label, dates), body (the two lines) */
+.card { position: absolute; z-index: 2; left: 50%; bottom: 4px; width: 264px; margin-left: -132px; padding: 0; background: var(--white);
+  display: flex !important; flex-direction: column; text-align: left; opacity: 0; }
+.card > span { display: block; }
+.cardRibbon { position: absolute; z-index: 1; left: 16px; top: 0; bottom: 0; width: 12px; background: var(--magenta); }  /* above the body and stub, which fade in as their own layers */
+.cardKnot { position: absolute; z-index: 2; left: 10px; top: -12px; width: 24px; height: 30px; background: var(--burgundy); clip-path: var(--facet); }
+.cardBody { display: flex !important; flex-direction: column; gap: 6px; padding: 26px 18px 22px 44px; }
+.cardLabel { font-size: calc(var(--fs-meta) / var(--z)); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); margin-bottom: 6px; }
+.cardText { font-size: calc(var(--fs-body) / var(--z)); font-weight: 400; line-height: 1.2; color: var(--ink-soft); }
+.cardHotel { font-size: calc(var(--fs-body) / var(--z)); font-weight: 500; line-height: 1.2; color: var(--ink); white-space: nowrap; letter-spacing: -.01em; }
+.cardStub { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px 22px 44px;
+  background: var(--cream-light); border-top: 1px dashed var(--rose); }
+.cardSub { font-size: calc(var(--fs-meta) / var(--z)); font-weight: 500; color: var(--purple); }
+.cardMark { width: 14px; height: 18px; background: var(--magenta); clip-path: var(--facet); flex: none; transform-origin: 50% 50%; }
+
+/* idle: 1.2s after load, then every three seconds, the box hops and wiggles and the bow gives a tug: open me */
+.idle .lid { animation: wiggle 3s ease-in-out 1.2s infinite; }
+@keyframes wiggle {
+  0% { transform: none; }
+  7% { transform: translateY(-12px) rotate(-3deg); }
+  14% { transform: translateY(0) rotate(1.6deg); }
+  21% { transform: translateY(-5px) rotate(-1deg); }
+  28% { transform: translateY(0) rotate(.4deg); }
+  35%, 100% { transform: none; }
+}
+.idle .loopL { animation: bobL 3s ease-in-out 1.28s infinite; }
+.idle .loopR { animation: bobR 3s ease-in-out 1.28s infinite; }
+@keyframes bobL { 0%, 35%, 100% { transform: rotate(-60deg); } 9% { transform: rotate(-48deg) scale(1.1); } 20% { transform: rotate(-65deg) scale(.96); } 28% { transform: rotate(-58deg); } }
+@keyframes bobR { 0%, 35%, 100% { transform: rotate(60deg); } 9% { transform: rotate(48deg) scale(1.1); } 20% { transform: rotate(65deg) scale(.96); } 28% { transform: rotate(58deg); } }
+.idle .knot { animation: tug 3s ease-in-out 1.28s infinite; }
+@keyframes tug { 0%, 35%, 100% { transform: none; } 9% { transform: translateY(-5px) scale(1.08); } 20% { transform: translateY(1px); } }
+.idle .tag { animation: sway 3s ease-in-out 1.3s infinite; }
+@keyframes sway { 0%, 40%, 100% { transform: rotate(-6deg); } 12% { transform: rotate(2deg); } 24% { transform: rotate(-10deg); } 32% { transform: rotate(-4deg); } }
+
+/* ---------- opening ---------- */
+.opening { animation: hop .8s cubic-bezier(.33, 0, .3, 1) both, shiver .4s ease-in-out 2.75s, cheer .9s ease-in-out 5.85s; }
+@keyframes hop {
+  0% { transform: none; }
+  35% { transform: translateY(-14px) scale(1.01, 1.02); }
+  70% { transform: translateY(0) scale(1.02, .98); }
+  100% { transform: none; }
+}
+@keyframes shiver { 0%, 100% { transform: none; } 20% { transform: rotate(-1.2deg); } 40% { transform: rotate(1.2deg); } 60% { transform: rotate(-.8deg); } 80% { transform: rotate(.4deg); } }
+.opening .loopL { animation: untieL 1.8s ease-in-out .3s both; }
+.opening .loopR { animation: untieR 1.8s ease-in-out .3s both; }
+@keyframes untieL { 0% { transform: rotate(-60deg); } 33%, 47% { transform: translateX(6px) rotate(-55deg); } 78% { transform: translateX(14px) rotate(-42deg) scale(.9); } 100% { transform: translate(-50px, -30px) rotate(-200deg) scale(0); } }
+@keyframes untieR { 0% { transform: rotate(60deg); } 33% { transform: rotate(70deg) scale(.74); } 47% { transform: rotate(68deg) scale(.78); } 78% { transform: rotate(86deg) scale(.22); } 100% { transform: translate(40px, -10px) rotate(150deg) scale(0); } }
+.opening .knot { animation: pop 1.8s ease-in-out .3s both; }
+@keyframes pop { 0% { transform: none; } 33%, 47% { transform: translateX(5px) scale(.95); } 78% { transform: translateX(10px) scale(.82); } 100% { transform: translateX(10px) scale(0) rotate(90deg); } }
+.opening .tailL { animation: dropL 1.8s ease-in-out .3s both; }
+.opening .tailR { animation: dropR 1.8s ease-in-out .3s both; }
+/* the right end is the one being pulled: it stretches down twice; the left end is drawn in; then both are drawn up
+   into the knot (they shrink to nothing, never fade, so no see-through ribbon) */
+@keyframes dropL { 0% { transform: rotate(20deg); } 33%, 47% { transform: rotate(16deg) scaleY(.9); } 78% { transform: rotate(10deg) scaleY(.62); } 100% { transform: rotate(24deg) scaleY(0); } }
+@keyframes dropR { 0% { transform: rotate(-20deg); } 33% { transform: rotate(-32deg) scaleY(1.35); } 47% { transform: rotate(-31deg) scaleY(1.3); } 78% { transform: rotate(-38deg) scaleY(1.65); } 100% { transform: rotate(-30deg) scaleY(0); } }
+.opening .lidRibbon { animation: slideUp .5s cubic-bezier(.55, 0, .45, 1) 2.1s both; }
+.opening .bodyRibbon { animation: slideUp .55s cubic-bezier(.55, 0, .45, 1) 2.25s both; }
+.opening .bodyBand { animation: slideAcross .55s cubic-bezier(.55, 0, .45, 1) 2.25s both; }
+/* the ribbon is pulled away as an opaque wipe inside its own shape: nothing hangs outside the box, nothing goes see-through */
+@keyframes slideUp { from { clip-path: inset(0 0 0 0); } 99% { clip-path: inset(0 0 100% 0); opacity: 1; } to { clip-path: inset(0 0 100% 0); opacity: 0; } }
+@keyframes slideAcross { from { clip-path: inset(0 0 0 0); } 99% { clip-path: inset(0 50% 0 50%); opacity: 1; } to { clip-path: inset(0 50% 0 50%); opacity: 0; } }
+@keyframes tagSwing { 0% { transform: rotate(-6deg); } 14% { transform: rotate(8deg); } 30% { transform: rotate(-14deg); } 46% { transform: rotate(3deg); } 62% { transform: rotate(-10deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(-6deg); } }
+.opening .lid { animation: lidOff 1.9s cubic-bezier(.33, 0, .2, 1) 3.1s both, floatLid 9s ease-in-out 5s infinite, lidNod .75s ease-in-out 5.95s; }
+.opening .card > span { animation: cardWords .35s ease-out 3.95s both; }
+.opening .cardMark { animation: twinkle 1.1s ease-in-out 6.15s; }
+@keyframes cardWords { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lidOff {
+  0% { transform: none; z-index: 4; }
+  9% { transform: translateY(6px); }
+  19% { z-index: 4; }
+  20% { z-index: 1; }
+  45% { transform: translate(calc(var(--lx) * .4), calc(var(--ly) - 14px)) rotate(-3deg); }  /* up to full height early, so the rising voucher never meets it */
+  75% { transform: translate(calc(var(--lx) - 4px), calc(var(--ly) - 6px)) rotate(calc(var(--lr) - 1.5deg)); }
+  100% { transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); z-index: 1; }
+}
+.opening .card { animation: rise 1.8s cubic-bezier(.3, .7, .3, 1) 3.55s both, floatCard 6s ease-in-out 5.35s infinite; }
+@keyframes rise {
+  0% { transform: translateY(40px) scale(.9); opacity: 0; background-color: var(--cream-light); }
+  10% { opacity: 1; }
+  40% { background-color: var(--white); }
+  52% { transform: translateY(calc(var(--cy) - 10px)) rotate(-3.5deg) scale(1); opacity: 1; }
+  72% { transform: translateY(calc(var(--cy) - 4px)) rotate(3deg); }
+  86% { transform: translateY(var(--cy)) rotate(-1.2deg); }
+  100% { transform: translateY(var(--cy)) rotate(0deg); opacity: 1; }
+}
+
+/* the smile, as the card lands: a happy hop, a nod, a swing and a twinkle (no fill, so each returns to its rest) */
+@keyframes cheer {
+  0%, 100% { transform: none; }
+  22% { transform: translateY(2px) scale(1.02, .975); }
+  48% { transform: translateY(var(--hop)) scale(.99, 1.02) rotate(-1deg); }
+  72% { transform: translateY(0) scale(1.015, .985) rotate(.6deg); }
+  86% { transform: rotate(-.2deg); }
+}
+@keyframes tagCheer { 0%, 100% { transform: rotate(-6deg); } 22% { transform: rotate(8deg); } 48% { transform: rotate(-14deg); } 74% { transform: rotate(-2deg); } 90% { transform: rotate(-7deg); } }
+@keyframes lidNod {
+  0%, 100% { transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); z-index: 1; }
+  40% { transform: translate(var(--lx), calc(var(--ly) - 10px)) rotate(calc(var(--lr) + 3deg)); z-index: 1; }
+  70% { transform: translate(var(--lx), calc(var(--ly) + 2px)) rotate(calc(var(--lr) - 1deg)); z-index: 1; }
+}
+/* a scale-and-rock, never a full turn, so the diamond keeps its silhouette (a turning facet reads as a square) */
+@keyframes twinkle { 0% { transform: none; } 30% { transform: scale(1.7) rotate(-15deg); } 55% { transform: scale(1.35) rotate(12deg); } 78% { transform: scale(1.08) rotate(-5deg); } 100% { transform: none; } }
+
+/* settled, but alive: a slow quiet loop that starts exactly where the opening ends */
+@keyframes floatCard { 0%, 100% { transform: translateY(var(--cy)); } 50% { transform: translateY(calc(var(--cy) - 4px)); } }
+/* the lid floats twice in 12s and, near the end of each cycle, gives one quiet nod */
+@keyframes floatLid {
+  0%, 50%, 82%, 100% { transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); z-index: 1; }
+  25%, 66% { transform: translate(var(--lx), calc(var(--ly) - 9px)) rotate(calc(var(--lr) + 1.6deg)); z-index: 1; }
+  88% { transform: translate(var(--lx), calc(var(--ly) - 9px)) rotate(calc(var(--lr) + 2.5deg)); z-index: 1; }
+  94% { transform: translate(var(--lx), calc(var(--ly) + 1px)) rotate(calc(var(--lr) - .6deg)); z-index: 1; }
+}
+.done .card { animation: floatCard 6s ease-in-out .4s infinite; }
+.done .lid { animation: floatLid 9s ease-in-out .4s infinite; }
+.done .tag { animation: tagIdle 6s ease-in-out 1s infinite; }
+.opening .tag { animation: tagSwing 3s ease-in-out .65s both, tagCheer 1.4s ease-in-out 6.05s, tagIdle 6s ease-in-out 7.5s infinite; }
+@keyframes tagIdle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg); } }
+.sparkles { position: absolute !important; z-index: 0; left: 50%; bottom: 190px; width: 0; height: 0; pointer-events: none; }
+.spark { position: absolute; left: 0; top: 0; width: calc(12px * var(--k, 1)); height: calc(15px * var(--k, 1)); clip-path: var(--facet); opacity: 0;
+  animation: spark calc(4.8s * var(--k, 1)) ease-out calc(var(--start) + var(--d)) infinite; }
+@keyframes spark {
+  0% { transform: translate(calc(var(--x) * 1px), 0) scale(.4); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: .9; }
+  100% { transform: translate(calc((var(--x) + var(--dx)) * 1px), -190px) scale(1) rotate(160deg); opacity: 0; }
+}
+/* the Register button changes colour once, after the confetti, to draw the eye (a colour shift, the brand's hover language) */
+.breathe { animation: breathe 1s ease-in-out 6.85s 1 both; }
+.still .breathe { animation: none; }
+@keyframes breathe { 0%, 100% { background-color: var(--magenta); } 50% { background-color: var(--burgundy); } }
+
+/* the box as it stays once opened, and on a return visit */
+.done .lid { transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); z-index: 1; }
+.done .loop, .done .knot, .done .tail { opacity: 0; }
+.done .lidRibbon, .done .bodyRibbon, .done .bodyBand { opacity: 0; }
+.done .card { transform: translateY(var(--cy)); opacity: 1; }
+
+/* confetti: brand diamonds burst from the open box and fly out from BEHIND the lid, card and body, so none settle on them */
+.confetti { position: absolute !important; z-index: 0; left: 50%; bottom: 196px; width: 0; height: 0; pointer-events: none; }
+.bit { position: absolute; left: 0; top: 0; width: calc(11px * var(--s)); height: calc(14px * var(--s)); clip-path: var(--facet);
+  animation: burst 2.6s cubic-bezier(.16, .8, .36, 1) calc((3400 + var(--d)) * 1ms) both; }
+.confetti2 { bottom: 300px; }
+.confettiBig .bit { animation-duration: 3.6s; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+.confetti2 .bit { animation-duration: 3s; animation-delay: calc((4600 + var(--d)) * 1ms); }
+@keyframes burst {
+  0% { transform: translate(-50%, 0) scale(.3) rotate(0deg); opacity: 0; }
+  6% { opacity: 1; }
+  38% { transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)) scale(1) rotate(calc(var(--r) * .4deg)); }
+  55% { opacity: 1; }
+  100% { transform: translate(calc(var(--x) * 1.3px), calc((var(--y) + var(--f)) * 1px)) scale(.85) rotate(calc(var(--r) * 1deg)); opacity: 0; }
+}
+.tone_magenta { background: var(--magenta); }
+.tone_rose { background: var(--rose); }
+.tone_purple { background: var(--purple); }
+.tone_white { background: var(--white); }
+.tone_burgundy { background: var(--burgundy); }
+
+.hero .gift a.alt { border-color: var(--purple); }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .hero > div.grid.grid { row-gap: 10px; }
+  .visual { order: -1; min-height: 0; padding-top: 104px; }
+  .boxBtn { --hop: -9px; --z: .7; --lx: -10px; --ly: -220px; --lr: -6deg; --cy: -172px; }
+  /* the voucher is a little wider than the box here, and the hero's body tier is 15px, so the hotel's name stays on one
+     line (a name never breaks; shrink the type instead, design rule 2a) */
+  .hero { --fs-body: 15px; }
+  .card { width: 332px; margin-left: -166px; }
+  .cardBody { padding: 22px 10px 18px 30px; }
+  .cardStub { padding: 10px 10px 20px 30px; }
+  .cardRibbon { left: 10px; width: 9px; }
+  .cardKnot { left: 3px; }
+  .hero .gift p.giftLede { margin-bottom: 18px; }
+  /* phone: the second action is a quiet text link under the main button, so the offer and the button fit one screen */
+  .hero .gift a.alt { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; background: none; border: 0; color: var(--purple);
+    font-size: var(--fs-body); text-decoration: underline; text-underline-offset: 4px; }
+  .hero .gift a.alt::after, .hero .gift a.alt::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .lines > *, .idle, .idle *, .idle .lid, .opening, .opening *, .done, .done *, .breathe { animation: none !important; }
+  .sparkles { display: none; }
+  .out { transition: none; }
+  .opening .lid { transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); }
+  .opening .loop, .opening .knot, .opening .tail, .opening .lidRibbon, .opening .bodyRibbon, .opening .bodyBand, .confetti { opacity: 0; }
+  .opening .card { transform: translateY(var(--cy)); opacity: 1; }
+  .opening .lid { z-index: 1; }
+  .opening .card > span { opacity: 1; }
+}
