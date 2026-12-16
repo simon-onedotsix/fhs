@@ -123,6 +123,19 @@
 .root .nav__list a:hover { color: var(--magenta); }
 .root .nav__list a[aria-current="page"] { border-bottom-color: var(--magenta); color: var(--purple); }
 .root .nav .btn { margin-left: 8px; min-height: 44px; padding: 0 16px; font-size: 15px; }
+/* "Library": a tab whose two pages open under it on hover, keyboard focus or a click (Ahmed, 16 Dec 2026) */
+.root .nav__drop { position: relative; }
+.root .nav__drop > button { display: flex; align-items: center; gap: 7px; padding: 10px 8px; font: inherit; font-size: 14px; color: var(--ink); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; cursor: pointer; white-space: nowrap; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.root .nav__drop > button::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease); }
+.root .nav__drop > button:hover { color: var(--magenta); }
+.root .nav__drop > button.is-here { border-bottom-color: var(--magenta); color: var(--purple); }
+.root .nav__sub { position: absolute; top: 100%; left: 0; min-width: 184px; list-style: none; margin: 0; padding: 6px 0; background: var(--cream); border: 1px solid var(--line); border-top: 3px solid var(--magenta); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s linear .18s; }
+.root .nav__drop:hover .nav__sub, .root.nojs .nav__drop:focus-within .nav__sub, .root .nav__drop.is-open .nav__sub { opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--ease), transform .18s var(--ease); }
+.root .nav__drop:hover > button::after, .root .nav__drop.is-open > button::after { transform: translateY(1px) rotate(225deg); }
+.root .nav__sub a { padding: 10px 16px; border-bottom: 0; }
+.root .nav__sub a[aria-current="page"] { border-bottom: 0; color: var(--magenta); }
+@media (prefers-reduced-motion: reduce) { .root .nav__sub, .root .nav__drop > button::after { transition: none; } }
+.root .menu__group .label { margin: 18px 0 0; }
 .root .menu { display: none; }
 .root .menu summary { list-style: none; cursor: pointer; font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 12px 0 12px 12px; color: var(--purple); }
 .root .menu summary::-webkit-details-marker { display: none; }
@@ -1237,3 +1250,140 @@
 .root .head--name { grid-template-columns: minmax(0, 1fr); align-items: start; }
 .root .head--name > div { container-type: inline-size; }
 .root .head--name h2 { font-size: min(var(--fs-h2), calc(100cqi / 12.8)); }
+
+/* Start-up Den (pages/living/startup-den.jsx, 15 Dec 2026): eligibility grid, key dates in the band, facet lists */
+.root .crit { margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.root .crit > div { border-top: 2px solid var(--purple); padding-top: 14px; }
+.root .crit b { display: block; font-weight: 500; font-size: var(--fs-meta); text-transform: uppercase; letter-spacing: .14em; color: var(--magenta); margin-bottom: 8px; }
+.root .crit p { margin: 0; font-size: var(--fs-body); line-height: 1.45; }
+.root .crit + .classlist { margin-top: 44px; }
+@media (max-width: 900px) { .root .crit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .root .crit { grid-template-columns: 1fr; } }
+
+.root .denlist { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.root .denlist li { font-size: var(--fs-body); line-height: 1.45; padding-left: 20px; position: relative; }
+.root .denlist li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 9px; background: var(--magenta); clip-path: var(--facet); }
+.root .denlist b, .root .denlist strong { font-weight: 500; }
+.root .denlist--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+@media (max-width: 760px) { .root .denlist--cols { grid-template-columns: 1fr; } }
+
+.root .dates { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.root .dates > li { border-left: 1px solid var(--line-dark); padding: 6px 28px 2px; }
+.root .dates > li:first-child { border-left: 0; padding-left: 0; }
+.root .dates b { display: block; font-weight: 500; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.05; letter-spacing: -0.02em; color: var(--on-dark); white-space: nowrap; }
+.root .dates span { display: block; margin-top: 10px; font-size: var(--fs-body); }
+.root .dates i { display: block; font-style: normal; margin-top: 2px; font-size: var(--fs-meta); color: var(--on-dark-faint); }
+@media (max-width: 760px) { .root .dates { grid-template-columns: 1fr; gap: 20px; } .root .dates > li { border-left: 0; padding: 0; } }
+
+/* the route: every winner since 2024, then FHS Living (open slot) and the FHS World 2027 prize. A real sequence,
+   so it reads left to right on a line; on phones it runs down a vertical line. Draws once when in view. */
+.root .denroute { --n: 6; list-style: none; margin: 64px 0 0; padding: 30px 0 0; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 18px; }
+.root .denroute::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--purple); transform-origin: left; }
+.root .denroute > li { position: relative; display: flex; flex-direction: column; }
+.root .denroute > li::before { content: ""; position: absolute; top: -30px; left: 0; width: 16px; height: 16px; background: var(--purple); clip-path: var(--facet); }
+.root .denroute__next::before { background: var(--magenta) !important; }
+.root .denroute__stop { font-size: var(--fs-meta); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); margin-bottom: 12px; text-wrap: balance; line-height: 1.4; height: 2.8em; }
+.root .denwin { margin: 0; flex: 1; display: flex; flex-direction: column; background: var(--cream-light); border-top: 3px solid var(--magenta); }
+.root .denwin img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.root .denwin figcaption, .root .denwin--open, .root .denwin--prize { padding: 14px 14px 16px; }
+.root .denwin b { display: block; font-weight: 500; font-size: var(--fs-body); color: var(--purple); }
+.root .denwin span { display: block; font-size: var(--fs-meta); color: var(--ink-soft); line-height: 1.4; margin-top: 2px; }
+.root .denwin p { margin: 10px 0 0; font-size: var(--fs-meta); line-height: 1.45; text-wrap: pretty; }
+.root .denwin--open { background: transparent; border: 1px dashed var(--magenta); border-top: 3px solid var(--magenta); text-decoration: none; color: inherit; justify-content: flex-end; aspect-ratio: auto; transition: background .24s var(--ease), color .24s var(--ease); }
+.root .denwin--open:hover, .root .denwin--open:focus-visible { background: var(--purple); }
+.root .denwin--open:hover b, .root .denwin--open:hover span, .root .denwin--open:focus-visible b, .root .denwin--open:focus-visible span { color: var(--white); }
+.root .denwin__go { margin-top: 14px !important; font-weight: 500; color: var(--magenta) !important; }
+.root .denwin--prize { background: var(--purple); border-top-color: var(--magenta); justify-content: flex-end; }
+.root .denwin--prize b { color: var(--white); }
+.root .denwin--prize span { color: var(--on-dark-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .root.js .denroute::before { transform: scaleX(0); transition: transform 1.2s linear; }
+  .root.js .denroute.is-in::before { transform: none; }
+  .root.js .denroute > li { opacity: 0; transition: opacity .3s var(--ease) calc(var(--i) * .2s); }
+  .root.js .denroute.is-in > li { opacity: 1; }
+}
+@media (max-width: 1100px) {
+  .root .denroute { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 18px; }
+  .root .denroute::before { display: none; }
+  .root .denroute > li::before { top: -24px; }
+}
+@media (max-width: 620px) {
+  .root .denroute { grid-template-columns: 1fr; padding: 0 0 0 30px; gap: 28px; }
+  .root .denroute::before { display: block; left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; }
+  .root.js .denroute::before { transform: scaleY(0); }
+  .root.js .denroute.is-in::before { transform: none; }
+  .root .denroute > li::before { top: 2px; left: -30px; }
+  .root .denroute__stop { height: auto; }
+  .root .denwin { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
+  .root .denwin--open, .root .denwin--prize { display: flex; }
+}
+
+/* hero: days left to apply (counted in the browser) */
+.root .denclock { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.root .denclock__n b { color: var(--magenta); font-variant-numeric: tabular-nums; }
+
+/* who should apply: three hard limits as numbers, then the funding ladder */
+.root .denlimits { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.root .denlimits li { border-top: 2px solid var(--purple); padding-top: 14px; }
+.root .denlimits b { display: block; font-size: var(--fs-h2); font-weight: 500; line-height: 1; letter-spacing: -.03em; color: var(--purple); white-space: nowrap; }
+.root .denlimits span { display: block; margin-top: 10px; font-size: var(--fs-body); line-height: 1.45; max-width: 32ch; }
+.root .denstage { margin-top: 40px; }
+.root .denstage .label { margin: 0 0 10px; color: var(--purple); }
+.root .denstage ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.root .denstage li { background: var(--purple); color: var(--white); font-size: var(--fs-meta); font-weight: 500; padding: 12px 12px; line-height: 1.3; }
+.root .denstage li.is-out { background: transparent; color: var(--ink-soft); border: 1px dashed var(--line-strong); font-weight: 400; }
+@media (max-width: 760px) {
+  .root .denlimits { grid-template-columns: 1fr; gap: 22px; }
+  .root .denstage ol { grid-template-columns: 1fr 1fr; }
+  .root .denstage li.is-out { grid-column: 1 / -1; }
+}
+
+/* the band: a line from today to the pitches, then the ten minutes on stage */
+.root .dentime { margin-top: 40px; }
+.root .dentime__track { position: relative; height: 2px; background: var(--line-dark); margin: 72px 0 32px; }
+.root .dentime__pin { position: absolute; top: 1px; width: 0; height: 0; }
+.root .dentime__pin::before { content: ""; position: absolute; top: -8px; left: -8px; width: 16px; height: 16px; background: var(--white); clip-path: var(--facet); }
+.root .dentime__pin:last-child::before { left: -16px; }
+.root .dentime__pin i, .root .dentime__today i { position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); font-style: normal; font-size: var(--fs-meta); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+.root .dentime__pin:last-child i { transform: translateX(-100%); }
+.root .dentime__today { position: absolute; top: -8px; height: 18px; width: 2px; background: var(--rose); }
+.root .dentime__today i { bottom: 22px; transform: none; color: var(--rose); }
+.root .denclockface { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.root .denclockface div { padding: 18px 20px; border-top: 3px solid var(--magenta); background: rgba(255, 255, 255, .08); }
+.root .denclockface div + div { border-top-color: var(--rose); }
+.root .denclockface b { display: block; font-size: var(--fs-body); font-weight: 500; color: var(--white); }
+.root .denclockface span { display: block; margin-top: 2px; font-size: var(--fs-meta); color: var(--on-dark-soft); }
+@media (max-width: 760px) { .root .dentime__track { display: none; } }
+
+/* judges: an open slot while the panel is announced */
+.root .denjudge--tba .window { aspect-ratio: 9 / 11; display: flex; align-items: flex-end; padding: 16px; background: transparent; border: 1px dashed var(--line-strong); }
+.root .denjudge--tba .window span { font-size: var(--fs-meta); font-weight: 500; color: var(--purple); text-wrap: balance; }
+
+/* the winner's ticket: cut corners, the faceted shape on its side */
+.root .denticket { margin-top: 24px; padding: 22px 28px; background: var(--purple); color: var(--white); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+.root .denticket .label { display: block; color: var(--rose); }
+.root .denticket b { display: block; margin-top: 8px; font-size: var(--fs-body); font-weight: 500; }
+.root .denticket span:last-child { display: block; margin-top: 2px; font-size: var(--fs-meta); color: var(--on-dark-soft); }
+
+/* alumni: two counter-drifting rows of logos (names in type where no clean logo exists) */
+.root .denlogos { overflow: hidden; display: grid; gap: 10px; margin-top: 36px; }
+.root .denlogos__row { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; width: max-content; }
+.root .denlogo { flex: 0 0 188px; height: 88px; display: flex; align-items: center; justify-content: center; padding: 14px 22px; background: var(--cream-light); }
+.root .denlogo img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.root .denlogo span { font-size: var(--fs-body); font-weight: 500; color: var(--purple); text-align: center; line-height: 1.2; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .root.js .denlogos__row { animation: tick 120s linear infinite; }
+  .root.js .denlogos__row--rev { animation-direction: reverse; }
+  .root .denlogos:hover .denlogos__row { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root .denlogos { overflow-x: auto; }
+  .root .denlogos__row { padding-inline: var(--gutter); }
+  .root .denlogo[aria-hidden] { display: none; }
+}
+.root.nojs .denlogos { overflow-x: auto; }
+.root.nojs .denlogo[aria-hidden] { display: none; }
+
+.root .prize { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.root .prize h3 { font-weight: 500; color: var(--purple); border-top: 2px solid var(--purple); padding-top: 14px; margin: 0; }
+@media (max-width: 760px) { .root .prize { grid-template-columns: 1fr; } }

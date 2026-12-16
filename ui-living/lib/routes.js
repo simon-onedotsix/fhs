@@ -8,6 +8,8 @@ export const R = {
 	investors: '/living/investors',
 	'who-is-in-the-room': '/living/founding-advisors',
 	partners: '/living/partners',
+	// the Start-up Den pitch competition (menu label "Startups", Ahmed, 15 Dec 2026)
+	'startup-den': '/living/startup-den',
 	register: '/living/register-interest',
 	about: '/living/about',
 	contact: '/living/contact',

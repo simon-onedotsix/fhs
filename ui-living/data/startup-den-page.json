@@ -1,0 +1,131 @@
+{
+	"entry": "343948",
+	"blocks": [
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "hero",
+			"textBlocks": [
+				{
+					"body": "<h2>Pitch to the room<br>that invests.</h2><p>Five finalists pitch live at FHS Living to the investors, developers and operators who buy, build and run living assets.</p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "proven",
+			"textBlocks": [
+				{
+					"body": "<h2>Proven in Riyadh and Dubai.</h2><p>Every Start-up Den winner since 2024, and where the next one goes. Win at FHS Living and you earn a place in Start-up Den at FHS World 2027.</p><p>Europe’s living sector is now its largest real estate investment class: <strong>€62.2bn invested in 2025, up 22%</strong> (JLL). The capital has arrived. The operating problems are still open.</p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "who",
+			"textBlocks": [
+				{
+					"body": "<h2>Who should apply.</h2><p>Early-stage companies whose product serves at least one of the nine living asset classes.</p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_impactFigures_BlockType",
+			"anchorId": "limits",
+			"impactFigures": [
+				{
+					"figure": "€3M",
+					"label": "revenue a year at most. Pre-revenue is welcome with a live MVP or pilots."
+				},
+				{
+					"figure": "€5M",
+					"label": "raised at most, from bootstrapped to early Series A."
+				},
+				{
+					"figure": "2–50",
+					"label": "people on the team."
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "criteria",
+			"textBlocks": [
+				{
+					"body": "<h3>Sector</h3><p>PropTech, living tech or hospitality tech serving at least one living asset class.</p>"
+				},
+				{
+					"body": "<h3>Market</h3><p>Based in Europe or expanding into Europe. Middle East founders targeting Europe are welcome.</p>"
+				},
+				{
+					"body": "<h3>Product</h3><p>A live product, MVP or pilot with at least one owner, developer or operator.</p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "apply",
+			"textBlocks": [
+				{
+					"body": "<h2>Five minutes to win the room.</h2><p>Five finalists pitch on stage at FHS Living, Paris.</p><p><a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CynbjH5LUUqIhntljO8w5Rl1ToOukKpGp8kJglcPeHBUMkY1VjFRWFdZVU9VV1FMTTJEM0dITUlMSC4u\">Apply to pitch</a></p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_impactFigures_BlockType",
+			"anchorId": "dates",
+			"impactFigures": [
+				{
+					"figure": "24 January 2027",
+					"label": "Applications close"
+				},
+				{
+					"figure": "1 February 2027",
+					"label": "Finalists announced"
+				},
+				{
+					"figure": "23–24 February 2027",
+					"label": "Live pitches. Winner named on the final day"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "scoring",
+			"textBlocks": [
+				{
+					"body": "<h2>What the judges score.</h2><p>Six criteria, scored across the pitch and the questions.</p><ul><li><strong>Relevance to living:</strong> solves a real problem for one or more living asset classes.</li><li><strong>Innovation:</strong> a new approach, not a rebadged hotel or office product.</li><li><strong>Impact on asset performance:</strong> a clear effect on occupancy, income, costs, build time or ESG.</li><li><strong>Business model and traction:</strong> who pays, pilots or clients signed, revenue to date.</li><li><strong>Scalability in Europe:</strong> works across countries, operators and asset types.</li><li><strong>Pitch quality:</strong> clear, credible and within time.</li></ul>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "judges",
+			"textBlocks": [
+				{
+					"body": "<h2>The judges.</h2><p>Senior figures from the living sector, alongside venture investors and innovation experts.</p>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "receive",
+			"textBlocks": [
+				{
+					"body": "<h2>What finalists receive.</h2><h3>Every finalist</h3><ul><li>A live pitch in front of investors, developers and operators.</li><li>A complimentary Delegate Pass for one founder, both days. A second team member attends at a 40% discount.</li><li>Direct feedback from the judging panel.</li><li>Visibility across FHS Living channels, the event app and media partners.</li><li>Access to the networking and drinks on day one.</li></ul>"
+				},
+				{
+					"body": "<h3>The winner</h3><ul><li>Or a complimentary pass to another 2027 FHS event.</li><li>A feature in FHS Living post-event content.</li><li>A profile on the Start-up Den page of the FHS website.</li></ul>"
+				}
+			]
+		},
+		{
+			"__typename": "fhisContentBlocks_text_BlockType",
+			"anchorId": "alumni",
+			"textBlocks": [
+				{
+					"body": "<h2>They pitched before you.</h2><p>48 start-ups have pitched at Start-up Den since 2023, in Riyadh, Abu Dhabi and Dubai.</p>"
+				}
+			]
+		}
+	]
+}

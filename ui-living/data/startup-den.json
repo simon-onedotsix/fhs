@@ -1,5 +1,5 @@
 {
- "_source": "Lyza Rashid, 'Website changes - 30 Nov.docx': the confirmed judges for the FHS Living Start-up Den. A judge who is in the Swapcard Speakers group is drawn from Swapcard (photo, title, link to the speaker page); otherwise from the details below (Kamaldeep Manaktala: Swapcard speaker data saved 3 Nov 2026).",
+ "_source": "Lyza Rashid, 'Website changes - 30 Nov.docx': the confirmed judges for the FHS Living Start-up Den. A judge who is in the Swapcard Speakers group is drawn from Swapcard (photo, title, link to the speaker page); otherwise from the details below (Kamaldeep Manaktala: Swapcard speaker data saved 3 Nov 2026). Winners and alumni: researched 15 Dec 2026 from the Swapcard agendas, the CMS, SharePoint and press, detail and sources in 01_Website/_research/startup-den-brief/den-history.md. Ahmed: Start-up Den only (no PitchPoint, no UN Tourism Women in Tech); a winner not recorded anywhere is left out.",
  "session": "start.?up den",
  "judges": [
   {
@@ -12,7 +12,49 @@
    "name": "Jonathan Worsley",
    "title": "Chairman",
    "company": "The Bench",
-   "photo": null
+   "photo": "/assets/img/living/v3/photo/chairman.webp"
   }
+ ],
+ "winners": [
+  {
+   "event": "FHS Saudi Arabia 2024",
+   "name": "Sam Payrovi",
+   "title": "Co‑Founder",
+   "company": "ARKHAUS",
+   "built": "A floating social club.",
+   "photo": "den/winners/sam-payrovi.webp"
+  },
+  {
+   "event": "FHS Saudi Arabia 2025",
+   "name": "Asif Alidina",
+   "title": "Co‑Founder and CEO",
+   "company": "Inntelo AI",
+   "built": "An AI concierge for hotels. It signed City Blue Hotels after the win.",
+   "photo": "den/winners/asif-alidina.webp"
+  },
+  {
+   "event": "FHS Saudi Arabia 2026",
+   "name": "Sabrine Chennaoui",
+   "title": "CEO",
+   "company": "MONSAPO",
+   "built": "Turns used cooking oil into cleaning products for hotels.",
+   "photo": "den/winners/sabrine-chennaoui.webp"
+  },
+  {
+   "event": "FHS World 2026",
+   "name": "Satyaveer Paul",
+   "title": "Founder and CEO",
+   "company": "Majesty Experiences",
+   "built": "An operating system for luxury restaurants, chosen from nine finalists.",
+   "photo": "den/winners/satyaveer-paul.webp"
+  }
+ ],
+ "alumni": [
+  { "event": "FHS Saudi Arabia 2023", "startups": ["Neoma", "Tranquil", "inHovate", "Kotozna", "Matbakhi", "Hotelverse", "GauVendi", "Fine Dine Club", "Neoke", "Winnow"] },
+  { "event": "FHS 2023", "startups": ["Klimato", "Buk Technology", "Thirty Sleeps", "Neumo", "Burnt", "Xenios Academy", "PerfectCheck", "Drink Dry", "Gimly", "Holoconnects", "ExploreTECH"] },
+  { "event": "FHS Saudi Arabia 2024", "startups": ["ARKHAUS", "Instio Experiences", "Tenance", "Beyond Bamboo", "SparkleHaze Innovations", "StayK"] },
+  { "event": "FHS Saudi Arabia 2025", "startups": ["Inntelo AI", "The Natural Bottle", "Qantara", "Barriya", "Meyraki", "AQUIVIO"] },
+  { "event": "FHS Saudi Arabia 2026", "startups": ["MONSAPO", "Emtethal", "Arabian Haven", "HiHome", "ReelStay", "ChiefPAISA", "AuraViews"] },
+  { "event": "FHS World 2026", "startups": ["Majesty Experiences", "Nettle AI", "SetLux", "Rayn", "Bilqis GreenTech", "2 Keys Revenue Intelligence", "EnthalpyX", "MintHR"] }
  ]
 }

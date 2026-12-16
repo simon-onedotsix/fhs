@@ -376,7 +376,9 @@
    "company": "Zoku",
    "focus": [
     "Co-Living",
-    "Serviced Living"
+    "Serviced Living",
+    "Hotels & Resorts",
+    "Mixed Use"
    ],
    "geographies": "Europe, North America",
    "photo": "assets/img/advisors/hans-meyer.jpg"
@@ -632,8 +634,8 @@
   "Co-Living": 10,
   "Shared Ownership": 0,
   "Club Concepts": 5,
-  "Mixed Use": 23,
-  "Hotels & Resorts": 32
+  "Mixed Use": 24,
+  "Hotels & Resorts": 33
  },
  "order": [
   "Branded Residences",

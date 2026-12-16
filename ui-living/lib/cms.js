@@ -1,5 +1,5 @@
-// What the FHS Living team edits outside the code: the Founding Advisors, pass prices, articles, the travel page and
-// the case studies in Craft, partners and the programme in Swapcard. Read when the app is built ("Deploy FHS
+// What the FHS Living team edits outside the code: the Founding Advisors, pass prices, articles, the travel page,
+// the case studies and the Start-up Den page's words in Craft, partners and the programme in Swapcard. Read when the app is built ("Deploy FHS
 // frontend"), and again by each Living page on the live site at most every REVALIDATE seconds, so an edit shows within
 // about 5 minutes without a deploy. Each loader returns the shape of its saved snapshot in ui-living/data plus `source`.
 // When a source cannot be read, the build falls back to that snapshot, so an outage never stops the build for every
@@ -8,6 +8,9 @@ import { gql } from '@apollo/client'
 import craftApolloClient from '../../pages/api/apollo'
 import { parseCases, slugify } from './cases'
 import { parseProgramme } from './programme'
+import { parseDen } from './startup-den'
+import { cleanHtml } from './craft-page'
+import denPageSaved from '../data/startup-den-page.json'
 import advisorsSaved from '../data/advisors.json'
 import passesSaved from '../data/passes.json'
 import librarySaved from '../data/library.json'
@@ -255,3 +258,27 @@ export const loadCases = loader('case studies', async () => {
 	}
 	return parseCases(d.entry.fhisContentBlocks, people, CLASSES, tidy)
 }, casesSaved)
+
+// The Start-up Den page's words: Craft's "Start-up Den" Living page (slug startup-den, entry 343948), one module per
+// part of the page (format in ./startup-den.js). While that page is switched off in Craft the site shows the words
+// saved with the code (data/startup-den-page.json, written by site/tools/seed_startup_den.mts); once it is on, an edit
+// shows within about 5 minutes.
+const readDen = loader('Start-up Den page', async () => {
+	const d = await craft(`{ entry(site: "${SITE}", section: "${SITE}Pages", slug: "startup-den") { ... on ${SITE}Pages_page_Entry { fhisContentBlocks {
+		__typename
+		... on fhisContentBlocks_text_BlockType { anchorId textBlocks { ... on textBlocks_BlockType { body } } }
+		... on fhisContentBlocks_impactFigures_BlockType { anchorId impactFigures { ... on impactFigures_BlockType { figure label } } } } } } }`)
+	return d.entry ? { blocks: d.entry.fhisContentBlocks } : { ...denPageSaved, off: true }
+}, denPageSaved)
+export async function loadDen() {
+	const d = await readDen()
+	try {
+		return { ...parseDen(d.blocks, cleanHtml), source: d.off ? 'saved (page off in Craft)' : d.source }
+	} catch (e) {
+		// a module emptied or a date mistyped in Craft: on the live site the refresh fails and Next keeps the last good
+		// page; a build (every event at once) must not stop, so it uses the saved words
+		if (process.env.NODE_ENV === 'production' && !BUILDING) throw e
+		console.warn(`FHS Living: ${e.message}; Start-up Den from the saved words`)
+		return { ...parseDen(denPageSaved.blocks, cleanHtml), source: 'snapshot' }
+	}
+}
