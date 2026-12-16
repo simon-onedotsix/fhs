@@ -77,7 +77,8 @@ export function keepNames(rootEl) {
 // The picture every Living page shows when its link is shared: the one set in Craft (SEOmatic Global SEO image of the
 // FHS Living site, read by loadShare() in ../lib/cms.js and passed in as `share`), else this file (Ahmed, 16 Dec 2026:
 // "all the pages of living should show one photo").
-const SHARE = { url: `${SITE}/assets/img/living/v3/og.jpg`, width: '1200', height: '630',
+// LinkedIn and Facebook cache an image by its address: a new default picture needs a NEW file name, never a replaced file
+const SHARE = { url: `${SITE}/assets/img/living/v3/share-20261216.jpg`, width: '1200', height: '630',
 	alt: 'FHS Living: Where hospitality reimagines real estate. 23–24 February 2027, Pullman Paris Montparnasse.' }
 
 // The shell every FHS Living page shares: head tags, events bar, header, footer. `path` overrides the canonical URL for

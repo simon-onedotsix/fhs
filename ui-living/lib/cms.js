@@ -285,7 +285,7 @@ export async function loadDen() {
 
 // The picture shown when a Living link is shared (LinkedIn, Facebook, WhatsApp, X): ONE image for every Living page
 // (Ahmed, 16 Dec 2026). The team sets it in Craft: SEOmatic > Global SEO > site "FHS Living" > SEO Image (SEOmatic crops
-// it to 1200x630). While that is empty the pages use /assets/img/living/v3/og.jpg. Returns { url, width, height, alt }
+// it to 1200x630). While that is empty the pages use the default file named in ../site/page.jsx (SHARE). Returns { url, width, height, alt }
 // or null; `null` from Craft means "use the default file".
 const readShare = loader('share image', async () => {
 	const d = await craft(`{ seomatic(site: "${SITE}", asArray: true) { metaTagContainer } }`)
