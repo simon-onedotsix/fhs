@@ -6,7 +6,9 @@
 // analytics and logs), and a code cannot be edited into someone else's.
 //
 // Uses the site's existing HUBSPOT_ACCESS_TOKEN (Vercel env, the same key pages/api/delegate-auth.js reads contacts
-// with). Every failure falls back quietly to the unnamed page: a gift page must never show an error.
+// with). A code HubSpot does not know is a 404 (Ahmed, 16 Dec 2026: the gift must read as exclusive, so a wrong or
+// edited code shows "not found", never the gift). If HubSpot cannot be asked (timeout, error), the page falls back to
+// the gift without a name, so a real recipient never sees "not found" because of an outage.
 
 const API = 'https://api.hubapi.com'
 const CODE = /^[0-9A-HJKMNP-TV-Z]{6,12}$/  // Crockford base32: no I, L, O or U, so codes read clearly
@@ -28,7 +30,7 @@ export function cleanName(raw) {
 async function hubspot(path, init = {}, token = process.env.HUBSPOT_ACCESS_TOKEN) {
 	if (!token) return null
 	const ctrl = new AbortController()
-	const timer = setTimeout(() => ctrl.abort(), 2500)
+	const timer = setTimeout(() => ctrl.abort(), 4000)  // HubSpot search sometimes takes over 2.5s (16 Dec 2026: 1 in 6)
 	try {
 		const res = await fetch(API + path, {
 			...init,
@@ -45,10 +47,10 @@ async function hubspot(path, init = {}, token = process.env.HUBSPOT_ACCESS_TOKEN
 	}
 }
 
-// the contact holding this code, or null
+// the contact holding this code; false when HubSpot answered and nobody holds it; null when HubSpot could not be asked
 export async function findGiftContact(code) {
-	if (!code) return null
-	const data = await hubspot('/crm/v3/objects/contacts/search', {
+	if (!code) return false
+	const ask = () => hubspot('/crm/v3/objects/contacts/search', {
 		method: 'POST',
 		body: JSON.stringify({
 			filterGroups: [{ filters: [{ propertyName: 'living_christmas_gift_code', operator: 'EQ', value: code }] }],
@@ -56,8 +58,11 @@ export async function findGiftContact(code) {
 			limit: 2,
 		}),
 	})
-	const hits = data?.results || []
-	if (hits.length !== 1) return null  // none, or (never expected) a duplicate code: show the unnamed page
+	const data = (await ask()) || (await ask())  // one retry: a slow answer should not cost a real name or a 404
+	if (!data) return null  // HubSpot not reachable: the unnamed gift, not a 404
+	const hits = data.results || []
+	if (hits.length === 0) return false  // no such code: 404
+	if (hits.length !== 1) return null  // (never expected) a duplicate code: the unnamed gift
 	return { id: hits[0].id, firstName: cleanName(hits[0].properties?.firstname), opened: hits[0].properties?.living_christmas_gift_opened || '' }
 }
 
