@@ -37,19 +37,19 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 </section>
 
 <section class="tor on-white" aria-label="Advisory Board Terms of Reference">
-  <div class="wrap tor__grid">
+  <div class="wrap tor__grid"><!--slot:terms-->
     <aside class="tor__side">
       <dl class="tor__meta">
         <div><dt>Organiser</dt><dd>The Bench Conference LLC</dd></div>
         <div><dt>Applies to</dt><dd>All FHS editions</dd></div>
-        <div><dt>Updated</dt><dd>October 2026</dd></div>
+        <div><dt>Updated</dt><dd>December 2026</dd></div>
       </dl>
       <nav class="tor__toc" aria-label="Contents">
         <ol>
           <li><a href="#tor-purpose"><span>01</span>Purpose and status</a></li>
           <li><a href="#tor-organiser"><span>02</span>Organiser</a></li>
           <li><a href="#tor-membership"><span>03</span>Membership</a></li>
-          <li><a href="#tor-role"><span>04</span>Role and contribution</a></li>
+          <li><a href="#tor-role"><span>04</span>Role and expected contribution</a></li>
           <li><a href="#tor-names"><span>05</span>Use of names, logos and images</a></li>
           <li><a href="#tor-conflicts"><span>06</span>Conflicts of interest and confidentiality</a></li>
           <li><a href="#tor-costs"><span>07</span>Costs, ending membership and review</a></li>
@@ -58,101 +58,99 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
     </aside>
 
     <div class="tor__body">
-      <p class="tor__intro">These terms apply to the Advisory Boards of every Future Hospitality Summit (FHS) edition. Each edition publishes its own list of members.</p>
+      <p class="tor__intro" data-balance>These terms apply to the Advisory Boards of every Future&nbsp;Hospitality&nbsp;Summit (FHS) edition. Each edition publishes its own list of members.</p>
 
       <section class="tor__sec" id="tor-purpose" aria-labelledby="tor-purpose-h">
-        <h2 id="tor-purpose-h"><span>01</span>Purpose and status</h2>
-        <p>The Advisory Board gives expert advice on the programme, themes and priorities of the relevant FHS edition. It helps keep the content relevant to investors, operators, governments and the wider hospitality community.</p>
+        <h2 id="tor-purpose-h" data-balance><span>01</span>Purpose and status</h2>
+        <p data-balance>The Advisory Board gives expert advice on the programme, themes and priorities of the relevant FHS edition. It helps keep the content relevant to investors, operators, governments and the wider hospitality community.</p>
         <ul>
-          <li>The Board is purely advisory. Its recommendations are not binding on The Bench or on any member.</li>
-          <li>The Board has no decision-making, financial, management or fiduciary authority.</li>
-          <li>The Board is entirely separate from the corporate governance of The Bench. Members are not directors, officers, employees, agents or shareholders of The Bench, and they take on no legal liability for its activities.</li>
-          <li>Membership creates no partnership, joint venture, sponsorship or commercial obligation for either side, unless both agree separately in writing.</li>
-          <li>Final decisions on the programme, speakers and partners rest with The Bench.</li>
+          <li data-balance>The Board is purely advisory. Its recommendations are not binding on The&nbsp;Bench or on any member.</li>
+          <li data-balance>The Board has no decision-making, financial, management or fiduciary authority.</li>
+          <li data-balance>The Board is entirely separate from the corporate governance of The&nbsp;Bench. Members are not directors, officers, employees, agents or shareholders of The&nbsp;Bench, and they take on no legal liability for its activities.</li>
+          <li data-balance>Membership creates no partnership, joint venture, sponsorship or commercial obligation for either side, unless both agree separately in writing.</li>
+          <li data-balance>Final decisions on the programme, speakers and partners rest with The&nbsp;Bench.</li>
         </ul>
       </section>
 
       <section class="tor__sec" id="tor-organiser" aria-labelledby="tor-organiser-h">
-        <h2 id="tor-organiser-h"><span>02</span>Organiser</h2>
-        <p>Each Advisory Board is convened by The Bench Conference LLC, trading as The Bench, which organises FHS and issues invitations to join the Board.</p>
-        <p>Where an edition is co-organised with a host partner, that partner has no authority over the Board.</p>
+        <h2 id="tor-organiser-h" data-balance><span>02</span>Organiser</h2>
+        <p data-balance>Each Advisory Board is convened by The&nbsp;Bench&nbsp;Conference&nbsp;LLC, trading as The&nbsp;Bench, which organises FHS and issues invitations to join the Board.</p>
+        <p data-balance>Where an edition is co-organised with a host partner, that partner has no authority over the Board.</p>
       </section>
 
       <section class="tor__sec" id="tor-membership" aria-labelledby="tor-membership-h">
-        <h2 id="tor-membership-h"><span>03</span>Membership</h2>
+        <h2 id="tor-membership-h" data-balance><span>03</span>Membership</h2>
         <h3>Composition</h3>
-        <p>Typically 8 to 15 members drawn from hotel owners and investors, operators, government and public bodies, international organisations, lenders and advisers. The Bench aims for a balance of sectors, regions and gender.</p>
+        <p data-balance>Members usually come from hotel owners and investors, operators, government and public bodies, international organisations, lenders and advisers. The&nbsp;Bench aims for a balance of sectors, regions and gender.</p>
         <h3>Individual or institutional members</h3>
         <div class="tor__pair">
-          <div><h4>Individual members</h4><p>Serve in a personal capacity. Their professional title is used for identification only.</p></div>
-          <div><h4>Institutional members</h4><p>Organisations such as a UN agency, ministry or tourism authority, represented by a person they nominate and may replace at any time by written notice.</p></div>
+          <div><h4>Individual members</h4><p data-balance>Serve in a personal capacity. Their professional title is used for identification only.</p></div>
+          <div><h4>Institutional members</h4><p data-balance>Organisations such as a UN&nbsp;agency, ministry or tourism authority, represented by a person they nominate and may replace at any time by written notice.</p></div>
         </div>
         <h3>Appointment</h3>
-        <p>By written invitation from The Bench, accepted in writing. Email is enough.</p>
+        <p data-balance>By written invitation from The&nbsp;Bench, accepted in writing. Email is enough.</p>
         <h3>Term</h3>
-        <p>One edition cycle, normally around 12 months, ending after the event. Membership can be renewed by mutual agreement.</p>
+        <p data-balance>One edition cycle, normally around 12 months, ending after the event. Membership can be renewed by mutual agreement.</p>
         <h3>Secretariat</h3>
-        <p>The Bench production team for each edition handles scheduling, papers, notes and member communication.</p>
+        <p data-balance>The&nbsp;Bench production team for each edition handles scheduling, papers, notes and member communication.</p>
       </section>
 
       <section class="tor__sec" id="tor-role" aria-labelledby="tor-role-h">
-        <h2 id="tor-role-h"><span>04</span>Role and expected contribution</h2>
-        <p>Members are asked to:</p>
+        <h2 id="tor-role-h" data-balance><span>04</span>Role and expected contribution</h2>
+        <p data-balance>Members are asked to:</p>
         <ul>
-          <li>Share views on market trends, priority topics and gaps in the programme</li>
-          <li>Suggest session themes, formats and potential speakers. All speaker invitations are made and approved by The Bench.</li>
-          <li>Complete a short pre-event questionnaire</li>
-          <li>Attend the edition where possible</li>
+          <li data-balance>Share views on market trends, priority topics and gaps in the programme</li>
+          <li data-balance>Suggest session themes, formats and potential speakers. All speaker invitations are made and approved by The&nbsp;Bench.</li>
+          <li data-balance>Complete a short pre-event questionnaire</li>
+          <li data-balance>Attend the edition where possible</li>
         </ul>
-        <p>Members are not expected to raise sponsorship, endorse sponsors or commercial products, or promote the event.</p>
+        <p data-balance>Members are not expected to raise sponsorship, endorse sponsors or commercial products, or promote the event.</p>
         <h3>Meetings</h3>
-        <p>Two to three virtual meetings per cycle, about 60 minutes each. Input can also be given by email or questionnaire. There is no quorum and no voting, as the Board makes no decisions.</p>
-        <h3>Time commitment</h3>
-        <p>Roughly 4 to 6 hours across the cycle, plus event attendance if the member chooses.</p>
+        <p data-balance>Usually one meeting per cycle: about 90 minutes if virtual, or about four hours if in person. A second meeting can be added if needed. Members can also give input by email or questionnaire. There is no quorum and no voting, as the Board makes no decisions.</p>
       </section>
 
       <section class="tor__sec" id="tor-names" aria-labelledby="tor-names-h">
-        <h2 id="tor-names-h"><span>05</span>Use of names, logos and images</h2>
-        <p>The Bench uses a member’s name, title, photo and short biography only to identify them as an Advisory Board member, on:</p>
+        <h2 id="tor-names-h" data-balance><span>05</span>Use of names, logos and images</h2>
+        <p data-balance>The&nbsp;Bench uses a member’s name, title, photo and short biography only to identify them as an Advisory Board member, on:</p>
         <ul>
-          <li>The edition website’s Advisory Board page</li>
-          <li>The event programme, app and on-site Advisory Board signage</li>
-          <li>Press releases and social media posts announcing the Board</li>
+          <li data-balance>The edition website’s Advisory Board page</li>
+          <li data-balance>The event programme, app and on-site Advisory Board signage</li>
+          <li data-balance>Press releases and social media posts announcing the Board</li>
         </ul>
         <h3>Institutional names and emblems</h3>
-        <p>An organisation’s name, logo or emblem is used only with its prior written approval of each format, and in line with its own brand rules. It will never be presented in a way that implies sponsorship, endorsement, partnership or co-organisation.</p>
+        <p data-balance>An organisation’s name, logo or emblem is used only with its prior written approval of each format, and in line with its own brand rules. It will never be presented in a way that implies sponsorship, endorsement, partnership or co-organisation.</p>
         <h3>Separation from sponsorship</h3>
-        <p>Advisory Board listings are kept separate from sponsor and partner listings.</p>
+        <p data-balance>Advisory Board listings are kept separate from sponsor and partner listings.</p>
         <h3>Withdrawal</h3>
-        <p>A member can ask to be removed from materials at any time. Digital materials will be updated within 10 working days.</p>
+        <p data-balance>A member can ask to be removed from materials at any time. Digital materials will be updated within 10 working days.</p>
       </section>
 
       <section class="tor__sec" id="tor-conflicts" aria-labelledby="tor-conflicts-h">
-        <h2 id="tor-conflicts-h"><span>06</span>Conflicts of interest and confidentiality</h2>
+        <h2 id="tor-conflicts-h" data-balance><span>06</span>Conflicts of interest and confidentiality</h2>
         <h3>Declaring interests</h3>
-        <p>Members tell the Secretariat about any commercial interest connected to their advice. The Secretariat keeps a register of declared interests.</p>
+        <p data-balance>Members tell the Secretariat about any commercial interest connected to their advice. The Secretariat keeps a register of declared interests.</p>
         <h3>Managing them</h3>
-        <p>Where a conflict exists, the member may still give general views, but The Bench makes any related decision independently. Membership gives no preferential access to speaking slots, sponsorship terms or commercial opportunities.</p>
+        <p data-balance>Where a conflict exists, the member may still give general views, but The&nbsp;Bench makes any related decision independently. Membership gives no preferential access to speaking slots, sponsorship terms or commercial opportunities.</p>
         <h3>Institutional members</h3>
-        <p>Nothing in these terms requires an institutional member to act against its own rules, mandate, privileges or immunities.</p>
+        <p data-balance>Nothing in these terms requires an institutional member to act against its own rules, mandate, privileges or immunities.</p>
         <h3>Confidentiality</h3>
-        <p>Draft programmes and unannounced speaker or partner names shared with the Board stay confidential until The Bench publishes them. Individual comments are not attributed publicly without consent.</p>
+        <p data-balance>Draft programmes and unannounced speaker or partner names shared with the Board stay confidential until The&nbsp;Bench publishes them. Individual comments are not attributed publicly without consent.</p>
         <h3>Data</h3>
-        <p>Personal data is handled under The Bench’s <a href="https://www.thebench.com/privacy">privacy policy</a> and UK GDPR.</p>
+        <p data-balance>Personal data is handled under The&nbsp;Bench’s <a href="https://www.thebench.com/privacy">privacy policy</a> and UK&nbsp;GDPR.</p>
       </section>
 
       <section class="tor__sec" id="tor-costs" aria-labelledby="tor-costs-h">
-        <h2 id="tor-costs-h"><span>07</span>Costs, ending membership and review</h2>
+        <h2 id="tor-costs-h" data-balance><span>07</span>Costs, ending membership and review</h2>
         <h3>Costs</h3>
-        <p>Membership is unpaid. Members receive a complimentary pass to the relevant edition. Travel and accommodation are not covered.</p>
+        <p data-balance>Membership is unpaid. Travel and accommodation are not covered.</p>
         <h3>Ending membership</h3>
-        <p>Either side can end membership at any time by written notice.</p>
+        <p data-balance>Either side can end membership at any time by written notice.</p>
         <h3>Review</h3>
-        <p>The Bench reviews these terms every year.</p>
+        <p data-balance>The&nbsp;Bench reviews these terms every year.</p>
         <h3>Status of these terms</h3>
-        <p>These terms set out how the Board works and do not create legally binding obligations, except sections 5 and 6, which both sides agree to honour.</p>
+        <p data-balance>These terms set out how the Board works and do not create legally binding obligations, except sections 5 and 6, which both sides agree to honour.</p>
       </section>
-
+<!--/slot:terms-->
       <div class="tor__ask">
         <p>Questions about the FHS Advisory Boards?</p>
         <a class="link link--dark" href="mailto:hello@thebench.com">hello@thebench.com</a>

@@ -124,30 +124,30 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="summit-title">Summit <br>contacts</h2><p class="shead__intro">Registration, programme and partnership teams for each summit, on each summit’s own site.</p>
 </div>
   <ul class="wrap summits" role="list">
-    <li data-ends="2027-02-24"><a class="summits__item" href="/living/contact">
+    <li data-summit="living" data-ends="2027-02-24"><a class="summits__item" href="/living/contact">
       <img src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Paris</span>
-      <span class="summits__go">Contact FHS Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-03-16"><a class="summits__item" href="https://brahic.com/">
+      <span class="summits__go">Contact <span class="nobr">FHS&nbsp;Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="brahic" data-ends="2027-03-16"><a class="summits__item" href="https://brahic.com/">
       <img src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200" loading="lazy" class="summits__logo summits__logo--brahic">
-      <span class="summits__city">Rio de Janeiro</span>
-      <span class="summits__go">Contact BRAHIC <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-04-14"><a class="summits__item" href="/sa/contact-us">
+      <span class="summits__city">Rio&nbsp;de&nbsp;Janeiro</span>
+      <span class="summits__go">Contact <span class="nobr">BRAHIC <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="sa" data-ends="2027-04-14"><a class="summits__item" href="/sa/contact-us">
       <img src="/corporate/assets/logos/events/fhs-saudi-arabia-madinah.png" alt="FHS Saudi Arabia" width="562" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Madinah</span>
-      <span class="summits__go">Contact FHS Saudi Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-04-29"><a class="summits__item" href="/africa/contact-us">
+      <span class="summits__go">Contact <span class="nobr">FHS&nbsp;Saudi&nbsp;Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="africa" data-ends="2027-04-29"><a class="summits__item" href="/africa/contact-us">
       <img src="/corporate/assets/logos/events/fhs-africa.png" alt="FHS Africa" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Kampala</span>
-      <span class="summits__go">Contact FHS Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-11-30"><a class="summits__item" href="/world/contact-us">
-      <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Ras Al Khaimah</span>
-      <span class="summits__go">Contact FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-12-31"><a class="summits__item" href="/egypt/contact-us">
+      <span class="summits__go">Contact <span class="nobr">FHS&nbsp;Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="egypt" data-ends="2027-10-13"><a class="summits__item" href="/egypt/contact-us">
       <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
       <span class="summits__city">Cairo</span>
-      <span class="summits__go">Contact FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
+      <span class="summits__go">Contact <span class="nobr">FHS&nbsp;Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="world" data-ends="2027-11-11"><a class="summits__item" href="/world/contact-us">
+      <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
+      <span class="summits__city">Ras&nbsp;Al&nbsp;Khaimah</span>
+      <span class="summits__go">Contact <span class="nobr">FHS&nbsp;World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
   </ul>
 </section>
 

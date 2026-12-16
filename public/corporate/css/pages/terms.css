@@ -37,3 +37,5 @@
   #cp .tor__side { position: static; }
   #cp .tor__pair { grid-template-columns: 1fr; }
 }
+#cp .tor__sec h2, #cp .tor__sec h3, #cp .tor__sec h4, #cp .tor__toc a, #cp .tor__meta dd, #cp .tor__intro { text-wrap: balance; }
+#cp .tor__sec p, #cp .tor__sec li { text-wrap: balance; }

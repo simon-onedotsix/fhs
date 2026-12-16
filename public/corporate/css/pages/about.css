@@ -14,6 +14,7 @@
 #cp .defs dt { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .875rem; color: var(--violet); padding-top: .2rem; }
 #cp .defs dd { margin: 0; font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.35; }
 #cp .ab-intro__copy { display: grid; gap: 1.25rem; max-width: 38em; color: var(--ink-soft); }
+#cp .ab-intro__copy > p { text-wrap: balance; }
 #cp .ab-intro__lead { font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem); line-height: 1.32; color: var(--ink); text-wrap: balance; }
 #cp .ab-intro__lead strong { font-weight: 600; color: var(--violet); }
 #cp .ab-intro__src { font-size: .8125rem; }
@@ -26,7 +27,7 @@
 #cp .summits__logo { height: clamp(34px, 3vw, 44px); width: auto; margin-bottom: 1.25rem; }
 #cp .summits__logo--brahic { height: clamp(23px, 2vw, 30px); margin-block: .35rem 1.65rem; }
 #cp .summits__city { font-weight: 600; font-size: 1.125rem; }
-#cp .summits__date { font-size: .9375rem; color: var(--on-violet); font-variant-numeric: tabular-nums; }
+#cp .summits__date { font-size: .9375rem; color: var(--on-violet); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #cp .summits__go { display: block; margin-top: .9rem; font-size: .9375rem; font-weight: 600; }
 #cp .summits__go .chev { display: inline-block; vertical-align: -.1em; margin-left: .35em; }
 #cp .summits__item:hover { background: var(--deep); }
@@ -101,3 +102,7 @@
   #cp .ct-people { grid-template-columns: 1fr; }
   #cp .defs div { grid-template-columns: 1fr; gap: .35rem; }
 }
+#cp .summits__city, #cp .summits__go { text-wrap: balance; }  /* not the date: text-wrap would undo its nowrap */
+#cp .summits__go .nobr { white-space: nowrap; }
+@media (max-width: 400px) { #cp .summits__date { font-size: .8125rem; } }
+@media (max-width: 340px) { #cp .summits__city { font-size: 1rem; } #cp .summits__date { font-size: .75rem; } #cp .summits__go { font-size: .8125rem; } }

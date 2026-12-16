@@ -48,35 +48,35 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
     <div class="hero__over" data-panel>
       <h1 class="hero__title" id="hero-title">Where hospitality <br>meets capital</h1>
       <p class="hero__lede">Future Hospitality Summit brings the investors, owners, operators and governments who shape hospitality into one room. Six summits on four continents this season.</p>
-        <dl class="figs" aria-label="The FHS series in 2026">
-          <div><dt>C-level decision-makers</dt><dd>3,000+</dd></div>
-          <div><dt>Investors</dt><dd>496</dd></div>
-          <div><dt>Assets under management</dt><dd>USD 14tn</dd></div>
-          <div><dt>Signings on stage</dt><dd>26</dd></div>
+        <dl class="figs" aria-label="The FHS series in figures">
+          <div><dt>C-level<br>decision-makers</dt><dd><span data-fig="cl">3,000+</span></dd></div>
+          <div><dt>Investors</dt><dd><span data-fig="investors">496</span></dd></div>
+          <div><dt>Assets under management</dt><dd><span data-fig="aum">USD&nbsp;14tn</span></dd></div>
+          <div><dt>Signings on stage</dt><dd><span data-fig="signings">26</span></dd></div>
         </dl>
-        <p class="figs__src">The FHS series in 2026</p>
+        <p class="figs__src">The FHS series in <span data-fig="year">2026</span></p>
     </div>
 
     <nav class="hero__bar" aria-label="The 2026–27 season" data-bar>
       <ol class="bar">
-        <li data-ends="2027-02-24" style="--ev:#9F007E"><a class="bar__item is-next" href="/living">
+        <li data-summit="living" data-ends="2027-02-24" style="--ev:#9F007E"><a class="bar__item is-next" href="/living">
           <img class="bar__logo bar__logo--living" src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200">
-          <span class="bar__city">Paris<span class="bar__flag">Next</span></span><time datetime="2027-02-23">23–24 February 2027</time></a></li>
-        <li data-ends="2027-03-16" style="--ev:#C89868"><a class="bar__item" href="https://brahic.com/">
+          <span class="bar__city">Paris<span class="bar__flag">Next</span></span><time datetime="2027-02-23">23–24&nbsp;February&nbsp;2027</time></a></li>
+        <li data-summit="brahic" data-ends="2027-03-16" style="--ev:#C89868"><a class="bar__item" href="https://brahic.com/">
           <img class="bar__logo bar__logo--brahic" src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200">
-          <span class="bar__city">Rio de Janeiro</span><time datetime="2027-03-15">15–16 March 2027</time></a></li>
-        <li data-ends="2027-04-14" style="--ev:#DFA46E"><a class="bar__item" href="/sa">
+          <span class="bar__city">Rio&nbsp;de&nbsp;Janeiro</span><time datetime="2027-03-15">15–16&nbsp;March&nbsp;2027</time></a></li>
+        <li data-summit="sa" data-ends="2027-04-14" style="--ev:#DFA46E"><a class="bar__item" href="/sa">
           <img class="bar__logo bar__logo--sa" src="/corporate/assets/logos/events/fhs-saudi-arabia-madinah.png" alt="FHS Saudi Arabia Madinah Edition" width="562" height="200">
-          <span class="bar__city">Madinah</span><time datetime="2027-04-13">13–14 April 2027</time></a></li>
-        <li data-ends="2027-04-29" style="--ev:#FC4C02"><a class="bar__item" href="/africa">
+          <span class="bar__city">Madinah</span><time datetime="2027-04-13">13–14&nbsp;April&nbsp;2027</time></a></li>
+        <li data-summit="africa" data-ends="2027-04-29" style="--ev:#FC4C02"><a class="bar__item" href="/africa">
           <img class="bar__logo bar__logo--africa" src="/corporate/assets/logos/events/fhs-africa.png" alt="FHS Africa" width="392" height="200">
-          <span class="bar__city">Kampala</span><time datetime="2027-04-28">28–29 April 2027</time></a></li>
-        <li data-ends="2027-11-30" style="--ev:#EF3340"><a class="bar__item" href="/world">
-          <img class="bar__logo bar__logo--world" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200">
-          <span class="bar__city">Ras Al Khaimah</span><time datetime="2027-11">November 2027</time></a></li>
-        <li data-ends="2027-12-31" style="--ev:#F5812C"><a class="bar__item" href="/egypt">
+          <span class="bar__city">Kampala</span><time datetime="2027-04-28">28–29&nbsp;April&nbsp;2027</time></a></li>
+        <li data-summit="egypt" data-ends="2027-10-13" style="--ev:#F5812C"><a class="bar__item" href="/egypt">
           <img class="bar__logo bar__logo--egypt" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200">
-          <span class="bar__city">Cairo</span><time datetime="2027">2027</time></a></li>
+          <span class="bar__city">Cairo</span><time datetime="2027-10-12">12–13&nbsp;October&nbsp;2027</time></a></li>
+        <li data-summit="world" data-ends="2027-11-11" style="--ev:#EF3340"><a class="bar__item" href="/world">
+          <img class="bar__logo bar__logo--world" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200">
+          <span class="bar__city">Ras&nbsp;Al&nbsp;Khaimah</span><time datetime="2027-11-09">9–11&nbsp;November&nbsp;2027</time></a></li>
       </ol>
     </nav>
 
@@ -96,25 +96,25 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   </div>
   <div class="wrap season__body">
     <ol class="index" data-index>
-      <li class="index__item is-active" data-ends="2027-02-24" data-photo="paris" style="--ev:#9F007E">
+      <li data-summit="living" class="index__item is-active" data-ends="2027-02-24" data-photo="paris" style="--ev:#9F007E">
         <a class="index__link" href="/living">
           <span class="index__city">Paris</span>
           <span class="index__meta">
             <img class="index__logo" src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy">
-            <time datetime="2027-02-23">23–24 February 2027</time>
+            <time datetime="2027-02-23">23–24&nbsp;February&nbsp;2027</time>
             <span class="index__venue">Pullman Paris Montparnasse</span>
           </span>
           <span class="index__note">Founding Edition. Where hospitality reimagines real estate.</span>
-          <span class="index__go">Visit FHS Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+          <span class="index__go">Visit FHS&nbsp;Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/paris-1.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-1.jpg" alt="Two speakers in a fireside conversation on the FHS Living session stage" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/paris-2.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-2.jpg" alt="A man and a woman in conversation at the FHS Living advisory board reception" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/paris-3.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-3.jpg" alt="An advisory board member speaks into a microphone during the FHS Living advisory board session" loading="lazy" width="900" height="600"></picture></div>
       </li>
-      <li class="index__item" data-ends="2027-03-16" data-photo="rio" style="--ev:#C89868">
+      <li data-summit="brahic" class="index__item" data-ends="2027-03-16" data-photo="rio" style="--ev:#C89868">
         <a class="index__link" href="https://brahic.com/">
           <span class="index__city">Rio de <br class="br-wide">Janeiro</span>
           <span class="index__meta">
             <img class="index__logo index__logo--brahic" src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200" loading="lazy">
-            <time datetime="2027-03-15">15–16 March 2027</time>
+            <time datetime="2027-03-15">15–16&nbsp;March&nbsp;2027</time>
             <span class="index__venue">Rio de Janeiro, Brazil</span>
           </span>
           <span class="index__note">First edition. The Brazil Hospitality, Tourism and Real Estate Investment Forum, created by SAHIC.</span>
@@ -122,56 +122,57 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/rio-1.webp" type="image/webp"><img src="/corporate/assets/img/season/rio-1.jpg" alt="Four panellists on the SAHIC stage in Rio de Janeiro discussing branded residences in Latin America" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/rio-2.webp" type="image/webp"><img src="/corporate/assets/img/season/rio-2.jpg" alt="Three delegates smiling and toasting with sparkling wine at the SAHIC evening reception in Rio" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/rio-3.webp" type="image/webp"><img src="/corporate/assets/img/season/rio-3.jpg" alt="A delegate speaks into a microphone from the audience during an interactive SAHIC session" loading="lazy" width="900" height="600"></picture></div>
       </li>
-      <li class="index__item" data-ends="2027-04-14" data-photo="riyadh" style="--ev:#DFA46E">
+      <li data-summit="sa" class="index__item" data-ends="2027-04-14" data-photo="riyadh" style="--ev:#DFA46E">
         <a class="index__link" href="/sa">
           <span class="index__city">Madinah</span>
           <span class="index__meta">
             <img class="index__logo" src="/corporate/assets/logos/events/fhs-saudi-arabia-madinah.png" alt="FHS Saudi Arabia Madinah Edition" width="562" height="200" loading="lazy">
-            <time datetime="2027-04-13">13–14 April 2027</time>
+            <time datetime="2027-04-13">13–14&nbsp;April&nbsp;2027</time>
             <span class="index__venue">DoubleTree by Hilton at Madinah&nbsp;Gate</span>
           </span>
           <span class="index__note">The Kingdom’s hospitality investment summit comes to Madinah for the first time.</span>
-          <span class="index__go">Visit FHS Saudi Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+          <span class="index__go">Visit FHS&nbsp;Saudi&nbsp;Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/riyadh-1.webp" type="image/webp"><img src="/corporate/assets/img/season/riyadh-1.jpg" alt="A speaker addresses a packed Summit Stage hall at FHS Saudi Arabia in Riyadh" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/riyadh-2.webp" type="image/webp"><img src="/corporate/assets/img/season/riyadh-2.jpg" alt="Delegates networking in the evening inside a glass-lattice walkway at FHS Saudi Arabia" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/riyadh-3.webp" type="image/webp"><img src="/corporate/assets/img/season/riyadh-3.jpg" alt="Two smiling women hold cards with their names written in Arabic calligraphy at FHS Saudi Arabia" loading="lazy" width="900" height="600"></picture></div>
       </li>
-      <li class="index__item" data-ends="2027-04-29" data-photo="kampala" style="--ev:#FC4C02">
+      <li data-summit="africa" class="index__item" data-ends="2027-04-29" data-photo="kampala" style="--ev:#FC4C02">
         <a class="index__link" href="/africa">
           <span class="index__city">Kampala</span>
           <span class="index__meta">
             <img class="index__logo" src="/corporate/assets/logos/events/fhs-africa.png" alt="FHS Africa" width="392" height="200" loading="lazy">
-            <time datetime="2027-04-28">28–29 April 2027</time>
+            <time datetime="2027-04-28">28–29&nbsp;April&nbsp;2027</time>
             <span class="index__venue">Speke Resort Convention Centre, Munyonyo</span>
           </span>
           <span class="index__note">Africa’s hotel investment summit, formerly AHIF. Host partner: Uganda Tourism Board.</span>
-          <span class="index__go">Visit FHS Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+          <span class="index__go">Visit FHS&nbsp;Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/kampala-1.webp" type="image/webp"><img src="/corporate/assets/img/season/kampala-1.jpg" alt="A speaker addresses a full room from the red FHS Africa Summit Stage" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/kampala-2.webp" type="image/webp"><img src="/corporate/assets/img/season/kampala-2.jpg" alt="Three women delegates in conversation beside the Summit Stage sign at FHS Africa" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/kampala-3.webp" type="image/webp"><img src="/corporate/assets/img/season/kampala-3.jpg" alt="Group of delegates in orange FHS Africa shirts cheering on a stadium running track" loading="lazy" width="900" height="600"></picture></div>
       </li>
-      <li class="index__item" data-ends="2027-11-30" data-photo="rak" style="--ev:#EF3340">
-        <a class="index__link" href="/world">
-          <span class="index__city">Ras Al <br class="br-wide">Khaimah</span>
-          <span class="index__meta">
-            <img class="index__logo" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy">
-            <time datetime="2027-11">November 2027</time>
-            <span class="index__venue">Wynn Al Marjan Island</span>
-          </span>
-          <span class="index__note">The flagship moves from Dubai to Ras Al Khaimah for 2027.</span>
-          <span class="index__go">Visit FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
-        </a>
-        <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/rak-1.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-1.jpg" alt="Four panellists on the FHS World Summit Stage in front of an audience" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/rak-2.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-2.jpg" alt="A group of delegates laughing and posing together at an FHS World evening networking event" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/rak-3.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-3.jpg" alt="Delegates walking through the warm-lit Madinat Jumeirah arcade at FHS World" loading="lazy" width="900" height="600"></picture></div>
-      </li>
-      <li class="index__item" data-ends="2027-12-31" data-photo="cairo" style="--ev:#F5812C">
+      <li data-summit="egypt" class="index__item" data-ends="2027-10-13" data-photo="cairo" style="--ev:#F5812C">
         <a class="index__link" href="/egypt">
           <span class="index__city">Cairo</span>
           <span class="index__meta">
             <img class="index__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
-            <time datetime="2027">2027</time>
+            <time datetime="2027-10-12">12–13&nbsp;October&nbsp;2027</time>
+            <span class="index__venue">Sofitel Downtown Cairo Nile</span>
           </span>
-          <span class="index__note">Dates and venue to be announced.</span>
-          <span class="index__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+          <span class="index__note">Second edition. Where heritage inspires investment.</span>
+          <span class="index__go">Visit FHS&nbsp;Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/cairo-1.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-1.jpg" alt="Five panellists in conversation on an open-air stage in Cairo, the FHS Egypt panel screen behind them" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/cairo-2.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-2.jpg" alt="Two women in conversation with drinks at the FHS Egypt launch reception terrace in Cairo" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/cairo-3.webp" type="image/webp"><img src="/corporate/assets/img/season/cairo-3.jpg" alt="Guests seated on an open-air terrace in Cairo watching a presentation at the FHS Egypt launch reception" loading="lazy" width="900" height="600"></picture></div>
+      </li>
+      <li data-summit="world" class="index__item" data-ends="2027-11-11" data-photo="rak" style="--ev:#EF3340">
+        <a class="index__link" href="/world">
+          <span class="index__city">Ras Al <br class="br-wide">Khaimah</span>
+          <span class="index__meta">
+            <img class="index__logo" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy">
+            <time datetime="2027-11-09">9–11&nbsp;November&nbsp;2027</time>
+            <span class="index__venue">Wynn Al Marjan Island</span>
+          </span>
+          <span class="index__note">The flagship moves from Dubai to Ras Al Khaimah for 2027.</span>
+          <span class="index__go">Visit FHS&nbsp;World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+        </a>
+        <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/rak-1.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-1.jpg" alt="Four panellists on the FHS World Summit Stage in front of an audience" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/rak-2.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-2.jpg" alt="A group of delegates laughing and posing together at an FHS World evening networking event" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/rak-3.webp" type="image/webp"><img src="/corporate/assets/img/season/rak-3.jpg" alt="Delegates walking through the warm-lit Madinat Jumeirah arcade at FHS World" loading="lazy" width="900" height="600"></picture></div>
       </li>
     </ol>
     <div class="season__view" aria-hidden="true" data-view>
@@ -184,7 +185,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <section class="signed" aria-labelledby="signed-title">
   <div class="wrap signed__head">
     <h2 class="h2" id="signed-title">Signed <br>on stage</h2>
-    <p class="signed__sum" data-balance>In 2026 the FHS series brought together <strong>3,000+</strong> C-level decision-makers, including <strong>496&nbsp;investors</strong> representing over <strong>USD&nbsp;14tn</strong> in assets under management. Delegates reported more than <strong>USD&nbsp;2.9bn</strong> in business opportunities, and <strong>26&nbsp;signings and deals</strong> were announced on stage. These are some of the latest.</p>
+    <p class="signed__sum" data-balance>In <span data-fig="year">2026</span> the FHS series brought together <strong><span data-fig="cl">3,000+</span></strong> C-level decision-makers, including <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. Delegates reported more than <strong><span data-fig="opportunities">USD&nbsp;3.4bn</span></strong> in business opportunities, and <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on stage. These are some of the latest.</p>
   </div>
   <div class="wrap signed__body">
     <figure class="signed__photo" data-deal-photos aria-hidden="true">
@@ -219,7 +220,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
         <span class="ledger__what">Sofitel Jabal Omar Makkah, within walking distance of the Holy Mosque</span><span class="ledger__fig">1,141 rooms</span><span class="ledger__ed">FHS World 2025</span></a></li>
     </ol>
   </div>
-  <p class="wrap signed__src">2026 series totals: The Bench, December 2026. Signings as announced in the FHS press room.</p>
+  <p class="wrap signed__src"><span data-fig="year">2026</span> series totals: The Bench, <span data-fig="source">December 2026</span>. Signings as announced in the FHS press room.</p>
 </section>
 
 <!-- THE ROOM: a ribbon of real FHS photography -->

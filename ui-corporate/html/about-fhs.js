@@ -43,9 +43,9 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <div><dt>Approach</dt><dd>To create notable individual moments of inspiration for investment, connection or ideas.</dd></div>
     </dl>
     <div class="ab-intro__copy">
-      <p class="ab-intro__lead" data-balance>In 2026 the FHS series welcomed more than <strong>3,000</strong> C-level decision-makers, including <strong>496&nbsp;investors</strong> representing over <strong>USD&nbsp;14tn</strong> in assets under management. <strong>26&nbsp;signings and deals</strong> were announced on its stages.</p>
+      <p class="ab-intro__lead" data-balance>In <span data-fig="year">2026</span> the FHS series welcomed more than <strong><span data-fig="cl" data-fig-drop="+">3,000</span></strong> C-level decision-makers, including <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on its stages.</p>
       <p>We cannot foresee the future of hospitality, but we can anticipate it, even create it. Each summit is built for its market, with its own programme, investors and partners.</p>
-      <p class="ab-intro__src">2026 series totals: The Bench, December 2026.</p>
+      <p class="ab-intro__src"><span data-fig="year">2026</span> series totals: The Bench, <span data-fig="source">December 2026</span>.</p>
     </div>
   </div>
 </section>
@@ -56,30 +56,30 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="season-title">Six summits, <br>four continents</h2><p class="shead__intro">One platform across the Middle East, Africa, Europe and Latin America. Every summit has its own site, programme and team.</p>
 </div>
   <ul class="wrap summits" role="list">
-    <li data-ends="2027-02-24"><a class="summits__item" href="/living">
+    <li data-summit="living" data-ends="2027-02-24"><a class="summits__item" href="/living">
       <img src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Paris</span><span class="summits__date">23–24 February 2027</span>
-      <span class="summits__go">Visit FHS Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-03-16"><a class="summits__item" href="https://brahic.com/">
+      <span class="summits__city">Paris</span><span class="summits__date">23–24&nbsp;February&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">FHS&nbsp;Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="brahic" data-ends="2027-03-16"><a class="summits__item" href="https://brahic.com/">
       <img src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200" loading="lazy" class="summits__logo summits__logo--brahic">
-      <span class="summits__city">Rio de Janeiro</span><span class="summits__date">15–16 March 2027</span>
-      <span class="summits__go">Visit BRAHIC <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-04-14"><a class="summits__item" href="/sa">
+      <span class="summits__city">Rio&nbsp;de&nbsp;Janeiro</span><span class="summits__date">15–16&nbsp;March&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">BRAHIC <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="sa" data-ends="2027-04-14"><a class="summits__item" href="/sa">
       <img src="/corporate/assets/logos/events/fhs-saudi-arabia-madinah.png" alt="FHS Saudi Arabia" width="562" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Madinah</span><span class="summits__date">13–14 April 2027</span>
-      <span class="summits__go">Visit FHS Saudi Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-04-29"><a class="summits__item" href="/africa">
+      <span class="summits__city">Madinah</span><span class="summits__date">13–14&nbsp;April&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">FHS&nbsp;Saudi&nbsp;Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="africa" data-ends="2027-04-29"><a class="summits__item" href="/africa">
       <img src="/corporate/assets/logos/events/fhs-africa.png" alt="FHS Africa" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Kampala</span><span class="summits__date">28–29 April 2027</span>
-      <span class="summits__go">Visit FHS Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-11-30"><a class="summits__item" href="/world">
-      <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Ras Al Khaimah</span><span class="summits__date">November 2027</span>
-      <span class="summits__go">Visit FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
-    <li data-ends="2027-12-31"><a class="summits__item" href="/egypt">
+      <span class="summits__city">Kampala</span><span class="summits__date">28–29&nbsp;April&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">FHS&nbsp;Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="egypt" data-ends="2027-10-13"><a class="summits__item" href="/egypt">
       <img src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy" class="summits__logo">
-      <span class="summits__city">Cairo</span><span class="summits__date">2027</span>
-      <span class="summits__go">Visit FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></a></li>
+      <span class="summits__city">Cairo</span><span class="summits__date">12–13&nbsp;October&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">FHS&nbsp;Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
+    <li data-summit="world" data-ends="2027-11-11"><a class="summits__item" href="/world">
+      <img src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy" class="summits__logo">
+      <span class="summits__city">Ras&nbsp;Al&nbsp;Khaimah</span><span class="summits__date">9–11&nbsp;November&nbsp;2027</span>
+      <span class="summits__go">Visit <span class="nobr">FHS&nbsp;World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span></span></a></li>
   </ul>
 </section>
 

@@ -34,15 +34,15 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <!-- WHY PARTNER -->
 <section class="pwhy" aria-labelledby="why-title">
   <div class="wrap shead ">
-  <h2 class="h2" id="why-title">The room <br>you join</h2><p class="shead__intro">Future Hospitality Summit brings together the owners, investors, operators and governments who decide where hospitality capital goes. This is who was in the room across the 2026 series.</p>
+  <h2 class="h2" id="why-title">The room <br>you join</h2><p class="shead__intro">Future Hospitality Summit brings together the owners, investors, operators and governments who decide where hospitality capital goes. This is who was in the room across the <span data-fig="year">2026</span> series.</p>
 </div>
   <dl class="wrap pfigs">
-    <div class="pfigs__row"><dt>C-level decision-makers across the 2026 series</dt><dd>3,000+</dd></div>
-    <div class="pfigs__row"><dt>investors, representing over USD 14tn in assets under management</dt><dd>496</dd></div>
-    <div class="pfigs__row"><dt>in business opportunities reported</dt><dd>USD 2.9bn</dd></div>
-    <div class="pfigs__row"><dt>signings and deals on stage</dt><dd>26</dd></div>
+    <div class="pfigs__row"><dt>C-level decision-makers across the <span data-fig="year">2026</span> series</dt><dd><span data-fig="cl">3,000+</span></dd></div>
+    <div class="pfigs__row"><dt>investors, representing over <span data-fig="aum">USD&nbsp;14tn</span> in assets under management</dt><dd><span data-fig="investors">496</span></dd></div>
+    <div class="pfigs__row"><dt>in business opportunities reported</dt><dd><span data-fig="opportunities">USD&nbsp;3.4bn</span></dd></div>
+    <div class="pfigs__row"><dt>signings and deals on stage</dt><dd><span data-fig="signings">26</span></dd></div>
   </dl>
-  <p class="wrap pwhy__src">The FHS series in 2026. Source: The Bench, December 2026.</p>
+  <p class="wrap pwhy__src">The FHS series in <span data-fig="year">2026</span>. Source: The Bench, <span data-fig="source">December 2026</span>.</p>
 </section>
 
 <!-- CHOOSE A SUMMIT -->
@@ -51,41 +51,41 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="summits-title">Choose your <br>summit</h2><p class="shead__intro">Each summit has its own programme, audience and partnership team. Start with the market you want to reach.</p>
 </div>
   <ol class="wrap psum__list">
-    <li data-ends="2027-02-24"><a class="psum__row" href="/living/partners">
+    <li data-summit="living" data-ends="2027-02-24"><a class="psum__row" href="/living/partners">
       <img class="psum__logo" src="/corporate/assets/logos/events/fhs-living.png" alt="FHS Living" width="392" height="200" loading="lazy">
       <span class="psum__city">Paris</span>
-      <time class="psum__date">23–24 February 2027</time>
-      <span class="psum__go">Partner with FHS Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+      <time class="psum__date">23–24&nbsp;February&nbsp;2027</time>
+      <span class="psum__go">Partner with FHS&nbsp;Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
-    <li data-ends="2027-03-16"><a class="psum__row" href="https://brahic.com/seja-um-patrocinador">
+    <li data-summit="brahic" data-ends="2027-03-16"><a class="psum__row" href="https://brahic.com/seja-um-patrocinador">
       <img class="psum__logo psum__logo--wide" src="/corporate/assets/logos/events/brahic.png" alt="BRAHIC" width="816" height="200" loading="lazy">
-      <span class="psum__city">Rio de Janeiro</span>
-      <time class="psum__date">15–16 March 2027</time>
+      <span class="psum__city">Rio&nbsp;de&nbsp;Janeiro</span>
+      <time class="psum__date">15–16&nbsp;March&nbsp;2027</time>
       <span class="psum__go">Partner with BRAHIC <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
-    <li data-ends="2027-04-14"><a class="psum__row" href="/sa/why-partner">
+    <li data-summit="sa" data-ends="2027-04-14"><a class="psum__row" href="/sa/why-partner">
       <img class="psum__logo" src="/corporate/assets/logos/events/fhs-saudi-arabia-madinah.png" alt="FHS Saudi Arabia" width="562" height="200" loading="lazy">
       <span class="psum__city">Madinah</span>
-      <time class="psum__date">13–14 April 2027</time>
-      <span class="psum__go">Partner with FHS Saudi Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+      <time class="psum__date">13–14&nbsp;April&nbsp;2027</time>
+      <span class="psum__go">Partner with FHS&nbsp;Saudi&nbsp;Arabia <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
-    <li data-ends="2027-04-29"><a class="psum__row" href="/africa/partner-with-fhs-africa-2027">
+    <li data-summit="africa" data-ends="2027-04-29"><a class="psum__row" href="/africa/partner-with-fhs-africa-2027">
       <img class="psum__logo" src="/corporate/assets/logos/events/fhs-africa.png" alt="FHS Africa" width="392" height="200" loading="lazy">
       <span class="psum__city">Kampala</span>
-      <time class="psum__date">28–29 April 2027</time>
-      <span class="psum__go">Partner with FHS Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+      <time class="psum__date">28–29&nbsp;April&nbsp;2027</time>
+      <span class="psum__go">Partner with FHS&nbsp;Africa <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
-    <li data-ends="2027-11-30"><a class="psum__row" href="/world/why-partner">
-      <img class="psum__logo" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy">
-      <span class="psum__city">Ras Al Khaimah</span>
-      <time class="psum__date">November 2027</time>
-      <span class="psum__go">Partner with FHS World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
-    </a></li>
-    <li data-ends="2027-12-31"><a class="psum__row" href="/egypt/why-partner">
+    <li data-summit="egypt" data-ends="2027-10-13"><a class="psum__row" href="/egypt/why-partner">
       <img class="psum__logo" src="/corporate/assets/logos/events/fhs-egypt.png" alt="FHS Egypt" width="392" height="200" loading="lazy">
       <span class="psum__city">Cairo</span>
-      <time class="psum__date">2027</time>
-      <span class="psum__go">Partner with FHS Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+      <time class="psum__date">12–13&nbsp;October&nbsp;2027</time>
+      <span class="psum__go">Partner with FHS&nbsp;Egypt <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
+    </a></li>
+    <li data-summit="world" data-ends="2027-11-11"><a class="psum__row" href="/world/why-partner">
+      <img class="psum__logo" src="/corporate/assets/logos/events/fhs-world.png" alt="FHS World" width="392" height="200" loading="lazy">
+      <span class="psum__city">Ras&nbsp;Al&nbsp;Khaimah</span>
+      <time class="psum__date">9–11&nbsp;November&nbsp;2027</time>
+      <span class="psum__go">Partner with FHS&nbsp;World <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
     </a></li>
   </ol>
 </section>

@@ -238,8 +238,9 @@
   }
 
   /* ---------- Balanced wrapping for long paragraphs ([data-balance]). CSS text-wrap: balance stops at six lines in
-     Chrome, so a long lead on a phone can still end on a short line. This tries narrower widths, never adding a line,
-     and keeps the one whose last line is longest against the widest. Without JavaScript it wraps as normal. ---------- */
+     Chrome, so a long lead on a phone can still end on a short line. This tries narrower widths and keeps the one whose
+     last line is longest against the widest; it adds one line only when no width with the same number of lines gets
+     the last line to half the widest (Ahmed's rule). Without JavaScript it wraps as normal. ---------- */
   const bal = $$('[data-balance]');
   if (bal.length) {
     const lines = el => {
@@ -258,13 +259,15 @@
     const fit = () => bal.forEach(el => {
       el.style.maxWidth = '';
       const full = el.getBoundingClientRect().width, n = lines(el).length;
-      let best = full, top = score(lines(el));
-      for (let w = full - 4; w > full * .7 && top < .75; w -= 4) {
+      let best = full, top = score(lines(el)), extra = null;
+      for (let w = full - 4; w > full * .6 && top < .75; w -= 4) {
         el.style.maxWidth = w + 'px';
         const ws = lines(el);
-        if (ws.length > n) break;
+        if (ws.length > n + 1) break;
+        if (ws.length === n + 1) { if (!extra && score(ws) >= .5) extra = w; continue; }
         if (score(ws) > top) { top = score(ws); best = w; }
       }
+      if (top < .5 && extra) best = extra;
       el.style.maxWidth = best === full ? '' : best + 'px';
     });
     let t;

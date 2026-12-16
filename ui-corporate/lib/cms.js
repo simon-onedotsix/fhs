@@ -1,6 +1,7 @@
 // What the team edits outside the code and the corporate pages show: the content library (every FHS site in
 // Craft), award winners (entry 137082), the ESG page (200346), the partner opportunities (292503) and the FHS team
-// (About, 201286). Read when the app is built ("Deploy FHS frontend") and again by each page on the live site at most
+// (About, 201286), the summit cities, dates and venues (homepage entry 77020's events table), the series figures
+// (fhsPages "fhs-series-figures") and the Advisory Board terms (fhsPages "fhs-advisory-board-terms"). Read when the app is built ("Deploy FHS frontend") and again by each page on the live site at most
 // every REVALIDATE seconds, so an edit shows within about 5 minutes without a deploy.
 // A page is its saved markup (ui-corporate/html) with these sections filled in. When a source cannot be read, the
 // build keeps the saved section, so an outage never stops the build for every event; a refresh on the live site
@@ -11,6 +12,9 @@ import { fetchAwards, renderAwardsLatest, renderAwardsIndexHead, renderAwardsCou
 import { fetchEsg, renderEsg } from './esg.mjs'
 import { fetchPartner, renderOpportunities } from './partner.mjs'
 import { fetchTeam, renderTeam } from './team.mjs'
+import { fetchSummits, applySummits } from './summits.mjs'
+import { fetchFigures, applyFigures } from './figures.mjs'
+import { fetchTerms, renderTerms } from './terms.mjs'
 import librarySaved from '../data/library.json'
 import awardsSaved from '../data/awards.json'
 import esgSaved from '../data/esg.json'
@@ -49,9 +53,21 @@ const awards = source('award winners', () => fetchAwards(craft, awardsSaved))
 const esg = source('ESG', () => fetchEsg(craft, esgSaved))
 const partner = source('partner opportunities', () => fetchPartner(craft, partnerSaved))
 const team = source('FHS team', () => fetchTeam(craft, teamSaved))
+const summits = source('summit dates', () => fetchSummits(craft))
+const figures = source('series figures', () => fetchFigures(craft))
+const terms = source('Advisory Board terms', () => fetchTerms(craft))
+
+// what every corporate page shares: summit dates and series figures, patched into the saved markup where it marks them
+// (data-summit rows, data-fig spans); a source that is missing or switched off leaves the saved words
+async function shared(html) {
+	const [s, f] = await Promise.all([summits(), figures()])
+	if (s) html = applySummits(html, s)
+	if (f) html = applyFigures(html, f)
+	return html
+}
 
 // props for <CorporatePage>: the saved page with its sections rendered from `data` (none when the read failed)
-const props = (page, data, sections) => ({ ...page, html: data ? fill(page.html, sections(data)) : page.html })
+const props = async (page, data, sections) => ({ ...page, html: await shared(data ? fill(page.html, sections(data)) : page.html) })
 
 export const homeProps = async page => props(page, await library(), d => ({ podcasts: renderHomePodcasts(d), news: renderHomeNews(d) }))
 export const libraryProps = async page => props(page, await library(), d => ({ library: renderLibrary(d) }))
@@ -61,3 +77,5 @@ export const awardsProps = async page => props(page, await awards(), d => ({
 export const esgProps = async page => props(page, await esg(), d => ({ esg: renderEsg(d) }))
 export const partnerProps = async page => props(page, await partner(), d => ({ opportunities: renderOpportunities(d) }))
 export const aboutProps = async page => props(page, await team(), d => ({ team: renderTeam(d) }))
+export const contactProps = async page => props(page, null, null)
+export const termsProps = async page => props(page, await terms(), d => ({ terms: renderTerms(d) }))
