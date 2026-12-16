@@ -2,6 +2,7 @@ import { LivingPage } from '../../ui-living/site/page'
 import { c } from '../../ui-living/lib/c'
 import { img } from '../../ui-living/lib/format'
 import facts from '../../ui-living/data/facts.json'
+import { loadShare, REVALIDATE } from '../../ui-living/lib/cms'
 
 const TEAM = [
 	['matthew', 'Matthew Weihs', 'Partnerships', 'Chief Development Officer', 'matthew.weihs@thebench.com'],
@@ -10,9 +11,9 @@ const TEAM = [
 	['ahmed', 'Muhammad Ahmed', 'Marketing and media', 'Head of Marketing', 'muhammad.ahmed@thebench.com'],
 ]
 
-export default function Contact() {
+export default function Contact({ share }) {
 	return (
-		<LivingPage page="contact" title="FHS Living | Contact" description="Contact the FHS Living team for partnerships, the programme, investor relations and media.">
+		<LivingPage share={share} page="contact" title="FHS Living | Contact" description="Contact the FHS Living team for partnerships, the programme, investor relations and media.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<h1 id="hero-h">Talk to <span className={c('accent')}>the team.</span></h1>
@@ -43,5 +44,5 @@ Contact.theme = 'living'
 
 // Static at build time: without getStaticProps the app renders the page (and its CMS menu queries) on every visit.
 export async function getStaticProps() {
-	return { props: {} }
+	return { props: { share: await loadShare() }, revalidate: REVALIDATE }
 }

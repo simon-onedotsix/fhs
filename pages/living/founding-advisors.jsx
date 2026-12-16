@@ -8,7 +8,7 @@ import { R } from '../../ui-living/lib/routes'
 import { MixBar } from '../../ui-living/sections/mix-bar'
 
 import facts from '../../ui-living/data/facts.json'
-import { loadAdvisors, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadAdvisors, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 
 const LINES = {
@@ -49,10 +49,10 @@ function Directory({ people, order, counts }) {
 	)
 }
 
-export default function WhoIsInTheRoom({ f, adv }) {
+export default function WhoIsInTheRoom({ f, adv, share }) {
 	const n = adv.people.length
 	return (
-		<LivingPage page="who-is-in-the-room" title="FHS Living | Founding Advisors" description={`Who you will meet at FHS Living: capital, developers, operators and enablers, and the ${n} Founding Advisors who shaped FHS Living.`}>
+		<LivingPage share={share} page="who-is-in-the-room" title="FHS Living | Founding Advisors" description={`Who you will meet at FHS Living: capital, developers, operators and enablers, and the ${n} Founding Advisors who shaped FHS Living.`}>
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -105,5 +105,5 @@ export default function WhoIsInTheRoom({ f, adv }) {
 WhoIsInTheRoom.theme = 'living'
 
 export async function getStaticProps() {
-	return { props: { f: facts, adv: await loadAdvisors() }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, adv: await loadAdvisors() }, revalidate: REVALIDATE }
 }

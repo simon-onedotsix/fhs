@@ -7,17 +7,17 @@ import { R } from '../../../ui-living/lib/routes'
 import { HIGH } from '../../../ui-living/lib/attrs'
 
 import facts from '../../../ui-living/data/facts.json'
-import { loadSpeakers, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadSpeakers, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 
 const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 
 // One speaker from Swapcard on a URL of their name: photo, role, biography and their Paris sessions once assigned.
-export default function Speaker({ f, p }) {
+export default function Speaker({ f, p, share }) {
 	const role = [p.title, p.company].filter(Boolean).join(', ')
 	const tail = ` Speaking at FHS Living, Paris, ${f.event.dates}.`
 	const desc = `${p.name}${role ? `, ${role}` : ''}.${tail}` // a meta description stays within 160 characters
 	return (
-		<LivingPage page="speakers" path={`${R.speakers}/${p.slug}`} image={p.photo} title={`${p.name} | FHS Living`}
+		<LivingPage share={share} page="speakers" path={`${R.speakers}/${p.slug}`} title={`${p.name} | FHS Living`}
 			description={desc.length > 160 ? `${p.name}.${tail}` : desc}>
 			<section className={c('page-hero cs-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
@@ -60,5 +60,5 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
 	const p = (await loadSpeakers()).people.find(x => x.slug === params.slug)
 	if (!p) return { notFound: true, revalidate: REVALIDATE }
-	return { props: { f: facts, p }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, p }, revalidate: REVALIDATE }
 }

@@ -5,13 +5,13 @@ import { c } from '../../../ui-living/lib/c'
 import { HIGH } from '../../../ui-living/lib/attrs'
 import { CaseRow } from '../../../ui-living/sections/case-studies'
 import { Closer } from '../../../ui-living/sections/closer'
-import { loadAdvisors, loadCases, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadAdvisors, loadCases, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 
 const LEAD = 'Projects led by FHS Living Founding Advisors, from serviced living in Amsterdam to care residences in London. Each one answers a question the sector will put on the table in Paris.'
 
 // The case studies, filterable by asset class. The filter needs JavaScript, so it stays hidden until the page is
 // running; without it every case is listed.
-export default function CaseStudies({ lead, cases, order }) {
+export default function CaseStudies({ lead, cases, order, share }) {
 	const [ready, setReady] = useState(false)
 	const [filter, setFilter] = useState('*')
 	useEffect(() => setReady(true), [])
@@ -20,7 +20,7 @@ export default function CaseStudies({ lead, cases, order }) {
 	const hero = cases.find(k => k.image)
 
 	return (
-		<LivingPage page="case-studies" title="FHS Living | Case studies"
+		<LivingPage share={share} page="case-studies" title="FHS Living | Case studies"
 			description="Projects led by FHS Living Founding Advisors, from serviced living in Amsterdam to care residences in London, and the questions they bring to Paris.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
@@ -63,6 +63,7 @@ export async function getStaticProps() {
 	return {
 		revalidate: REVALIDATE,
 		props: {
+			share: await loadShare(),
 			lead,
 			cases,
 			order: advisors.order,

@@ -11,10 +11,11 @@ import { EditionsRail } from '../../ui-living/sections/atlas'
 import facts from '../../ui-living/data/facts.json'
 import editions from '../../ui-living/data/editions.json'
 import { HIGH } from '../../ui-living/lib/attrs'
+import { loadShare, REVALIDATE } from '../../ui-living/lib/cms'
 
-export default function About({ f, editions }) {
+export default function About({ f, editions, share }) {
 	return (
-		<LivingPage page="about" title="FHS Living | About" description="FHS Living by Future Hospitality Summit is a conference for the hotelisation of real estate. A letter from the Chairman, Jonathan Worsley.">
+		<LivingPage share={share} page="about" title="FHS Living | About" description="FHS Living by Future Hospitality Summit is a conference for the hotelisation of real estate. A letter from the Chairman, Jonathan Worsley.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -81,5 +82,5 @@ export default function About({ f, editions }) {
 About.theme = 'living'
 
 export async function getStaticProps() {
-	return { props: { f: facts, editions } }
+	return { props: { share: await loadShare(), f: facts, editions }, revalidate: REVALIDATE }
 }

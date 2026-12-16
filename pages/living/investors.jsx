@@ -13,7 +13,7 @@ import { passOffer } from '../../ui-living/sections/passes'
 
 import facts from '../../ui-living/data/facts.json'
 import flows from '../../ui-living/data/flows.json'
-import { loadAdvisors, loadPasses, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadAdvisors, loadPasses, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 
 // Investor mix by type (Marina Franolic, 16 Oct 2026, modelled on FHS World); HNWI (1%) folded into family offices.
@@ -41,10 +41,10 @@ function InvestorMix() {
 	)
 }
 
-export default function Investors({ f, flows, investor, nAdv }) {
+export default function Investors({ f, flows, investor, nAdv, share }) {
 	const price = `${money(investor.current.ex_vat)} + VAT`
 	return (
-		<LivingPage page="investors" title="FHS Living | For investors" description="Meet the operators and developers who make hospitality-led real estate perform, in meetings matched to your criteria. Pass refunded after your meetings.">
+		<LivingPage share={share} page="investors" title="FHS Living | For investors" description="Meet the operators and developers who make hospitality-led real estate perform, in meetings matched to your criteria. Pass refunded after your meetings.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -127,6 +127,7 @@ export async function getStaticProps() {
 	return {
 		revalidate: REVALIDATE,
 		props: {
+			share: await loadShare(),
 			f: facts,
 			flows,
 			nAdv: advisors.people.length,

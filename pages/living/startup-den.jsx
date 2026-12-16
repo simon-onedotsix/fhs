@@ -8,7 +8,7 @@ import { img } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { useInView } from '../../ui-living/lib/use-in-view'
 
-import { loadAdvisors, loadDen, loadSpeakers, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadAdvisors, loadDen, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 import den from '../../ui-living/data/startup-den.json'
 import denLogos from '../../ui-living/data/startup-den-logos.json'
@@ -107,7 +107,7 @@ function Head({ id, s }) {
 	return <div className={c('head')}><h2 className={c('ruled')} id={id}>{s.title}</h2>{p && <p dangerouslySetInnerHTML={H(p)} />}</div>
 }
 
-export default function StartupDen({ page, judges, nAdv }) {
+export default function StartupDen({ page, judges, nAdv, share }) {
 	const now = useNow()
 	const { dates } = page
 	const close = dates[0], pitch = dates[dates.length - 1]
@@ -118,7 +118,7 @@ export default function StartupDen({ page, judges, nAdv }) {
 	const [lede, ...proven] = paras(page.proven.intro)
 	const lines = page.hero.lines.map((l, i, a) => (i === a.length - 1 && a.length > 1 ? <span key={i} className={c('accent')}>{l}</span> : l))
 	return (
-		<LivingPage page="startup-den" title="FHS Living | Start-up Den" description={`Five founders pitch live at FHS Living, Paris, ${pitch.day} ${pitch.year}. Apply by ${close.day} ${close.year}: living and hospitality tech start-ups built for Europe.`}>
+		<LivingPage share={share} page="startup-den" title="FHS Living | Start-up Den" description={`Five founders pitch live at FHS Living, Paris, ${pitch.day} ${pitch.year}. Apply by ${close.day} ${close.year}: living and hospitality tech start-ups built for Europe.`}>
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -256,5 +256,5 @@ export async function getStaticProps() {
 		const p = people.find(x => x.name.toLowerCase() === j.name.toLowerCase())
 		return p ? { name: p.name, title: p.title, company: p.company, photo: p.photo, slug: p.slug } : { ...j, slug: null }
 	})
-	return { props: { page, judges, nAdv: advisors.people.length }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), page, judges, nAdv: advisors.people.length }, revalidate: REVALIDATE }
 }

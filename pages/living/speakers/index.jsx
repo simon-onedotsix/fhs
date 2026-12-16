@@ -9,12 +9,12 @@ import { SpeakerGrid } from '../../../ui-living/sections/speakers'
 
 import facts from '../../../ui-living/data/facts.json'
 import den from '../../../ui-living/data/startup-den.json'
-import { loadSpeakers, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadSpeakers, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 
 // The Swapcard "Speakers" group for Paris in the team's order, refreshed like every Living page.
-export default function Speakers({ f, speakers, date }) {
+export default function Speakers({ f, speakers, date, share }) {
 	return (
-		<LivingPage page="speakers" title="FHS Living | Speakers" description={`The speakers at FHS Living, Paris, ${f.event.dates}.`}>
+		<LivingPage share={share} page="speakers" title="FHS Living | Speakers" description={`The speakers at FHS Living, Paris, ${f.event.dates}.`}>
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -43,5 +43,5 @@ export async function getStaticProps() {
 	// the Start-up Den judges carry a label on their card (Ahmed, 2 Dec 2026, as Simon's FHS World speakers page)
 	const judges = new Set(den.judges.map(j => j.name.toLowerCase()))
 	const people = speakers.people.map(p => (judges.has(p.name.toLowerCase()) ? { ...p, label: 'Start-up Den judge' } : p))
-	return { props: { f: facts, speakers: { ...speakers, people }, date: asOf() }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, speakers: { ...speakers, people }, date: asOf() }, revalidate: REVALIDATE }
 }

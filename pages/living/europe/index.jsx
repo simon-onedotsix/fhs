@@ -21,7 +21,7 @@ import facts from '../../../ui-living/data/facts.json'
 import flows from '../../../ui-living/data/flows.json'
 import dubai from '../../../ui-living/data/dubai.json'
 import concl from '../../../ui-living/data/conclusions.json'
-import { loadAdvisors, loadPartners, loadPasses, loadProgramme, loadSpeakers, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadAdvisors, loadPartners, loadPasses, loadProgramme, loadSpeakers, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 import { HIGH } from '../../../ui-living/lib/attrs'
 
 const COMES = {
@@ -49,7 +49,7 @@ export default function Paris(p) {
 	const { f, delegate } = p
 	const theme = n => (p.programme.days.find(d => d.n === n) || {}).theme
 	return (
-		<LivingPage page="paris" title="FHS Living Paris | Europe Edition, 23–24 February 2027" description="FHS Living: two days at Pullman Paris Montparnasse where international real estate capital meets hospitality-led real estate.">
+		<LivingPage share={p.share} page="paris" title="FHS Living Paris | Europe Edition, 23–24 February 2027" description="FHS Living: two days at Pullman Paris Montparnasse where international real estate capital meets hospitality-led real estate.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -116,6 +116,7 @@ export async function getStaticProps() {
 	return {
 		revalidate: REVALIDATE,
 		props: {
+			share: await loadShare(),
 			f: facts,
 			date: asOf(),
 			advisors: advisors.people,

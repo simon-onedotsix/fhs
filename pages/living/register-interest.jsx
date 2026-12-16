@@ -8,10 +8,11 @@ import { R } from '../../ui-living/lib/routes'
 
 import facts from '../../ui-living/data/facts.json'
 import { HIGH } from '../../ui-living/lib/attrs'
+import { loadShare, REVALIDATE } from '../../ui-living/lib/cms'
 
-export default function Register({ f }) {
+export default function Register({ f, share }) {
 	return (
-		<LivingPage page="register" title="FHS Living | Register your interest" description="Register your interest in FHS Living and receive the Paris programme, speakers and investor news as they are confirmed.">
+		<LivingPage share={share} page="register" title="FHS Living | Register your interest" description="Register your interest in FHS Living and receive the Paris programme, speakers and investor news as they are confirmed.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -46,5 +47,5 @@ export default function Register({ f }) {
 Register.theme = 'living'
 
 export async function getStaticProps() {
-	return { props: { f: facts } }
+	return { props: { share: await loadShare(), f: facts }, revalidate: REVALIDATE }
 }

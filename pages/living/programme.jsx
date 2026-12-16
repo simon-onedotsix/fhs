@@ -7,7 +7,7 @@ import { img, trange } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { Passes, passOffer, bookBefore } from '../../ui-living/sections/passes'
 
-import { loadPasses, loadProgramme, loadSpeakers, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadPasses, loadProgramme, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 import den from '../../ui-living/data/startup-den.json'
 
@@ -32,9 +32,9 @@ function Desc({ text, inline }) {
 const isDen = t => new RegExp(den.session, 'i').test(t)
 const who = (title, names, judges) => (names?.length ? names.join(', ') : isDen(title) ? `Judges: ${judges.map(j => j.name).join(', ')}` : null)
 
-export default function Programme({ programme, judges, delegate, investor }) {
+export default function Programme({ programme, judges, delegate, investor, share }) {
 	return (
-		<LivingPage page="programme" title="FHS Living | Programme, 23–24 February 2027" description="The FHS Living Paris running order: keynotes and panels in the mornings, then roundtables, masterclasses and hosted investor meetings.">
+		<LivingPage share={share} page="programme" title="FHS Living | Programme, 23–24 February 2027" description="The FHS Living Paris running order: keynotes and panels in the mornings, then roundtables, masterclasses and hosted investor meetings.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -121,5 +121,5 @@ export async function getStaticProps() {
 		const p = people.find(x => x.name.toLowerCase() === j.name.toLowerCase())
 		return p ? { name: p.name, title: p.title, company: p.company, photo: p.photo, slug: p.slug } : { ...j, slug: null }
 	})
-	return { props: { programme, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), programme, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
 }

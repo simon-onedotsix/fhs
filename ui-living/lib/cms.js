@@ -1,5 +1,5 @@
 // What the FHS Living team edits outside the code: the Founding Advisors, pass prices, articles, the travel page,
-// the case studies and the Start-up Den page's words in Craft, partners and the programme in Swapcard. Read when the app is built ("Deploy FHS
+// the case studies, the Start-up Den page's words and the share image (SEOmatic) in Craft, partners and the programme in Swapcard. Read when the app is built ("Deploy FHS
 // frontend"), and again by each Living page on the live site at most every REVALIDATE seconds, so an edit shows within
 // about 5 minutes without a deploy. Each loader returns the shape of its saved snapshot in ui-living/data plus `source`.
 // When a source cannot be read, the build falls back to that snapshot, so an outage never stops the build for every
@@ -281,4 +281,19 @@ export async function loadDen() {
 		console.warn(`FHS Living: ${e.message}; Start-up Den from the saved words`)
 		return { ...parseDen(denPageSaved.blocks, cleanHtml), source: 'snapshot' }
 	}
+}
+
+// The picture shown when a Living link is shared (LinkedIn, Facebook, WhatsApp, X): ONE image for every Living page
+// (Ahmed, 16 Dec 2026). The team sets it in Craft: SEOmatic > Global SEO > site "FHS Living" > SEO Image (SEOmatic crops
+// it to 1200x630). While that is empty the pages use /assets/img/living/v3/og.jpg. Returns { url, width, height, alt }
+// or null; `null` from Craft means "use the default file".
+const readShare = loader('share image', async () => {
+	const d = await craft(`{ seomatic(site: "${SITE}", asArray: true) { metaTagContainer } }`)
+	const tags = JSON.parse(d.seomatic.metaTagContainer)
+	const one = k => { const t = tags[k]; const v = Array.isArray(t) ? t[0] : t; return v && typeof v.content === 'string' ? v.content : null }
+	const url = one('og:image')
+	return { share: url && /^https:\/\//.test(url) ? { url, width: one('og:image:width'), height: one('og:image:height'), alt: one('og:image:alt') } : null }
+}, { share: null })
+export async function loadShare() {
+	return (await readShare()).share
 }

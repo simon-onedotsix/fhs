@@ -3,12 +3,12 @@ import { c } from '../../../ui-living/lib/c'
 import { FitTitle } from '../../../ui-living/sections/fit'
 import { img } from '../../../ui-living/lib/format'
 
-import { loadLibrary, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadLibrary, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 import { NEW_TAB } from '../../../ui-living/lib/attrs'
 
-export default function ContentLibrary({ items }) {
+export default function ContentLibrary({ items, share }) {
 	return (
-		<LivingPage page="content-library" title="FHS Living | Content library" description="Articles, press releases and session reports from FHS Living by Future Hospitality Summit, a conference for the hotelisation of real estate.">
+		<LivingPage share={share} page="content-library" title="FHS Living | Content library" description="Articles, press releases and session reports from FHS Living by Future Hospitality Summit, a conference for the hotelisation of real estate.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<FitTitle em={8.32} lines={['The thinking', <>behind <span className={c('accent')}>FHS Living.</span></>]} />
@@ -39,5 +39,5 @@ ContentLibrary.theme = 'living'
 
 export async function getStaticProps() {
 	const library = await loadLibrary()
-	return { props: { items: library.items, source: library.source }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), items: library.items, source: library.source }, revalidate: REVALIDATE }
 }

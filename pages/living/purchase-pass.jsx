@@ -9,7 +9,7 @@ import { FitTitle } from '../../ui-living/sections/fit'
 import { Passes, passOffer } from '../../ui-living/sections/passes'
 
 import facts from '../../ui-living/data/facts.json'
-import { loadPasses, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadPasses, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 
 // The Delegate Pass staircase: the band that closed, the one on sale, the next one. Only while a rise is scheduled.
 function Rate({ delegate }) {
@@ -31,9 +31,9 @@ function Rate({ delegate }) {
 	)
 }
 
-export default function PassesPage({ f, delegate, investor }) {
+export default function PassesPage({ f, delegate, investor, share }) {
 	return (
-		<LivingPage page="passes" title="FHS Living | Register to attend" description="Delegate and Investor Passes for FHS Living, Paris, 23–24 February 2027. Prices, what is included and when the rate rises.">
+		<LivingPage share={share} page="passes" title="FHS Living | Register to attend" description="Delegate and Investor Passes for FHS Living, Paris, 23–24 February 2027. Prices, what is included and when the rate rises.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -84,5 +84,5 @@ const pass = (passes, title) => passes.passes.find(x => x.title.startsWith(title
 
 export async function getStaticProps() {
 	const passes = await loadPasses()
-	return { props: { f: facts, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
 }

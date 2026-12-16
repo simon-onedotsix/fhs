@@ -8,7 +8,7 @@ import { R } from '../../../ui-living/lib/routes'
 import { NEW_TAB } from '../../../ui-living/lib/attrs'
 
 import facts from '../../../ui-living/data/facts.json'
-import { loadPartners, partnerList, REVALIDATE } from '../../../ui-living/lib/cms'
+import { loadPartners, partnerList, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 
 // Swapcard keeps a LinkedIn profile as typed: a full address, "linkedin.com/company/x", "company/x" or just "x" (Sally,
 // 30 Nov 2026: Landsberg's "landsberg-residential-consulting" linked back to this page). A bare name is a company page.
@@ -20,9 +20,9 @@ const linkedinUrl = p => {
 
 // One partner from Swapcard on a URL of its name, as Simon's /world/partners/<id> but named: logo, tier, the profile
 // text when Swapcard has one and the partner's website.
-export default function Partner({ f, x }) {
+export default function Partner({ f, x, share }) {
 	return (
-		<LivingPage page="partners" path={`${R.partners}/${x.slug}`} title={`${x.name} | FHS Living`}
+		<LivingPage share={share} page="partners" path={`${R.partners}/${x.slug}`} title={`${x.name} | FHS Living`}
 			description={`${x.name}, ${x.tier} of FHS Living, Paris, ${f.event.dates}.`}>
 			<section className={c('page-hero cs-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
@@ -57,5 +57,5 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
 	const x = partnerList(await loadPartners()).find(p => p.slug === params.slug)
 	if (!x) return { notFound: true, revalidate: REVALIDATE }
-	return { props: { f: facts, x }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, x }, revalidate: REVALIDATE }
 }

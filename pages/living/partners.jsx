@@ -8,16 +8,16 @@ import { R } from '../../ui-living/lib/routes'
 import { Quote } from '../../ui-living/sections/quote'
 
 import facts from '../../ui-living/data/facts.json'
-import { loadPartners, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadPartners, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 import { slugify } from '../../ui-living/lib/cases'
 
 const MAIL = 'mailto:matthew.weihs@thebench.com?subject=FHS%20Living%20partnership'
 
-export default function Partners({ f, partners, date }) {
+export default function Partners({ f, partners, date, share }) {
 	const q = f.quote_partner
 	return (
-		<LivingPage page="partners" title="FHS Living | Partners" description="The partners behind FHS Living, led by Founding Partner Accor One Living, and how to join them in Paris.">
+		<LivingPage share={share} page="partners" title="FHS Living | Partners" description="The partners behind FHS Living, led by Founding Partner Accor One Living, and how to join them in Paris.">
 			<section className={c('page-hero')} aria-labelledby="hero-h">
 				<div className={c('wrap')}>
 					<div>
@@ -82,5 +82,5 @@ export default function Partners({ f, partners, date }) {
 Partners.theme = 'living'
 
 export async function getStaticProps() {
-	return { props: { f: facts, partners: await loadPartners(), date: asOf() }, revalidate: REVALIDATE }
+	return { props: { share: await loadShare(), f: facts, partners: await loadPartners(), date: asOf() }, revalidate: REVALIDATE }
 }

@@ -74,9 +74,16 @@ export function keepNames(rootEl) {
 	}
 }
 
-// The shell every FHS Living page shares: head tags, events bar, header, footer. `path` and `image` override the
-// canonical URL and share image for pages under a section (a case study page sits under page "case-studies").
-export function LivingPage({ page, path, image, title, description, head, children }) {
+// The picture every Living page shows when its link is shared: the one set in Craft (SEOmatic Global SEO image of the
+// FHS Living site, read by loadShare() in ../lib/cms.js and passed in as `share`), else this file (Ahmed, 16 Dec 2026:
+// "all the pages of living should show one photo").
+const SHARE = { url: `${SITE}/assets/img/living/v3/og.jpg`, width: '1200', height: '630',
+	alt: 'FHS Living: Where hospitality reimagines real estate. 23–24 February 2027, Pullman Paris Montparnasse.' }
+
+// The shell every FHS Living page shares: head tags, events bar, header, footer. `path` overrides the canonical URL for
+// pages under a section (a case study page sits under page "case-studies").
+export function LivingPage({ page, path, share, title, description, head, children }) {
+	const img = share || SHARE
 	const root = useRef(null)
 
 	useIsoLayoutEffect(() => {  // client-side navigation does not run the inline script
@@ -104,8 +111,12 @@ export function LivingPage({ page, path, image, title, description, head, childr
 				<meta property="og:site_name" content="FHS Living" />
 				<meta property="og:title" content={title} />
 				<meta property="og:description" content={description} />
-				<meta property="og:image" content={image || `${SITE}/assets/img/living/v3/og.jpg`} />
+				<meta property="og:image" content={img.url} />
+				{img.width && <meta property="og:image:width" content={img.width} />}
+				{img.height && <meta property="og:image:height" content={img.height} />}
+				{img.alt && <meta property="og:image:alt" content={img.alt} />}
 				<meta name="twitter:card" content="summary_large_image" />
+				<meta name="twitter:image" content={img.url} />
 				<meta name="theme-color" content="#FBD4CD" />
 				<link rel="icon" type="image/png" href="/assets/favicons/living/favicon-16x16.png" sizes="16x16" />
 				{/* Neue Haas Grotesk Text, the brand font, from The Bench's Adobe Fonts web kit (Adobe hosts the files under its

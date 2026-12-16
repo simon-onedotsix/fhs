@@ -20,7 +20,7 @@ import editions from '../../ui-living/data/editions.json'
 import dubai from '../../ui-living/data/dubai.json'
 import concl from '../../ui-living/data/conclusions.json'
 import brf from '../../ui-living/data/brf.json'
-import { loadAdvisors, loadCases, loadPartners, loadSpeakers, REVALIDATE } from '../../ui-living/lib/cms'
+import { loadAdvisors, loadCases, loadPartners, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 
 // FHS World, Saudi Arabia and Egypt's Living pages import these from here (see ui-living/data/legacy.js)
@@ -28,7 +28,7 @@ export { THEMES_DATA, TESTIMONIALS_DATA } from '../../ui-living/data/legacy'
 
 export default function Living(p) {
 	return (
-		<LivingPage
+		<LivingPage share={p.share}
 			page="index"
 			title="FHS Living | Where hospitality reimagines real estate"
 			description="FHS Living by Future Hospitality Summit is a conference for the hotelisation of real estate, with editions in Dubai, Cairo, Paris and Madinah."
@@ -67,6 +67,7 @@ export async function getStaticProps() {
 	return {
 		revalidate: REVALIDATE,
 		props: {
+			share: await loadShare(),
 			date: asOf(),
 			classes: facts.classes,
 			advisors: advisors.people,
