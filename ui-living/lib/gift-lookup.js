@@ -22,8 +22,10 @@ export function cleanName(raw) {
 	return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
 }
 
-async function hubspot(path, init = {}) {
-	const token = process.env.HUBSPOT_ACCESS_TOKEN
+// HUBSPOT_ACCESS_TOKEN is the site's shared key: it reads contacts but may not write them (16 Dec 2026: the opened
+// stamp came back 403). HUBSPOT_GIFT_TOKEN is a private app made only for this page (read and write contacts), so
+// the shared key keeps its narrow rights. Reads keep the shared key; the stamp uses the gift key.
+async function hubspot(path, init = {}, token = process.env.HUBSPOT_ACCESS_TOKEN) {
 	if (!token) return null
 	const ctrl = new AbortController()
 	const timer = setTimeout(() => ctrl.abort(), 2500)
@@ -62,8 +64,11 @@ export async function findGiftContact(code) {
 // record the first time the box is opened (later opens keep the first time)
 export async function markGiftOpened(contact) {
 	if (!contact || contact.opened) return
-	await hubspot(`/crm/v3/objects/contacts/${contact.id}`, {
+	const token = process.env.HUBSPOT_GIFT_TOKEN
+	if (!token) { console.error('gift: no HUBSPOT_GIFT_TOKEN, open not stamped for contact', contact.id); return }
+	const done = await hubspot(`/crm/v3/objects/contacts/${contact.id}`, {
 		method: 'PATCH',
 		body: JSON.stringify({ properties: { living_christmas_gift_opened: String(Date.now()) } }),
-	})
+	}, token)
+	if (!done) console.error('gift: open not stamped for contact', contact.id)
 }
