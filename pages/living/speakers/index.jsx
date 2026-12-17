@@ -8,8 +8,7 @@ import { HIGH } from '../../../ui-living/lib/attrs'
 import { SpeakerGrid } from '../../../ui-living/sections/speakers'
 
 import facts from '../../../ui-living/data/facts.json'
-import den from '../../../ui-living/data/startup-den.json'
-import { loadSpeakers, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
+import { loadDen, loadSpeakers, REVALIDATE, loadShare } from '../../../ui-living/lib/cms'
 
 // The Swapcard "Speakers" group for Paris in the team's order, refreshed like every Living page.
 export default function Speakers({ f, speakers, date, share }) {
@@ -39,9 +38,10 @@ export default function Speakers({ f, speakers, date, share }) {
 Speakers.theme = 'living'
 
 export async function getStaticProps() {
-	const speakers = await loadSpeakers()
-	// the Start-up Den judges carry a label on their card (Ahmed, 2 Dec 2026, as Simon's FHS World speakers page)
-	const judges = new Set(den.judges.map(j => j.name.toLowerCase()))
+	const [speakers, den] = await Promise.all([loadSpeakers(), loadDen()])
+	// the Start-up Den judges carry a label on their card (Ahmed, 2 Dec 2026, as Simon's FHS World speakers page); the
+	// judges are the profiles in the Craft Start-up Den page's "judges" module (none there: no labels)
+	const judges = new Set((den.judges?.people || []).map(j => j.name.toLowerCase()))
 	const people = speakers.people.map(p => (judges.has(p.name.toLowerCase()) ? { ...p, label: 'Start-up Den judge' } : p))
 	return { props: { share: await loadShare(), f: facts, speakers: { ...speakers, people }, date: asOf() }, revalidate: REVALIDATE }
 }
