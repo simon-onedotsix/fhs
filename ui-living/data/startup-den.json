@@ -1,20 +1,6 @@
 {
- "_source": "Lyza Rashid, 'Website changes - 30 Nov.docx': the confirmed judges for the FHS Living Start-up Den. A judge who is in the Swapcard Speakers group is drawn from Swapcard (photo, title, link to the speaker page); otherwise from the details below (Kamaldeep Manaktala: Swapcard speaker data saved 3 Nov 2026). Winners and alumni: researched 15 Dec 2026 from the Swapcard agendas, the CMS, SharePoint and press, detail and sources in 01_Website/_research/startup-den-brief/den-history.md. Ahmed: Start-up Den only (no PitchPoint, no UN Tourism Women in Tech); a winner not recorded anywhere is left out.",
+ "_source": "The judges are no longer kept here: since 17 Dec 2026 they are the profiles in the Craft Start-up Den page's \"judges\" Profiles carousel (ui-living/lib/startup-den.js). Winners and alumni: researched 15 Dec 2026 from the Swapcard agendas, the CMS, SharePoint and press, detail and sources in 01_Website/_research/startup-den-brief/den-history.md. Ahmed: Start-up Den only (no PitchPoint, no UN Tourism Women in Tech); a winner not recorded anywhere is left out.",
  "session": "start.?up den",
- "judges": [
-  {
-   "name": "Kamaldeep Manaktala",
-   "title": "Group Deputy CEO",
-   "company": "Aroundtown SA",
-   "photo": "https://static.swapcard.com/public/images/980e3a9603814ccf86a48414bdf40b38.jpeg"
-  },
-  {
-   "name": "Jonathan Worsley",
-   "title": "Chairman",
-   "company": "The Bench",
-   "photo": "/assets/img/living/v3/photo/chairman.webp"
-  }
- ],
  "winners": [
   {
    "event": "FHS Saudi Arabia 2024",

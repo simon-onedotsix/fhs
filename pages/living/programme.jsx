@@ -7,8 +7,9 @@ import { img, trange } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { Passes, passOffer, bookBefore } from '../../ui-living/sections/passes'
 
-import { loadPasses, loadProgramme, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
+import { loadDen, loadPasses, loadProgramme, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
+import { denJudges } from '../../ui-living/lib/startup-den'
 import den from '../../ui-living/data/startup-den.json'
 
 const byStart = (a, b) => (a.start > b.start) - (a.start < b.start)
@@ -30,7 +31,7 @@ function Desc({ text, inline }) {
 
 // the Start-up Den slot names its judges when Swapcard lists no speakers for it
 const isDen = t => new RegExp(den.session, 'i').test(t)
-const who = (title, names, judges) => (names?.length ? names.join(', ') : isDen(title) ? `Judges: ${judges.map(j => j.name).join(', ')}` : null)
+const who = (title, names, judges) => (names?.length ? names.join(', ') : isDen(title) && judges.length ? `Judges: ${judges.map(j => j.name).join(', ')}` : null)
 
 export default function Programme({ programme, judges, delegate, investor, share }) {
 	return (
@@ -74,7 +75,7 @@ export default function Programme({ programme, judges, delegate, investor, share
 				</div>
 			</section>
 
-			<section className={c('section section--tight')} aria-labelledby="den-h">
+			{judges.length > 0 && <section className={c('section section--tight')} aria-labelledby="den-h">
 				<div className={c('wrap')}>
 					<div className={c('head')}><h2 className={c('ruled')} id="den-h">The Start&#8209;up<br />Den judges.</h2><p>Judging the FHS Living Start-up Den on Day One.</p></div>
 					<ul className={c('directory')}>
@@ -89,7 +90,7 @@ export default function Programme({ programme, judges, delegate, investor, share
 						})}
 					</ul>
 				</div>
-			</section>
+			</section>}
 
 			<section className={c('section tint')} aria-labelledby="talk-h">
 				<div className={c('wrap split')}>
@@ -115,11 +116,8 @@ Programme.theme = 'living'
 const pass = (passes, title) => passes.passes.find(x => x.title.startsWith(title))
 
 export async function getStaticProps() {
-	const [programme, passes, { people }] = await Promise.all([loadProgramme(), loadPasses(), loadSpeakers()])
-	// a judge in the Swapcard Speakers group is drawn from Swapcard and links to the speaker page; otherwise ui-living/data/startup-den.json
-	const judges = den.judges.map(j => {
-		const p = people.find(x => x.name.toLowerCase() === j.name.toLowerCase())
-		return p ? { name: p.name, title: p.title, company: p.company, photo: p.photo, slug: p.slug } : { ...j, slug: null }
-	})
+	const [programme, passes, { people }, denPage] = await Promise.all([loadProgramme(), loadPasses(), loadSpeakers(), loadDen()])
+	// the judges are the profiles in the Start-up Den page's "judges" module in Craft (none there: no judges shown here either)
+	const judges = denJudges(denPage, people)
 	return { props: { share: await loadShare(), programme, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
 }

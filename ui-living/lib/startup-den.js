@@ -11,12 +11,15 @@
 //   dates     Impact figures: date + what happens ("24 January 2027" / "Applications close"). The first row is the
 //             closing date (the hero, the countdown and the route card read it); text after a full stop is a note.
 //   scoring   Text: heading, introduction, then a bulleted list
-//   judges    Text: heading and introduction (the judges themselves come from Swapcard and startup-den.json)
+//   judges    Profiles carousel (Ahmed, 17 Dec 2026): heading, text and the judges' profiles (photo, name, job title,
+//             organisation from each profile). OPTIONAL: while this module is switched off, missing or has no
+//             profiles, the page shows no judges section and no hero button to it. Add or remove a judge by adding
+//             or removing a profile here. (An older Text module with the same Anchor ID is ignored.)
 //   receive   Text: heading, then one text block per group ("Every finalist", "The winner"), each a list
 //   alumni    Text: heading and introduction above the logo strip
 //
-// The winners, the logo strip, the judges and the photos stay in code. parseDen() turns the modules into the page's
-// content and throws when a required part is missing, so a refresh on the live site keeps the last good page.
+// The winners, the logo strip and the photos stay in code. parseDen() turns the modules into the page's content and
+// throws when a required part is missing, so a refresh on the live site keeps the last good page.
 
 const strip = h => (h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim()
 
@@ -41,12 +44,33 @@ function parseDate(text) {
 		weekday: DAYS[new Date(`${first}T12:00:00Z`).getUTCDay()], short: `${+m[1]} ${m[3].slice(0, 3)}` }
 }
 
+// the judges as the Start-up Den and programme pages show them: each Craft profile, plus the speaker page link (and
+// the Swapcard photo when the profile has none) for a judge who is also in the Swapcard Speakers group
+export function denJudges(page, speakers) {
+	return (page.judges?.people || []).map(j => {
+		const p = speakers.find(x => x.name.toLowerCase() === j.name.toLowerCase())
+		return { ...j, photo: j.photo || p?.photo || null, slug: p?.slug || null }
+	})
+}
+
 export function parseDen(blocks, clean) {
 	const by = {}
+	let jb = null
 	for (const b of blocks || []) {
 		const a = (b.anchorId || '').trim().toLowerCase()
+		if (a === 'judges' && Array.isArray(b.profiles)) { jb = jb || b; continue }  // the judges' Profiles carousel
 		if (a && !by[a]) by[a] = b
 	}
+	// the judges: only from a Profiles carousel that has profiles; otherwise null and the page leaves the section out
+	const jp = jb ? jb.profiles.filter(p => p && strip(p.title)) : []
+	const judges = jp.length ? {
+		title: strip(jb.heading) || 'The judges.',
+		intro: clean(jb.text || ''),
+		people: jp.map(p => {
+			const pos = (p.positions || [])[0] || {}
+			return { name: strip(p.title), title: strip(pos.jobTitle), company: strip(pos.organisation), photo: (p.avatar || [])[0]?.url || null }
+		}),
+	} : null
 	const texts = a => (by[a]?.textBlocks || []).map(t => clean(t.body)).filter(Boolean)
 	const need = (a, v) => { if (!v || (Array.isArray(v) && !v.length)) throw new Error(`Start-up Den: the "${a}" module is missing or empty`); return v }
 	// a section: its heading (from the first text block) and the HTML after it
@@ -94,7 +118,7 @@ export function parseDen(blocks, clean) {
 		apply,
 		dates,
 		scoring: { title: sc.title, intro: noLists(sc.intro), items: need('scoring', items(sc.intro)) },
-		judges: section('judges'),
+		judges,
 		receive: { title: rc.title, groups: need('receive', groups.filter(g => g.items.length)) },
 		alumni: section('alumni'),
 	}

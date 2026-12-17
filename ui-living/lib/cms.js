@@ -267,7 +267,10 @@ const readDen = loader('Start-up Den page', async () => {
 	const d = await craft(`{ entry(site: "${SITE}", section: "${SITE}Pages", slug: "startup-den") { ... on ${SITE}Pages_page_Entry { fhisContentBlocks {
 		__typename
 		... on fhisContentBlocks_text_BlockType { anchorId textBlocks { ... on textBlocks_BlockType { body } } }
-		... on fhisContentBlocks_impactFigures_BlockType { anchorId impactFigures { ... on impactFigures_BlockType { figure label } } } } } } }`)
+		... on fhisContentBlocks_impactFigures_BlockType { anchorId impactFigures { ... on impactFigures_BlockType { figure label } } }
+		... on fhisContentBlocks_profilesCarousel_BlockType { anchorId heading text profiles { ... on profiles_profile_Entry { title
+			positions { ... on positions_BlockType { jobTitle organisation } }
+			avatar { url @transform(width: 720, height: 880, mode: "crop", position: "top-center") } } } } } } } }`)
 	return d.entry ? { blocks: d.entry.fhisContentBlocks } : { ...denPageSaved, off: true }
 }, denPageSaved)
 export async function loadDen() {

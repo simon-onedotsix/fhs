@@ -10,13 +10,16 @@ import { useInView } from '../../ui-living/lib/use-in-view'
 
 import { loadAdvisors, loadDen, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
+import { denJudges } from '../../ui-living/lib/startup-den'
 import den from '../../ui-living/data/startup-den.json'
 import denLogos from '../../ui-living/data/startup-den-logos.json'
 import facts from '../../ui-living/data/facts.json'
 
 // The page's words, dates, limits, criteria, scoring, prizes and the application link come from Craft's "Start-up Den"
 // Living page (Ahmed, 16 Dec 2026; format in ui-living/lib/startup-den.js), read in getStaticProps as `page`. The
-// winners, the judges, the logo strip and the photos stay here and in ui-living/data/startup-den*.json.
+// judges are the profiles in that page's "judges" Profiles carousel (Ahmed, 17 Dec 2026): no such module switched on,
+// or no profiles in it, and the judges section and its hero button are left out. The winners, the logo strip and the
+// photos stay here and in ui-living/data/startup-den*.json.
 
 // the timeline runs from the day the page went up to the last pitch day
 const T0 = Date.parse('2026-12-15')
@@ -124,7 +127,7 @@ export default function StartupDen({ page, judges, nAdv, share }) {
 					<div>
 						<FitTitle em={page.hero.em} lines={lines} />
 						{paras(page.hero.lede).map((p, i) => <p key={i} className={c(i === 0 && 'lede')} dangerouslySetInnerHTML={H(p)} />)}
-						<div className={c('actions')}><a className={c('btn')} href="#apply">How to apply</a><a className={c('btn btn--ghost')} href="#judges">The judges</a></div>
+						<div className={c('actions')}><a className={c('btn')} href="#apply">How to apply</a>{judges.length > 0 && <a className={c('btn btn--ghost')} href="#judges">The judges</a>}</div>
 						<p className={c('page-hero__facts denclock')}>
 							<span><b>Applications close {close.weekday} {close.day} {close.year}</b></span>
 							{daysLeft > 0 && <span className={c('denclock__n')}><b>{daysLeft}</b> {daysLeft === 1 ? 'day' : 'days'} left to apply</span>}
@@ -192,7 +195,7 @@ export default function StartupDen({ page, judges, nAdv, share }) {
 				</div>
 			</section>
 
-			<section className={c('section tint')} id="judges" aria-labelledby="judges-h">
+			{judges.length > 0 && <section className={c('section tint')} id="judges" aria-labelledby="judges-h">
 				<div className={c('wrap')}>
 					<Head id="judges-h" s={page.judges} />
 					<ul className={c('directory')}>
@@ -208,9 +211,9 @@ export default function StartupDen({ page, judges, nAdv, share }) {
 						<li className={c('person denjudge--tba')}><div className={c('window')}><span>More judges to be announced</span></div></li>
 					</ul>
 				</div>
-			</section>
+			</section>}
 
-			<section className={c('section')} aria-labelledby="receive-h">
+			<section className={c('section', !judges.length && 'tint')} aria-labelledby="receive-h">
 				<div className={c('wrap')}>
 					<div className={c('head')}><h2 className={c('ruled')} id="receive-h">{page.receive.title}</h2></div>
 					<div className={c('prize')}>
@@ -251,10 +254,6 @@ StartupDen.theme = 'living'
 
 export async function getStaticProps() {
 	const [{ people }, advisors, page] = await Promise.all([loadSpeakers(), loadAdvisors(), loadDen()])
-	// a judge in the Swapcard Speakers group is drawn from Swapcard and links to the speaker page; otherwise ui-living/data/startup-den.json
-	const judges = den.judges.map(j => {
-		const p = people.find(x => x.name.toLowerCase() === j.name.toLowerCase())
-		return p ? { name: p.name, title: p.title, company: p.company, photo: p.photo, slug: p.slug } : { ...j, slug: null }
-	})
+	const judges = denJudges(page, people)
 	return { props: { share: await loadShare(), page, judges, nAdv: advisors.people.length }, revalidate: REVALIDATE }
 }
