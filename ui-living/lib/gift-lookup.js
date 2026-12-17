@@ -47,9 +47,16 @@ async function hubspot(path, init = {}, token = process.env.HUBSPOT_ACCESS_TOKEN
 	}
 }
 
+// Shared codes: one link for a whole group, held here rather than on a HubSpot contact (Ahmed, 17 Dec 2026: no
+// placeholder contacts, and these links are not tracked). Code -> the name the page greets. Opens are not stamped.
+const SHARED = {
+	AQ7KK0P: 'ISHC',  // ISHC members, sent by Jonathan to the ISHC member list
+}
+
 // the contact holding this code; false when HubSpot answered and nobody holds it; null when HubSpot could not be asked
 export async function findGiftContact(code) {
 	if (!code) return false
+	if (SHARED[code]) return { id: '', firstName: SHARED[code], opened: '' }
 	const ask = () => hubspot('/crm/v3/objects/contacts/search', {
 		method: 'POST',
 		body: JSON.stringify({
@@ -68,7 +75,7 @@ export async function findGiftContact(code) {
 
 // record the first time the box is opened (later opens keep the first time)
 export async function markGiftOpened(contact) {
-	if (!contact || contact.opened) return
+	if (!contact || !contact.id || contact.opened) return  // no id: a shared code, nothing to stamp
 	const token = process.env.HUBSPOT_GIFT_TOKEN
 	if (!token) { console.error('gift: no HUBSPOT_GIFT_TOKEN, open not stamped for contact', contact.id); return }
 	const done = await hubspot(`/crm/v3/objects/contacts/${contact.id}`, {
