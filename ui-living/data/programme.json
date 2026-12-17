@@ -1,5 +1,5 @@
 {
-  "_source": "Swapcard event RXZlbnRfNDUzNDkxNg== (FHS Living 2027), read by loadProgramme in ui-living/lib/cms.js. 'days' is the copy saved on 22 Oct 2026, used when Swapcard cannot be read at build. 'status' and 'themes' are ours: edit them here.",
+  "_source": "Swapcard event RXZlbnRfNDUzNDkxNg== (FHS Living 2027), read by loadProgramme in ui-living/lib/cms.js. 'days' and 'sessions' are the copy saved on 17 Dec 2026, used when Swapcard cannot be read at build. 'status' and 'themes' are ours: edit them here.",
   "status": "Developing programme. Details to be confirmed.",
   "themes": {
     "2027-02-23": "Capital, operators and brands",
@@ -12,92 +12,190 @@
       "theme": "Capital, operators and brands",
       "items": [
         {
+          "id": "4709539",
           "start": "09:30",
           "end": "09:35",
-          "title": "Welcome to the Founding Edition",
-          "format": "Main stage"
+          "title": "Welcome to FHS Living 2027",
+          "format": "Main stage",
+          "speakers": [
+            "Jonathan Worsley"
+          ],
+          "description": ""
         },
         {
+          "id": "4709540",
           "start": "09:35",
           "end": "10:00",
           "title": "A World Reordered: Geopolitics, Global Capital & the Future of European Real Estate",
-          "format": "Main stage"
+          "format": "Main stage",
+          "speakers": [
+            "Mehreen Khan"
+          ],
+          "description": "How shifting geopolitics, trade and interest rates are redirecting global capital, and what that means for European real estate."
         },
         {
+          "id": "4709541",
           "start": "10:00",
-          "end": "10:30",
-          "title": "Where the Smart Money Lives: Europe’s Living Investment Outlook",
-          "format": "Main stage"
+          "end": "10:15",
+          "title": "Europe’s Living Economy: Capital Flows, Growth and Opportunity",
+          "format": "Main stage",
+          "speakers": [
+            "Emma Rosser"
+          ],
+          "description": "A high-level overview of Europe’s living asset classes, examining capital flows, transaction volumes, investor appetite, key cities, demand drivers and supply dynamics, highlighting the markets and sectors offering the strongest investment opportunities."
         },
         {
-          "start": "10:30",
-          "end": "11:05",
-          "title": "The Hotelisation of Real Estate: Is the Operator the Missing Piece?",
-          "format": "Main stage"
+          "id": "4746807",
+          "start": "10:15",
+          "end": "10:50",
+          "title": "Follow the Money: Where Europe's Living Capital Is Heading",
+          "format": "Main stage",
+          "speakers": [
+            "Alyshia Mangalji",
+            "Lauren Okada Young",
+            "Jasper Gilbey"
+          ],
+          "description": "As Europe's living investment landscape evolves, where are investors doubling down, where are they pulling back, and which markets and asset classes are poised to attract the next wave of capital?"
         },
         {
-          "start": "11:05",
-          "end": "11:35",
+          "id": "4709542",
+          "start": "10:50",
+          "end": "11:20",
+          "title": "Beyond the Building: Is the Operator the Missing Piece?",
+          "format": "Main stage",
+          "speakers": [
+            "Harry Douglass",
+            "Ryan Prince"
+          ],
+          "description": "As real estate becomes increasingly operational, is the operator the key to unlocking greater asset value and investment returns?"
+        },
+        {
+          "id": "4709544",
+          "start": "11:20",
+          "end": "11:45",
           "title": "Networking Coffee",
-          "format": "Break"
+          "format": "Break",
+          "speakers": [],
+          "description": ""
         },
         {
-          "start": "11:35",
-          "end": "12:00",
-          "title": "When Luxury Brands Become Real Estate Brands",
-          "format": "Main stage"
+          "id": "4709543",
+          "start": "11:45",
+          "end": "12:15",
+          "title": "Living as a Service: Where Hospitality Meets Residential",
+          "format": "Main stage",
+          "speakers": [
+            "Annemarie Manning",
+            "Michael Levie"
+          ],
+          "description": "Explore how hospitality-inspired service models, technology and community-building are transforming residential living by putting residents at the centre of the experience, enhancing engagement and creating long-term value for owners and operators."
         },
         {
-          "start": "12:00",
+          "id": "4709546",
+          "start": "12:15",
           "end": "12:30",
-          "title": "Community and Experience: Treating Residents as Customer-Guests",
-          "format": "Main stage"
+          "title": "The State of the Global Branded Residences Market",
+          "format": "Main stage",
+          "speakers": [],
+          "description": "An overview of the evolving global branded residences landscape, exploring key growth markets, emerging concepts, shifting buyer expectations and the opportunities and challenges shaping the sector’s future."
         },
         {
+          "id": "4709545",
           "start": "12:30",
           "end": "13:00",
-          "title": "Zooming Out: Do Branded Residences Belong in Living?",
-          "format": "Main stage"
+          "title": "Homes Aren't Hotels: Who Gets Branded Living Right?",
+          "format": "Main stage",
+          "speakers": [
+            "Dean Main",
+            "Wiebke Ståhl"
+          ],
+          "description": "As hospitality giants and residential-first disruptors compete to define the future of branded living, this debate challenges traditional hotel-led operating models and explores who delivers greater value for residents, developers and investors."
         },
         {
+          "id": "4709547",
           "start": "13:00",
           "end": "14:00",
           "title": "Networking Lunch",
-          "format": "Break"
+          "format": "Break",
+          "speakers": [],
+          "description": ""
         },
         {
-          "start": "13:30",
-          "end": "17:00",
-          "title": "Hosted Investor Meetings",
-          "format": "Meetings"
-        },
-        {
+          "id": "4709581",
           "start": "14:00",
-          "end": "14:45",
+          "end": "18:00",
+          "title": "Hosted Investor Meetings",
+          "format": "Meetings",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4709548",
+          "start": "14:00",
+          "end": "14:40",
           "title": "Parallel sessions",
           "format": "Workshops",
           "parallel": [
-            "Masterclass A: What Real Estate Must Learn from Hospitality",
-            "Masterclass B: Living Assets 101: A Hotel Investor’s Guide to the Living Economy",
-            "Interactive Roundtable C: Going Solo: The Rise of Standalone Branded Residences"
+            "The Living Lab: Where Ideas Take Shape (until 3:30pm)",
+            "Living Assets 101: A Hotel Investor’s Guide to the Living Economy",
+            "The Rental Equation: Can Branded Residences Deliver Real Returns?"
+          ],
+          "parallelSpeakers": [
+            [],
+            [],
+            []
+          ],
+          "parallelDescriptions": [
+            "Four live discussion circles on the issues shaping living deals across Europe. Delegates rotate between circles, work through each topic with peers and leave with practical answers. Circle 1 - Who Carries the Risk when the Operator Model Fails? Circle 2 - Lease, Manage or Franchise: Which Model fits which Asset? Circle 3 - Can Obsolete Offices and Hotels Work as Living, and at what Cost? Circle 4 - Who will run Hotelised Living when Hotels want the same Talent?",
+            "The planning rules, tenancy law, lease structures and capital models hotel investors need to know before moving into living.",
+            "Exploring the economics of branded residence rental programmes, from rental pool structures and operator fees to realistic yields and income potential across hotel-attached and standalone developments."
           ]
         },
         {
-          "start": "15:00",
-          "end": "15:45",
+          "id": "4709567",
+          "start": "14:50",
+          "end": "15:30",
           "title": "Parallel sessions",
           "format": "Workshops",
           "parallel": [
-            "Interactive Roundtable A: Intelligent Living: Hyper-Personalised Digital Experiences",
-            "Case Study Clinic B: How the Deal Got Done: The Real Numbers",
-            "Masterclass C: Rental Programmes: Can Branded Residence Owners Make Money?"
+            "Underwriting Living Assets: Pricing Risk in the Operational Real Estate Era",
+            "Branded Residences: Navigating Europe's Regulatory Maze"
+          ],
+          "parallelSpeakers": [
+            [],
+            []
+          ],
+          "parallelDescriptions": [
+            "How investors and lenders price operational risk, occupancy, lease-up and exit yields across the living asset classes.",
+            "Exploring the legal and regulatory complexities of branded residences across Europe's key markets, from planning and use classifications to off-plan sales, escrow requirements and ownership structures."
           ]
         },
         {
+          "id": "4709556",
           "start": "16:00",
           "end": "18:00",
-          "title": "Facilitated Networking and Founding Edition Reception",
-          "format": "Reception"
+          "title": "Facilitated Networking",
+          "format": "Networking",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4724685",
+          "start": "16:30",
+          "end": "18:00",
+          "title": "FHS Living Startup Den",
+          "format": "Main stage",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4722507",
+          "start": "18:00",
+          "end": "19:00",
+          "title": "Happy Hour in Exhibition",
+          "format": "Networking",
+          "speakers": [],
+          "description": ""
         }
       ]
     },
@@ -107,113 +205,814 @@
       "theme": "Residents, sectors and delivery",
       "items": [
         {
+          "id": "4748705",
+          "start": "08:30",
+          "end": "09:30",
+          "title": "Executive Investor Breakfast & Project Showcase",
+          "format": "Networking",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4748922",
           "start": "09:30",
-          "end": "09:50",
-          "title": "Who Is the Resident? Consumer and Demographic Demand Drivers",
-          "format": "Main stage"
+          "end": "10:00",
+          "title": "Building Brands, Building Value: The Commercial Power of Community",
+          "format": "Main stage",
+          "speakers": [
+            "Susanna Mander",
+            "Sabrina Cendral"
+          ],
+          "description": "Exploring how distinctive brand positioning, authentic community building and curated resident experiences can create competitive differentiation, drive demand and loyalty, unlock new revenue streams and ultimately enhance asset value across living asset classes."
         },
         {
-          "start": "09:50",
-          "end": "10:20",
-          "title": "Hotelised Living: What Makes It Bankable?",
-          "format": "Main stage"
+          "id": "4747177",
+          "start": "10:00",
+          "end": "10:15",
+          "title": "People Don't Live in Asset Classes: What if the way we categorise real estate is limiting our ability to innovate?",
+          "format": "Main stage",
+          "speakers": [
+            "Hans Meyer"
+          ],
+          "description": "How can a deeper understanding of human behaviour, evolving lifestyles and our need for connection challenge conventional real estate thinking, inspire new living and hospitality concepts and create lasting value for residents, operators and investors?"
         },
         {
-          "start": "10:20",
-          "end": "10:35",
-          "title": "Student Housing: The European Overview",
-          "format": "Main stage"
+          "id": "4709557",
+          "start": "10:15",
+          "end": "10:45",
+          "title": "The Business of Belonging: Where Living, Working and Lifestyle Converge",
+          "format": "Main stage",
+          "speakers": [
+            "Guy Ivesha"
+          ],
+          "description": "How are co-living, co-working and private members’ club concepts blurring the boundaries between living, working and leisure, leveraging community, curated experiences and membership-driven services to create commercially viable operating models and sustainable returns for investors?"
         },
         {
-          "start": "10:35",
-          "end": "10:55",
-          "title": "Middle East Capital and Europe’s Living Sector",
-          "format": "Main stage"
+          "id": "4747176",
+          "start": "10:45",
+          "end": "11:05",
+          "title": "Capital Without Borders: The Gulf’s Appetite for European Living",
+          "format": "Main stage",
+          "speakers": [],
+          "description": "A leading Middle Eastern investor on how they choose European markets, asset classes and partners in living."
         },
         {
-          "start": "10:55",
-          "end": "11:20",
-          "title": "Networking Coffee",
-          "format": "Break"
-        },
-        {
-          "start": "11:00",
-          "end": "13:00",
-          "title": "Hosted Investor Meetings",
-          "format": "Meetings"
-        },
-        {
-          "start": "11:20",
+          "id": "4709555",
+          "start": "11:05",
           "end": "11:35",
-          "title": "Senior Living Deep Dive: The Silver Economy in Numbers",
-          "format": "Main stage"
+          "title": "The New Living Models: What Makes Them Bankable?",
+          "format": "Main stage",
+          "speakers": [
+            "Eric Jafari"
+          ],
+          "description": "As hospitality-led living models gain traction, how do investors and lenders assess their financial viability, underwrite operational risk and determine whether service-driven premiums translate into sustainable returns and long-term asset value?"
         },
         {
+          "id": "4747175",
           "start": "11:35",
-          "end": "12:00",
-          "title": "Living Longer, Living Better: Hospitality’s Next Residential Frontier",
-          "format": "Main stage"
+          "end": "11:50",
+          "title": "The PBSA Landscape: Where Europe Stands Today",
+          "format": "Main stage",
+          "speakers": [],
+          "description": "A data-driven overview of Europe's student housing market, examining supply-demand dynamics, investment activity, rental performance and emerging opportunities across key European markets."
         },
         {
-          "start": "12:00",
-          "end": "12:25",
-          "title": "Super Brands: Will One Brand Own the Resident from Cradle to Grave?",
-          "format": "Main stage"
+          "id": "4734218",
+          "start": "11:50",
+          "end": "12:20",
+          "title": "Beyond Student Housing: The Evolution of Student Living in Europe",
+          "format": "Main stage",
+          "speakers": [
+            "Eyal Amzallag",
+            "Maël Aoustin",
+            "Jules Choukroun"
+          ],
+          "description": "As the boundaries between student accommodation, hospitality and flexible living continue to blur, how are evolving student expectations, innovative operating models and shifting investment priorities redefining the future of student living in Europe?"
         },
         {
-          "start": "12:25",
-          "end": "12:35",
-          "title": "The Cost to Build: Construction Costs and Modular Economics",
-          "format": "Main stage"
+          "id": "4709560",
+          "start": "12:20",
+          "end": "12:30",
+          "title": "The Silver Economy: Demographics, Demand and Investment",
+          "format": "Main stage",
+          "speakers": [],
+          "description": "A data-driven overview of Europe’s senior living market, exploring demographic shifts, evolving demand, supply gaps and the investment opportunities emerging from an ageing population."
         },
         {
-          "start": "12:35",
-          "end": "12:55",
-          "title": "Policy, Planning and the 9.6 Million Home Gap",
-          "format": "Main stage"
-        },
-        {
-          "start": "12:55",
+          "id": "4709562",
+          "start": "12:30",
           "end": "13:00",
-          "title": "Closing Remarks",
-          "format": "Main stage"
+          "title": "Beyond Retirement: Reinventing Senior Living for the Next Generation",
+          "format": "Main stage",
+          "speakers": [
+            "Hugo Gonçalves Pereira",
+            "Julie Fawcett",
+            "Jan Garde",
+            "Mathilde Guittard"
+          ],
+          "description": "As a new generation redefines ageing, how are developers and operators reimagining senior living through hospitality, lifestyle and community, and which models can deliver both consumer appeal and sustainable returns?"
         },
         {
+          "id": "4709565",
           "start": "13:00",
+          "end": "13:05",
+          "title": "Closing Remarks",
+          "format": "Main stage",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4709568",
+          "start": "13:05",
           "end": "14:00",
           "title": "Networking Lunch",
-          "format": "Break"
+          "format": "Break",
+          "speakers": [],
+          "description": ""
         },
         {
+          "id": "4709582",
           "start": "14:00",
-          "end": "14:45",
+          "end": "18:00",
+          "title": "Hosted Investor Meetings",
+          "format": "Meetings",
+          "speakers": [],
+          "description": ""
+        },
+        {
+          "id": "4709566",
+          "start": "14:00",
+          "end": "14:40",
           "title": "Parallel sessions",
           "format": "Workshops",
           "parallel": [
-            "Interactive Roundtable A: What Do Buyers Want? What Should Developers Build?",
-            "Masterclass B: Underwriting Living Assets: Pricing Risk in the Operational Real Estate Era",
-            "Case Study C: The Resort Branded Residence Model",
-            "Co-Creative Sprint D: The Next Competitive Advantage: Unleashing Value Through Human Connection (until 3:15pm)"
+            "Interactive Roundtable: Whose name is on the door? Making white-label living work",
+            "Community: Hype or Asset Value? (until 3:30pm)",
+            "Built to Last? The Long-Term Investment Case for Branded Residences"
+          ],
+          "parallelSpeakers": [
+            [],
+            [
+              "Lukas Lauber"
+            ],
+            []
+          ],
+          "parallelDescriptions": [
+            "When a hotel group runs a residential building without its brand on the door, owners and operators work out what it brings, what it gives up and what a fair deal looks like for both sides.",
+            "What is community worth to a living asset, and who pays for it? Co-creative networking on one big question. Three tables. Six people each. One hour. Investors, developers and operators work out what thecommunity trend is worth to living assets, and how to unleash it.",
+            "Can branded residences sustain their premium beyond the initial sale, and how can developers, brands and operators protect long-term asset value as properties age, ownership changes and brand agreements approach renewal?"
           ]
         },
         {
-          "start": "15:00",
-          "end": "15:45",
-          "title": "Parallel sessions",
+          "id": "4709549",
+          "start": "14:45",
+          "end": "15:30",
+          "title": "Case Study: The Resort Branded Residence Model",
           "format": "Workshops",
-          "parallel": [
-            "Interactive Roundtable A: Co-Living Comes of Age: Building Communities, Not Just Buildings",
-            "Partner Workshop B: Beyond Capital: How the UAE Supports Global Investors",
-            "Masterclass C: Planning for Branded Residences: Navigating Europe’s Regulatory Landscape"
-          ]
+          "speakers": [],
+          "description": "Exploring the economics of branded residence rental programmes, from rental pool structures and operator fees to realistic yields and income potential across hotel-attached and standalone developments."
         },
         {
+          "id": "4709571",
+          "start": "14:50",
+          "end": "15:30",
+          "title": "Interactive Roundtable: Wellness Living: From Amenity to Investment Case",
+          "format": "Workshops",
+          "speakers": [],
+          "description": "How operators and developers design wellness into living assets, from health-led design and resident services to the data that proves it lifts rents and retention."
+        },
+        {
+          "id": "4709574",
           "start": "16:00",
           "end": "18:00",
           "title": "Site Visits to Living Assets in Paris",
-          "format": "Site visits"
+          "format": "Site visits",
+          "speakers": [],
+          "description": ""
         }
       ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "4709539",
+      "date": "2027-02-23",
+      "start": "09:30",
+      "end": "09:35",
+      "title": "Welcome to FHS Living 2027",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Jonathan Worsley",
+          "title": "Chairman",
+          "company": "The Bench",
+          "photo": "https://static.swapcard.com/public/images/d4d5a2e5cd3c42e2b852b32b4a928309.jpeg"
+        }
+      ],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4709540",
+      "date": "2027-02-23",
+      "start": "09:35",
+      "end": "10:00",
+      "title": "A World Reordered: Geopolitics, Global Capital & the Future of European Real Estate",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Mehreen Khan",
+          "title": "Executive Editor",
+          "company": "New Statesman",
+          "photo": "https://static.swapcard.com/public/images/3eb2fe3c5eca45c39fe137f9726750a8.jpeg"
+        }
+      ],
+      "description": "How shifting geopolitics, trade and interest rates are redirecting global capital, and what that means for European real estate.",
+      "day": "01"
+    },
+    {
+      "id": "4709541",
+      "date": "2027-02-23",
+      "start": "10:00",
+      "end": "10:15",
+      "title": "Europe’s Living Economy: Capital Flows, Growth and Opportunity",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Emma Rosser",
+          "title": "Senior Director, EMEA Living Research & Strategy",
+          "company": "JLL",
+          "photo": "https://static.swapcard.com/public/images/0f224e5254b74b69953f1df60e313be5.jpeg"
+        }
+      ],
+      "description": "A high-level overview of Europe’s living asset classes, examining capital flows, transaction volumes, investor appetite, key cities, demand drivers and supply dynamics, highlighting the markets and sectors offering the strongest investment opportunities.",
+      "day": "01"
+    },
+    {
+      "id": "4746807",
+      "date": "2027-02-23",
+      "start": "10:15",
+      "end": "10:50",
+      "title": "Follow the Money: Where Europe's Living Capital Is Heading",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Alyshia Mangalji",
+          "title": "Board Member and Executive VP - Europe & Africa",
+          "company": "Westmont Hospitality",
+          "photo": "https://static.swapcard.com/public/images/fc0a652d99a64411893ba1c3fa6f4378.jpeg"
+        },
+        {
+          "name": "Lauren Okada Young",
+          "title": "Managing Director",
+          "company": "Brookfield Asset Management",
+          "photo": "https://static.swapcard.com/public/images/dcb5f294f1a84f7893fe60f91b8b8375.jpeg"
+        },
+        {
+          "name": "Jasper Gilbey",
+          "title": "Head of Housing, Alternatives & Strategic Transactions, Europe",
+          "company": "Nuveen",
+          "photo": "https://static.swapcard.com/public/images/e558370be67c4be9842acbe27dcbfa26.png"
+        }
+      ],
+      "description": "As Europe's living investment landscape evolves, where are investors doubling down, where are they pulling back, and which markets and asset classes are poised to attract the next wave of capital?",
+      "day": "01"
+    },
+    {
+      "id": "4709542",
+      "date": "2027-02-23",
+      "start": "10:50",
+      "end": "11:20",
+      "title": "Beyond the Building: Is the Operator the Missing Piece?",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Harry Douglass",
+          "title": "Partner",
+          "company": "Hobden Jones",
+          "photo": "https://static.swapcard.com/public/images/fdc9f7b106a84550ace29ea782af0f52.png"
+        },
+        {
+          "name": "Ryan Prince",
+          "title": "Vice Chairman, Realstar",
+          "company": "Founder, UNCLE",
+          "photo": "https://static.swapcard.com/public/images/7a9c451c786c401e97d07726ff44a07c.jpeg"
+        }
+      ],
+      "description": "As real estate becomes increasingly operational, is the operator the key to unlocking greater asset value and investment returns?",
+      "day": "01"
+    },
+    {
+      "id": "4709544",
+      "date": "2027-02-23",
+      "start": "11:20",
+      "end": "11:45",
+      "title": "Networking Coffee",
+      "place": "Summit Stage",
+      "format": "Break",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4709543",
+      "date": "2027-02-23",
+      "start": "11:45",
+      "end": "12:15",
+      "title": "Living as a Service: Where Hospitality Meets Residential",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Annemarie Manning",
+          "title": "Head of Investor Solutions",
+          "company": "Orange Capital Partners",
+          "photo": "https://static.swapcard.com/public/images/9bf4d7597eb54a32b2c5579a11c7cf66.jpeg"
+        },
+        {
+          "name": "Michael Levie",
+          "title": "Co-Founder",
+          "company": "citizenM",
+          "photo": "https://static.swapcard.com/public/images/f3093718477246cf8be606a2b027aea4.jpeg"
+        }
+      ],
+      "description": "Explore how hospitality-inspired service models, technology and community-building are transforming residential living by putting residents at the centre of the experience, enhancing engagement and creating long-term value for owners and operators.",
+      "day": "01"
+    },
+    {
+      "id": "4709546",
+      "date": "2027-02-23",
+      "start": "12:15",
+      "end": "12:30",
+      "title": "The State of the Global Branded Residences Market",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "An overview of the evolving global branded residences landscape, exploring key growth markets, emerging concepts, shifting buyer expectations and the opportunities and challenges shaping the sector’s future.",
+      "day": "01"
+    },
+    {
+      "id": "4709545",
+      "date": "2027-02-23",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Homes Aren't Hotels: Who Gets Branded Living Right?",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Dean Main",
+          "title": "Founder & CEO",
+          "company": "Rhodium",
+          "photo": "https://static.swapcard.com/public/images/a7392a7e214941e3b3567daf0813c12b.jpeg"
+        },
+        {
+          "name": "Wiebke Ståhl",
+          "title": "Managing Director",
+          "company": "Bugatti Rimac",
+          "photo": "https://static.swapcard.com/public/images/cd1a177352fd4822a778d934887cc730.png"
+        }
+      ],
+      "description": "As hospitality giants and residential-first disruptors compete to define the future of branded living, this debate challenges traditional hotel-led operating models and explores who delivers greater value for residents, developers and investors.",
+      "day": "01"
+    },
+    {
+      "id": "4709547",
+      "date": "2027-02-23",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Networking Lunch",
+      "place": "Summit Stage",
+      "format": "Break",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4709581",
+      "date": "2027-02-23",
+      "start": "14:00",
+      "end": "18:00",
+      "title": "Hosted Investor Meetings",
+      "place": "",
+      "format": "Meetings",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4709548",
+      "date": "2027-02-23",
+      "start": "14:00",
+      "end": "15:30",
+      "title": "The Living Lab: Where Ideas Take Shape",
+      "place": "Workshop 1",
+      "format": "Workshops",
+      "people": [],
+      "description": "Four live discussion circles on the issues shaping living deals across Europe. Delegates rotate between circles, work through each topic with peers and leave with practical answers. Circle 1 - Who Carries the Risk when the Operator Model Fails? Circle 2 - Lease, Manage or Franchise: Which Model fits which Asset? Circle 3 - Can Obsolete Offices and Hotels Work as Living, and at what Cost? Circle 4 - Who will run Hotelised Living when Hotels want the same Talent?",
+      "day": "01"
+    },
+    {
+      "id": "4709550",
+      "date": "2027-02-23",
+      "start": "14:00",
+      "end": "14:40",
+      "title": "Living Assets 101: A Hotel Investor’s Guide to the Living Economy",
+      "place": "Workshop 2",
+      "format": "Workshops",
+      "people": [],
+      "description": "The planning rules, tenancy law, lease structures and capital models hotel investors need to know before moving into living.",
+      "day": "01"
+    },
+    {
+      "id": "4747186",
+      "date": "2027-02-23",
+      "start": "14:00",
+      "end": "14:40",
+      "title": "The Rental Equation: Can Branded Residences Deliver Real Returns?",
+      "place": "Workshop 3",
+      "format": "Workshops",
+      "people": [],
+      "description": "Exploring the economics of branded residence rental programmes, from rental pool structures and operator fees to realistic yields and income potential across hotel-attached and standalone developments.",
+      "day": "01"
+    },
+    {
+      "id": "4709567",
+      "date": "2027-02-23",
+      "start": "14:50",
+      "end": "15:30",
+      "title": "Underwriting Living Assets: Pricing Risk in the Operational Real Estate Era",
+      "place": "Workshop 2",
+      "format": "Workshops",
+      "people": [],
+      "description": "How investors and lenders price operational risk, occupancy, lease-up and exit yields across the living asset classes.",
+      "day": "01"
+    },
+    {
+      "id": "4709572",
+      "date": "2027-02-23",
+      "start": "14:50",
+      "end": "15:30",
+      "title": "Branded Residences: Navigating Europe's Regulatory Maze",
+      "place": "Workshop 3",
+      "format": "Workshops",
+      "people": [],
+      "description": "Exploring the legal and regulatory complexities of branded residences across Europe's key markets, from planning and use classifications to off-plan sales, escrow requirements and ownership structures.",
+      "day": "01"
+    },
+    {
+      "id": "4709556",
+      "date": "2027-02-23",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "Facilitated Networking",
+      "place": "Summit Stage",
+      "format": "Networking",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4724685",
+      "date": "2027-02-23",
+      "start": "16:30",
+      "end": "18:00",
+      "title": "FHS Living Startup Den",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4722507",
+      "date": "2027-02-23",
+      "start": "18:00",
+      "end": "19:00",
+      "title": "Happy Hour in Exhibition",
+      "place": "",
+      "format": "Networking",
+      "people": [],
+      "description": "",
+      "day": "01"
+    },
+    {
+      "id": "4748705",
+      "date": "2027-02-24",
+      "start": "08:30",
+      "end": "09:30",
+      "title": "Executive Investor Breakfast & Project Showcase",
+      "place": "",
+      "format": "Networking",
+      "people": [],
+      "description": "",
+      "day": "02"
+    },
+    {
+      "id": "4748922",
+      "date": "2027-02-24",
+      "start": "09:30",
+      "end": "10:00",
+      "title": "Building Brands, Building Value: The Commercial Power of Community",
+      "place": "",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Susanna Mander",
+          "title": "Global Director of Brand Expansion",
+          "company": "Meliá Hotels International",
+          "photo": "https://static.swapcard.com/public/images/f0c5dbffd2274e229fbfd55471df1f6b.jpeg"
+        },
+        {
+          "name": "Sabrina Cendral",
+          "title": "Chief Commercial Officer",
+          "company": "Generator",
+          "photo": "https://static.swapcard.com/public/images/59f8d6b305d648f9a83190b22fecaa18.jpeg"
+        }
+      ],
+      "description": "Exploring how distinctive brand positioning, authentic community building and curated resident experiences can create competitive differentiation, drive demand and loyalty, unlock new revenue streams and ultimately enhance asset value across living asset classes.",
+      "day": "02"
+    },
+    {
+      "id": "4747177",
+      "date": "2027-02-24",
+      "start": "10:00",
+      "end": "10:15",
+      "title": "People Don't Live in Asset Classes: What if the way we categorise real estate is limiting our ability to innovate?",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Hans Meyer",
+          "title": "Co-Founder & Managing Director",
+          "company": "Zoku",
+          "photo": "https://static.swapcard.com/public/images/41573afd40d44444bbfe98f32c26109f.jpeg"
+        }
+      ],
+      "description": "How can a deeper understanding of human behaviour, evolving lifestyles and our need for connection challenge conventional real estate thinking, inspire new living and hospitality concepts and create lasting value for residents, operators and investors?",
+      "day": "02"
+    },
+    {
+      "id": "4709557",
+      "date": "2027-02-24",
+      "start": "10:15",
+      "end": "10:45",
+      "title": "The Business of Belonging: Where Living, Working and Lifestyle Converge",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Guy Ivesha",
+          "title": "Founder, Maslow's",
+          "company": "Senior Advisor, Cain",
+          "photo": "https://static.swapcard.com/public/images/57a6bdb8e06842fab5cd07e9366ef13e.jpeg"
+        }
+      ],
+      "description": "How are co-living, co-working and private members’ club concepts blurring the boundaries between living, working and leisure, leveraging community, curated experiences and membership-driven services to create commercially viable operating models and sustainable returns for investors?",
+      "day": "02"
+    },
+    {
+      "id": "4747176",
+      "date": "2027-02-24",
+      "start": "10:45",
+      "end": "11:05",
+      "title": "Capital Without Borders: The Gulf’s Appetite for European Living",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "A leading Middle Eastern investor on how they choose European markets, asset classes and partners in living.",
+      "day": "02"
+    },
+    {
+      "id": "4709555",
+      "date": "2027-02-24",
+      "start": "11:05",
+      "end": "11:35",
+      "title": "The New Living Models: What Makes Them Bankable?",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Eric Jafari",
+          "title": "Co-Founder and Chief Executive Officer",
+          "company": "AENDRE Group Limited",
+          "photo": "https://static.swapcard.com/public/images/3151e5e0654b4339915068fb596ece53.png"
+        }
+      ],
+      "description": "As hospitality-led living models gain traction, how do investors and lenders assess their financial viability, underwrite operational risk and determine whether service-driven premiums translate into sustainable returns and long-term asset value?",
+      "day": "02"
+    },
+    {
+      "id": "4747175",
+      "date": "2027-02-24",
+      "start": "11:35",
+      "end": "11:50",
+      "title": "The PBSA Landscape: Where Europe Stands Today",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "A data-driven overview of Europe's student housing market, examining supply-demand dynamics, investment activity, rental performance and emerging opportunities across key European markets.",
+      "day": "02"
+    },
+    {
+      "id": "4734218",
+      "date": "2027-02-24",
+      "start": "11:50",
+      "end": "12:20",
+      "title": "Beyond Student Housing: The Evolution of Student Living in Europe",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Eyal Amzallag",
+          "title": "Chief Operating & Commercial Officer",
+          "company": "The Social Hub",
+          "photo": "https://static.swapcard.com/public/images/c83f9538ab254cce8ba2d667243c08d7.png"
+        },
+        {
+          "name": "Maël Aoustin",
+          "title": "Group CEO and President of the Management Board",
+          "company": "UXCO Group",
+          "photo": "https://static.swapcard.com/public/images/6d9c86ad83254c31ba6f8758270d01f5.jpeg"
+        },
+        {
+          "name": "Jules Choukroun",
+          "title": "Head of Living",
+          "company": "QuinSpark Investment Partners",
+          "photo": "https://static.swapcard.com/public/images/59fc8b3288b4440f97336f0009e9596f.png"
+        }
+      ],
+      "description": "As the boundaries between student accommodation, hospitality and flexible living continue to blur, how are evolving student expectations, innovative operating models and shifting investment priorities redefining the future of student living in Europe?",
+      "day": "02"
+    },
+    {
+      "id": "4709560",
+      "date": "2027-02-24",
+      "start": "12:20",
+      "end": "12:30",
+      "title": "The Silver Economy: Demographics, Demand and Investment",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "A data-driven overview of Europe’s senior living market, exploring demographic shifts, evolving demand, supply gaps and the investment opportunities emerging from an ageing population.",
+      "day": "02"
+    },
+    {
+      "id": "4709562",
+      "date": "2027-02-24",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Beyond Retirement: Reinventing Senior Living for the Next Generation",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [
+        {
+          "name": "Hugo Gonçalves Pereira",
+          "title": "Chief Executive Officer",
+          "company": "ReVentures Property Developers",
+          "photo": "https://static.swapcard.com/public/images/760c7d25d1b148c9addaddfb5150e6f8.jpeg"
+        },
+        {
+          "name": "Julie Fawcett",
+          "title": "Chief Executive Officer",
+          "company": "Auriens Group",
+          "photo": "https://static.swapcard.com/public/images/4cd3d835c4204401a69bfb436f38e7a6.jpeg"
+        },
+        {
+          "name": "Jan Garde",
+          "title": "Founder & Chairman",
+          "company": "THE EMBASSIES OF GOOD LIVING",
+          "photo": "https://static.swapcard.com/public/images/acec693ebac44fcbb86253393d8d51ce.jpeg"
+        },
+        {
+          "name": "Mathilde Guittard",
+          "title": "Investment Director",
+          "company": "Octopus Capital",
+          "photo": "https://static.swapcard.com/public/images/38246380915b4fcbab610abd63334442.jpeg"
+        }
+      ],
+      "description": "As a new generation redefines ageing, how are developers and operators reimagining senior living through hospitality, lifestyle and community, and which models can deliver both consumer appeal and sustainable returns?",
+      "day": "02"
+    },
+    {
+      "id": "4709565",
+      "date": "2027-02-24",
+      "start": "13:00",
+      "end": "13:05",
+      "title": "Closing Remarks",
+      "place": "Summit Stage",
+      "format": "Main stage",
+      "people": [],
+      "description": "",
+      "day": "02"
+    },
+    {
+      "id": "4709568",
+      "date": "2027-02-24",
+      "start": "13:05",
+      "end": "14:00",
+      "title": "Networking Lunch",
+      "place": "Summit Stage",
+      "format": "Break",
+      "people": [],
+      "description": "",
+      "day": "02"
+    },
+    {
+      "id": "4709582",
+      "date": "2027-02-24",
+      "start": "14:00",
+      "end": "18:00",
+      "title": "Hosted Investor Meetings",
+      "place": "",
+      "format": "Meetings",
+      "people": [],
+      "description": "",
+      "day": "02"
+    },
+    {
+      "id": "4709566",
+      "date": "2027-02-24",
+      "start": "14:00",
+      "end": "14:40",
+      "title": "Interactive Roundtable: Whose name is on the door? Making white-label living work",
+      "place": "Workshop 1",
+      "format": "Workshops",
+      "people": [],
+      "description": "When a hotel group runs a residential building without its brand on the door, owners and operators work out what it brings, what it gives up and what a fair deal looks like for both sides.",
+      "day": "02"
+    },
+    {
+      "id": "4709569",
+      "date": "2027-02-24",
+      "start": "14:00",
+      "end": "15:30",
+      "title": "Community: Hype or Asset Value?",
+      "place": "Workshop 2",
+      "format": "Workshops",
+      "people": [
+        {
+          "name": "Lukas Lauber",
+          "title": "Founder",
+          "company": "DEHEIM.ORG",
+          "photo": "https://static.swapcard.com/public/images/a5a9940375b841d09db2d5f32831f10c.jpeg"
+        }
+      ],
+      "description": "What is community worth to a living asset, and who pays for it? Co-creative networking on one big question. Three tables. Six people each. One hour. Investors, developers and operators work out what thecommunity trend is worth to living assets, and how to unleash it.",
+      "day": "02"
+    },
+    {
+      "id": "4709570",
+      "date": "2027-02-24",
+      "start": "14:00",
+      "end": "14:40",
+      "title": "Built to Last? The Long-Term Investment Case for Branded Residences",
+      "place": "Workshop 3",
+      "format": "Workshops",
+      "people": [],
+      "description": "Can branded residences sustain their premium beyond the initial sale, and how can developers, brands and operators protect long-term asset value as properties age, ownership changes and brand agreements approach renewal?",
+      "day": "02"
+    },
+    {
+      "id": "4709549",
+      "date": "2027-02-24",
+      "start": "14:45",
+      "end": "15:30",
+      "title": "Case Study: The Resort Branded Residence Model",
+      "place": "Workshop 3",
+      "format": "Workshops",
+      "people": [],
+      "description": "Exploring the economics of branded residence rental programmes, from rental pool structures and operator fees to realistic yields and income potential across hotel-attached and standalone developments.",
+      "day": "02"
+    },
+    {
+      "id": "4709571",
+      "date": "2027-02-24",
+      "start": "14:50",
+      "end": "15:30",
+      "title": "Interactive Roundtable: Wellness Living: From Amenity to Investment Case",
+      "place": "Workshop 1",
+      "format": "Workshops",
+      "people": [],
+      "description": "How operators and developers design wellness into living assets, from health-led design and resident services to the data that proves it lifts rents and retention.",
+      "day": "02"
+    },
+    {
+      "id": "4709574",
+      "date": "2027-02-24",
+      "start": "16:00",
+      "end": "18:00",
+      "title": "Site Visits to Living Assets in Paris",
+      "place": "",
+      "format": "Site visits",
+      "people": [],
+      "description": "",
+      "day": "02"
     }
   ]
 }

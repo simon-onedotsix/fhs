@@ -186,8 +186,8 @@ function clean(html) {
 // The Paris running order as the programme team keeps it in Swapcard (rules in ./programme.js)
 export const loadProgramme = loader('programme', async () => {
 	const d = await swapcard(event => `{ event(id: "${event}") { beginsAt }
-		plannings(eventId: "${event}", page: 1, pageSize: 500) { title place beginsAt endsAt isPrivate description
-			planningSpeakerRoles { speakers { firstName lastName organization } } } }`)
+		plannings(eventId: "${event}", page: 1, pageSize: 500) { id title place type beginsAt endsAt isPrivate description
+			planningSpeakerRoles { role { planningLabel } speakers { firstName lastName jobTitle organization photoUrl } } } }`)
 	return parseProgramme(d.plannings, d.event.beginsAt, programmeSaved)
 }, programmeSaved)
 

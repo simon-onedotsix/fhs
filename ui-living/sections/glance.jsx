@@ -4,9 +4,9 @@ import { c } from '../lib/c'
 import { ampm, mins } from '../lib/format'
 import { useInView } from '../lib/use-in-view'
 
-const KIND = { Meetings: 'meet', Workshops: 'table', Break: 'break', Reception: 'social', 'Site visits': 'social' }
+const KIND = { Meetings: 'meet', Workshops: 'table', Break: 'break', Reception: 'social', Networking: 'social', 'Site visits': 'social' }
 // the word a block carries when it is an hour or longer
-const WORD = { Meetings: 'Investor meetings', Reception: 'Reception', 'Site visits': 'Site visits' }
+const WORD = { Meetings: 'Investor meetings', Reception: 'Reception', Networking: 'Networking', 'Site visits': 'Site visits' }
 // a short word where the session's own title would not fit its block
 const short = title => /lunch/i.test(title) ? 'Lunch' : /happy hour/i.test(title) ? 'Happy Hour' : title.split(':')[0]
 // sessions that overlap go on lanes below the first: the stage and breaks first, then workshops, then hosted meetings
@@ -66,7 +66,7 @@ export function Glance({ programme, link, linkLabel, cta, bg = 'tint' }) {
 						<span><i style={{ background: 'var(--purple)' }}></i>Main stage</span>
 						<span><i style={{ background: 'var(--magenta)' }}></i>Workshops</span>
 						<span><i style={{ background: 'var(--burgundy)' }}></i>Hosted investor meetings</span>
-						<span><i style={{ background: 'var(--rose)' }}></i>Reception and site visits</span>
+						<span><i style={{ background: 'var(--rose)' }}></i>Networking and site visits</span>
 					</p>
 				</div>
 				{cta && <div className={c('actions')} style={{ marginTop: 32 }}><Link href={link} prefetch={false}><a className={c('btn')}>{cta}</a></Link></div>}

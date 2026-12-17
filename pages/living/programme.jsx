@@ -3,35 +3,18 @@ import Link from 'next/link'
 import { LivingPage } from '../../ui-living/site/page'
 import { c } from '../../ui-living/lib/c'
 import { FitTitle } from '../../ui-living/sections/fit'
-import { img, trange } from '../../ui-living/lib/format'
+import { img } from '../../ui-living/lib/format'
 import { R } from '../../ui-living/lib/routes'
 import { Passes, passOffer, bookBefore } from '../../ui-living/sections/passes'
+import { RunningOrder } from '../../ui-living/sections/running-order'
 
 import { loadDen, loadPasses, loadProgramme, loadSpeakers, REVALIDATE, loadShare } from '../../ui-living/lib/cms'
 import { HIGH } from '../../ui-living/lib/attrs'
 import { denJudges } from '../../ui-living/lib/startup-den'
 import den from '../../ui-living/data/startup-den.json'
 
-const byStart = (a, b) => (a.start > b.start) - (a.start < b.start)
-
-// Swapcard keeps a session's list as one run of text ("... Circle 1 - Who carries ... Circle 2 - ..."): the intro,
-// then one bullet per item (Lyza, 30 Nov 2026: The Living Lab "more similar to the description layout on Swapcard")
-const ITEM = /\s*(?=\bCircle \d+\s*[-–:])/
-function Desc({ text, inline }) {
-	const Tag = inline ? 'span' : 'p'
-	const [intro, ...items] = text.split(ITEM)
-	if (items.length < 2) return <Tag className={c('slot__desc')}>{text}</Tag>
-	return (
-		<>
-			{intro && <Tag className={c('slot__desc')}>{intro}</Tag>}
-			<ul>{items.map(x => <li key={x}>{x.replace(/^Circle (\d+)\s*[-–:]\s*/, 'Circle $1: ')}</li>)}</ul>
-		</>
-	)
-}
-
-// the Start-up Den slot names its judges when Swapcard lists no speakers for it
+// the Start-up Den slot shows its judges when Swapcard lists no speakers for it
 const isDen = t => new RegExp(den.session, 'i').test(t)
-const who = (title, names, judges) => (names?.length ? names.join(', ') : isDen(title) && judges.length ? `Judges: ${judges.map(j => j.name).join(', ')}` : null)
 
 export default function Programme({ programme, judges, delegate, investor, share }) {
 	return (
@@ -50,28 +33,7 @@ export default function Programme({ programme, judges, delegate, investor, share
 			<section className={c('section')} id="running-order" aria-labelledby="ro-h">
 				<div className={c('wrap')}>
 					<div className={c('head')}><h2 className={c('ruled')} id="ro-h">The running order.</h2><p>All times are Paris time. Hosted investor meetings run alongside the sessions on both days.</p></div>
-					<div className={c('prog')}>
-						{programme.days.map(d => (
-							<div key={d.n}>
-								<div className={c('prog__head')}><span className={c('prog__n')} aria-hidden="true">{d.n}</span><div><h3>{d.date}</h3><p>{d.theme}</p></div></div>
-								<ul className={c('slots')}>
-									{[...d.items].sort(byStart).map(it => (
-										<li key={it.start + it.title} className={c('slot', it.format === 'Break' ? 'slot--break' : it.format === 'Meetings' && 'slot--meet')}>
-											<time>{trange(it.start, it.end)}</time>
-											<div>
-												<h4>{it.title}</h4>
-												{it.description && <Desc text={it.description} />}
-												{who(it.title, it.speakers, judges) && <p className={c('slot__who')}>{who(it.title, it.speakers, judges)}</p>}
-												{it.parallel && <ul>{it.parallel.map((x, i) => <li key={x}>{x}{it.parallelDescriptions?.[i] && <Desc text={it.parallelDescriptions[i]} inline />}{who(x, it.parallelSpeakers?.[i], judges) && <span className={c('slot__who')}>{who(x, it.parallelSpeakers?.[i], judges)}</span>}</li>)}</ul>}
-												{it.format !== 'Break' && <span className={c('fmt')}>{it.format}</span>}
-											</div>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-					<p className={c('note-line')}>{programme.status} Speakers are announced as they are confirmed. Session titles may change as the programme develops.</p>
+					<RunningOrder days={programme.days} sessions={programme.sessions} status={programme.status} />
 				</div>
 			</section>
 
@@ -119,5 +81,12 @@ export async function getStaticProps() {
 	const [programme, passes, { people }, denPage] = await Promise.all([loadProgramme(), loadPasses(), loadSpeakers(), loadDen()])
 	// the judges are the profiles in the Start-up Den page's "judges" module in Craft (none there: no judges shown here either)
 	const judges = denJudges(denPage, people)
-	return { props: { share: await loadShare(), programme, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
+	// each speaker card links to the speaker's page when they are in the Speakers group; the Den shows its judges
+	const slug = Object.fromEntries(people.map(p => [p.name.toLowerCase(), p.slug]))
+	const sessions = programme.sessions.map(x => ({
+		...x,
+		people: !x.people.length && isDen(x.title) && judges.length ? judges.map(j => ({ name: j.name, title: j.title, company: j.company, photo: j.photo, slug: j.slug, label: 'Judge' }))
+			: x.people.map(p => ({ ...p, slug: slug[p.name.toLowerCase()] || null })),
+	}))
+	return { props: { share: await loadShare(), programme: { ...programme, sessions }, judges, delegate: passOffer(pass(passes, 'Delegate')), investor: passOffer(pass(passes, 'Investor')) }, revalidate: REVALIDATE }
 }
