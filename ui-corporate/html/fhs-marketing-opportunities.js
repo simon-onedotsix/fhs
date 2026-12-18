@@ -37,7 +37,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
   <h2 class="h2" id="why-title">The room <br>you join</h2><p class="shead__intro">Future Hospitality Summit brings together the owners, investors, operators and governments who decide where hospitality capital goes. This is who was in the room across the <span data-fig="year">2026</span> series.</p>
 </div>
   <dl class="wrap pfigs">
-    <div class="pfigs__row"><dt>C-level decision-makers across the <span data-fig="year">2026</span> series</dt><dd><span data-fig="cl">3,000+</span></dd></div>
+    <div class="pfigs__row"><dt>hospitality leaders across the <span data-fig="year">2026</span> series, over a third C‑level or above</dt><dd><span data-fig="leaders">2,800+</span></dd></div>
     <div class="pfigs__row"><dt>investors, representing over <span data-fig="aum">USD&nbsp;14tn</span> in assets under management</dt><dd><span data-fig="investors">496</span></dd></div>
     <div class="pfigs__row"><dt>in business opportunities reported</dt><dd><span data-fig="opportunities">USD&nbsp;3.4bn</span></dd></div>
     <div class="pfigs__row"><dt>signings and deals on stage</dt><dd><span data-fig="signings">26</span></dd></div>

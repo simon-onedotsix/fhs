@@ -1,4 +1,4 @@
-// The FHS series figures (C-level, investors, AUM, business opportunities, signings, the series year and the source
+// The FHS series figures (leaders, investors, AUM, business opportunities, signings, the series year and the source
 // date) on the home, About and partner pages, from Craft fhsPages entry "fhs-series-figures" (site fhis): one
 // "Impact Figures" module whose rows are figure + label. The label says where a figure goes; the team edits the figure.
 // In the saved pages each figure sits in <span data-fig="<key>">; a page with no such span is left as it is.
@@ -8,7 +8,7 @@ export const SLUG = 'fhs-series-figures'
 
 // a row's label -> the key in the pages (first match wins)
 const KEYS = [
-	['cl', /c-level/i],
+	['leaders', /leaders/i], // was 'cl' (C-level, 3,000+) until 18 Dec 2026: a 2025 figure the 2026 reports do not support
 	['investors', /investor/i],
 	['aum', /assets under management|\baum\b/i],
 	['opportunities', /opportunit/i],
@@ -21,7 +21,7 @@ const QUERY = `{ entry(site: "fhis", section: "fhsPages", slug: "${SLUG}") { ...
 	... on fhisContentBlocks_impactFigures_BlockType { impactFigures { ... on impactFigures_BlockType { figure label } } }
 } } } }`
 
-// -> { cl: '3,000+', investors: '496', ... } or null while the Craft page is switched off
+// -> { leaders: '2,800+', investors: '496', ... } or null while the Craft page is switched off
 export async function fetchFigures(craft) {
 	const entry = (await craft(QUERY))?.entry
 	if (!entry) return null

@@ -43,7 +43,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <div><dt>Approach</dt><dd>To create notable individual moments of inspiration for investment, connection or ideas.</dd></div>
     </dl>
     <div class="ab-intro__copy">
-      <p class="ab-intro__lead" data-balance>In <span data-fig="year">2026</span> the FHS series welcomed more than <strong><span data-fig="cl" data-fig-drop="+">3,000</span></strong> C-level decision-makers, including <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on its stages.</p>
+      <p class="ab-intro__lead" data-balance>In <span data-fig="year">2026</span> the FHS series welcomed more than <strong><span data-fig="leaders" data-fig-drop="+">2,800</span></strong> hospitality leaders, over a third of them C‑level or above. They included <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on its stages.</p>
       <p>We cannot foresee the future of hospitality, but we can anticipate it, even create it. Each summit is built for its market, with its own programme, investors and partners.</p>
       <p class="ab-intro__src"><span data-fig="year">2026</span> series totals: The Bench, <span data-fig="source">December 2026</span>.</p>
     </div>
@@ -107,7 +107,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <li class="tl__item"><span class="tl__year">2024</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">The Dubai summit becomes FHS World. FHS Saudi Arabia draws 1,300+ delegates.</p></li>
       <li class="tl__item"><span class="tl__year">2025</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">AHIF becomes FHS Africa. FHS World gathers nearly 1,600 leaders from more than 70 countries.</p></li>
       <li class="tl__item is-now"><span class="tl__year">2026</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS Egypt and FHS Living launch, and the Branded Residences Forum becomes FHS Living. The Bench signs a partnership with UN Tourism.</p></li>
-      <li class="tl__item is-now"><span class="tl__year">2027</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS World moves to Ras Al Khaimah. FHS Living opens its Founding Edition in Paris and BRAHIC its first edition in Rio de Janeiro.</p></li>
+      <li class="tl__item is-now"><span class="tl__year">2027</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS World moves to Ras Al Khaimah. FHS&nbsp;Living comes to Paris and BRAHIC holds its first edition in Rio de Janeiro.</p></li>
     </ol>
     <div class="wrap tl__nav">
       <button class="tl__btn" type="button" data-tl-prev aria-label="Earlier years"><svg class="chev chev--back" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1L2 8l6 7"/></svg></button>

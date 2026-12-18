@@ -49,7 +49,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <h1 class="hero__title" id="hero-title">Where hospitality <br>meets capital</h1>
       <p class="hero__lede">Future Hospitality Summit brings the investors, owners, operators and governments who shape hospitality into one room. Six summits on four continents this season.</p>
         <dl class="figs" aria-label="The FHS series in figures">
-          <div><dt>C-level<br>decision-makers</dt><dd><span data-fig="cl">3,000+</span></dd></div>
+          <div><dt>Hospitality<br>leaders</dt><dd><span data-fig="leaders">2,800+</span></dd></div>
           <div><dt>Investors</dt><dd><span data-fig="investors">496</span></dd></div>
           <div><dt>Assets under management</dt><dd><span data-fig="aum">USD&nbsp;14tn</span></dd></div>
           <div><dt>Signings on stage</dt><dd><span data-fig="signings">26</span></dd></div>
@@ -104,7 +104,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
             <time datetime="2027-02-23">23–24&nbsp;February&nbsp;2027</time>
             <span class="index__venue">Pullman Paris Montparnasse</span>
           </span>
-          <span class="index__note">Founding Edition. Where hospitality reimagines real estate.</span>
+          <span class="index__note">Where hospitality reimagines real estate.</span>
           <span class="index__go">Visit FHS&nbsp;Living <svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7"/></svg></span>
         </a>
         <div class="index__thumb"><picture><source srcset="/corporate/assets/img/season/paris-1.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-1.jpg" alt="Two speakers in a fireside conversation on the FHS Living session stage" loading="lazy" width="1400" height="933"></picture><picture><source srcset="/corporate/assets/img/season/paris-2.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-2.jpg" alt="A man and a woman in conversation at the FHS Living advisory board reception" loading="lazy" width="900" height="600"></picture><picture><source srcset="/corporate/assets/img/season/paris-3.webp" type="image/webp"><img src="/corporate/assets/img/season/paris-3.jpg" alt="An advisory board member speaks into a microphone during the FHS Living advisory board session" loading="lazy" width="900" height="600"></picture></div>
@@ -185,7 +185,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
 <section class="signed" aria-labelledby="signed-title">
   <div class="wrap signed__head">
     <h2 class="h2" id="signed-title">Signed <br>on stage</h2>
-    <p class="signed__sum" data-balance>In <span data-fig="year">2026</span> the FHS series brought together <strong><span data-fig="cl">3,000+</span></strong> C-level decision-makers, including <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. Delegates reported more than <strong><span data-fig="opportunities">USD&nbsp;3.4bn</span></strong> in business opportunities, and <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on stage. These are some of the latest.</p>
+    <p class="signed__sum" data-balance>In <span data-fig="year">2026</span> the FHS series brought together <strong><span data-fig="leaders">2,800+</span></strong> hospitality leaders, over a third of them C‑level or above. They included <strong><span data-fig="investors">496</span>&nbsp;investors</strong> representing over <strong><span data-fig="aum">USD&nbsp;14tn</span></strong> in assets under management. Delegates reported more than <strong><span data-fig="opportunities">USD&nbsp;3.4bn</span></strong> in business opportunities, and <strong><span data-fig="signings">26</span>&nbsp;signings and deals</strong> were announced on stage. These are some of the latest.</p>
   </div>
   <div class="wrap signed__body">
     <figure class="signed__photo" data-deal-photos aria-hidden="true">
@@ -356,7 +356,7 @@ const html = String.raw`<a class="skip" href="#main">Skip to content</a>
       <li class="tl__item"><span class="tl__year">2024</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">The Dubai summit becomes FHS World. FHS Saudi Arabia draws 1,300+ delegates.</p></li>
       <li class="tl__item"><span class="tl__year">2025</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">AHIF becomes FHS Africa. FHS World gathers nearly 1,600 leaders from more than 70 countries.</p></li>
       <li class="tl__item is-now"><span class="tl__year">2026</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS Egypt and FHS Living launch, and the Branded Residences Forum becomes FHS Living. The Bench signs a partnership with UN Tourism.</p></li>
-      <li class="tl__item is-now"><span class="tl__year">2027</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS World moves to Ras Al Khaimah. FHS Living opens its Founding Edition in Paris and BRAHIC its first edition in Rio de Janeiro.</p></li>
+      <li class="tl__item is-now"><span class="tl__year">2027</span><svg class="tl__tick" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L0 12L10 6Z"/></svg><p class="tl__text">FHS World moves to Ras Al Khaimah. FHS&nbsp;Living comes to Paris and BRAHIC holds its first edition in Rio de Janeiro.</p></li>
     </ol>
     <div class="wrap tl__nav">
       <button class="tl__btn" type="button" data-tl-prev aria-label="Earlier years"><svg class="chev chev--back" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1L2 8l6 7"/></svg></button>

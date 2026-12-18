@@ -70,23 +70,23 @@
  "stats_note": "Ahmed approved the advisory-board stat set 12 Oct 2026",
  "credentials": [
   {
-   "value": "3,000+",
-   "label": "C-level decision-makers across the 2025 FHS series"
+   "value": "2,800+",
+   "label": "hospitality leaders across the 2026 FHS series, over a third of them C‑level or above"
   },
   {
-   "value": "621",
+   "value": "496",
    "label": "investors in the room"
   },
   {
-   "value": "USD 11TN",
-   "label": "assets under management represented"
+   "value": "USD 14TN+",
+   "label": "in assets under management represented"
   },
   {
-   "value": "USD 3BN",
-   "label": "in business opportunities facilitated"
+   "value": "USD 3.4BN",
+   "label": "in business opportunities reported by delegates"
   }
  ],
- "credentials_source": "FHS Living launch press release, 10 June 2026",
+ "credentials_source": "2026 series (FHS Africa, Saudi Arabia, World, Egypt): post-event reports, investor attendance sheets (World: the final count of 22 Nov 2026) and JLL Economic Impact Summaries, read 18 Dec 2026. Same totals as the FHS homepage",
  "asset_classes": [
   {
    "name": "Branded Residences",

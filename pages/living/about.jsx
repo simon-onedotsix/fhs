@@ -45,7 +45,7 @@ export default function About({ f, editions, share }) {
 
 			<section className={c('section tint')} aria-labelledby="record-h">
 				<div className={c('wrap')}>
-					<div className={c('head')}><h2 className={c('ruled')} id="record-h">Three decades of hospitality investment forums.</h2><p>{f.heritage.text}. Across the 2025 Future Hospitality Summit series:</p></div>
+					<div className={c('head')}><h2 className={c('ruled')} id="record-h">Three decades of hospitality investment forums.</h2><p>{f.heritage.text}. Across the 2026 Future&nbsp;Hospitality&nbsp;Summit series:</p></div>
 					<ul className={c('facts')}>
 						{f.credentials.map(x => <li key={x.label}><b>{x.value}</b><span>{x.label}</span></li>)}
 					</ul>
