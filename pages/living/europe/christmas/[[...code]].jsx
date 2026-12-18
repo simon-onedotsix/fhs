@@ -9,12 +9,12 @@ import { loadShare } from '../../../../ui-living/lib/cms'
 // gift must feel exclusive); if HubSpot cannot be reached the page shows the gift without a name rather than a 404.
 // When the box is opened the page calls itself with ?opened=1, which stamps living_christmas_gift_opened on the contact
 // (a click is needed, so mail scanners that prefetch links do not count as opens). Personal: kept out of search engines.
-export default function Christmas({ name, code, share }) {
+export default function Christmas({ name, code, deadline, share }) {
 	return (
 		<LivingPage share={share} page="craft" path="/living/europe/christmas" title="FHS Living | A Christmas gift for you"
 			description="A Christmas gift from FHS Living, 23–24 February 2027 at Pullman Paris Montparnasse."
 			head={<meta name="robots" content="noindex, nofollow" />}>
-			<GiftExperience name={name} code={code} />
+			<GiftExperience name={name} code={code} deadline={deadline} />
 		</LivingPage>
 	)
 }
@@ -29,5 +29,5 @@ export async function getServerSideProps({ params, query, res }) {
 	const contact = await findGiftContact(code)
 	if (contact === false) return { notFound: true }  // a code nobody holds (a typo or an edited link)
 	if (contact && query.opened) await markGiftOpened(contact)
-	return { props: { share: await loadShare().catch(() => null), name: contact?.firstName || '', code: contact ? code : '' } }
+	return { props: { share: await loadShare().catch(() => null), name: contact?.firstName || '', code: contact ? code : '', deadline: contact?.deadline || '' } }
 }

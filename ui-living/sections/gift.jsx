@@ -143,7 +143,8 @@ function Display({ active, children }) {
 	return active ? <h1 id="gift-h" tabIndex={-1} className={g.display}>{children}</h1> : <p className={g.display}>{children}</p>
 }
 
-export function GiftExperience({ name = '', code = '' }) {
+// deadline: a shared code can carry its own (ISHC: by 31 December); everyone else registers before 25 December
+export function GiftExperience({ name = '', code = '', deadline = '' }) {
 	const router = useRouter()
 	const [stage, setStage] = useState('closed')  // closed -> opening (box animates) -> fading (greeting leaves) -> open (gift text)
 	const [again, setAgain] = useState(false)
@@ -202,7 +203,7 @@ export function GiftExperience({ name = '', code = '' }) {
 					<div className={`${g.layer} ${g.gift} ${gift ? g.lines : g.waiting}`} aria-hidden={!gift} role="status">
 						<p className={c('label')}>{name ? `${name}, your Christmas gift` : 'Your Christmas gift'}</p>
 						<Display active={gift}><span className={g.keep}>Two nights at the</span> <span className={g.keep}>Pullman, <span className={c('accent')}>on{N}us.</span></span></Display>
-						<p className={`${c('lede')} ${g.giftLede}`}>{`Register for your Delegate${N}Pass (€1,550${N}+${N}VAT) `}<strong className={g.deadline}>{`before 25${N}December`}</strong>{` and we will cover your nights of 22 and 23${N}February${N}2027. The offer is limited to 10${N}passes.`}</p>
+						<p className={`${c('lede')} ${g.giftLede}`}>{`Register for your Delegate${N}Pass (€1,550${N}+${N}VAT) `}<strong className={g.deadline}>{(deadline || 'before 25 December').replace(/(\d) /, `$1${N}`)}</strong>{` and we will cover your nights of 22 and 23${N}February${N}2027. The offer is limited to 10${N}passes.`}</p>
 						<div className={c('actions')}>
 							<a className={`${c('btn')} ${g.breathe}`} href={BOOK} tabIndex={gift ? 0 : -1}>Register now</a>
 							<Link href={R.programme} prefetch={false}><a className={`${c('btn btn--ghost')} ${g.alt}`} tabIndex={gift ? 0 : -1}>See the programme</a></Link>

@@ -48,15 +48,16 @@ async function hubspot(path, init = {}, token = process.env.HUBSPOT_ACCESS_TOKEN
 }
 
 // Shared codes: one link for a whole group, held here rather than on a HubSpot contact (Ahmed, 17 Dec 2026: no
-// placeholder contacts, and these links are not tracked). Code -> the name the page greets. Opens are not stamped.
+// placeholder contacts, and these links are not tracked). Code -> the name the page greets and, where it differs from
+// everyone else's "before 25 December", the registration deadline. Opens are not stamped.
 const SHARED = {
-	AQ7KK0P: 'ISHC',  // ISHC members, sent by Jonathan to the ISHC member list
+	AQ7KK0P: { name: 'ISHC', deadline: 'by 31 December' },  // ISHC members, sent by Jonathan; extended by Ahmed, 18 Dec 2026
 }
 
 // the contact holding this code; false when HubSpot answered and nobody holds it; null when HubSpot could not be asked
 export async function findGiftContact(code) {
 	if (!code) return false
-	if (SHARED[code]) return { id: '', firstName: SHARED[code], opened: '' }
+	if (SHARED[code]) return { id: '', firstName: SHARED[code].name, deadline: SHARED[code].deadline || '', opened: '' }
 	const ask = () => hubspot('/crm/v3/objects/contacts/search', {
 		method: 'POST',
 		body: JSON.stringify({
