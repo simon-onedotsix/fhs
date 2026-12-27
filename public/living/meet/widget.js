@@ -159,12 +159,13 @@ let liveTimer = null;
 function liveStatus(){
   clearInterval(liveTimer);
   const box = $("#livebox");
-  if (!S.webBusy){ box.innerHTML = S.web && !S.web.free ? `<span class="done">Live market search complete</span>` : "";      // free = our own database answered, no live search ran
+  if (!S.webBusy){ box.innerHTML = S.web && !S.web.free ? `<span class="done">${S.web.live === false ? "Search complete" : "Live market search complete"}</span>` : "";      // free = Claude did not answer; live === false = the database did, no search on the web ran
     if (S.web) setTimeout(() => { if (!S.webBusy) box.innerHTML = ""; }, 2600); return; }
   const geo = (S.parse?.geographies||[]).find(g => UI.lang[g]);
-  const lines = ["Searching the market live", geo ? `Searching in ${UI.lang[geo]} and English` : "Searching rankings and member lists",
+  const lines = UI.database ? ["Looking through the companies we follow", "Comparing their latest projects and deals", "Checking each company is the right type", "Taking a closer look", "Searching the web as well"]
+    : ["Searching the market live", geo ? `Searching in ${UI.lang[geo]} and English` : "Searching rankings and member lists",
                  "Reading trade press and deal news", "Checking each company is the right type", "Almost there"];
-  const at = [0, 3000, 8000, 14000, 21000];
+  const at = UI.database ? [0, 2500, 6000, 11000, 19000] : [0, 3000, 8000, 14000, 21000];
   box.innerHTML = `<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="status"></span>`;
   const st = box.querySelector(".status");
   const upd = () => { const el = Date.now() - S.webT0; let i = 0; at.forEach((t,k) => { if (el >= t) i = k; });
@@ -412,7 +413,7 @@ async function handleRequest(text){
     if (UI.roles){                 // the search waits until it knows who asks, what for and how big (25 Dec 2026; FHS Living 26 Dec): eight in ten visitors only press "Investors" or "Developers"
       await line("A few quick questions first, so I look for the right companies.", 450);
       await stepRole(); await stepAssets(); await stepIntent(); await stepDeal(); runWeb();
-      await line("I'm searching the market live. This takes about 20 seconds.", 300); return await finale();
+      await line(UI.database ? "I'm looking for the companies that fit you. This usually takes about 10 seconds." : "I'm searching the market live. This takes about 20 seconds.", 300); return await finale();
     }
     runWeb();
     await line("I'm searching the market live, which takes about 20 seconds. A few quick questions while that runs.", 450);
@@ -434,7 +435,7 @@ async function understood(){
 }
 async function runWeb(){
   const my = runId, gen = S.webGen = (S.webGen || 0) + 1; S.webBusy = true; S.webT0 = Date.now(); liveStatus();
-  try { const w = await api("/web", criteria()); if (my !== runId || gen !== S.webGen) return; S.web = w; S.costs.push([`Live search (${w._searches} searches)`, w._ms, w._cost]); readout(); }
+  try { const w = await api("/web", criteria()); if (my !== runId || gen !== S.webGen) return; S.web = w; S.costs.push([`${w.live === false ? "Database" : "Live"} search (${w._searches} searches)`, w._ms, w._cost]); readout(); }
   catch(e){ if (my !== runId || gen !== S.webGen) return; S.web = {companies:[], market_note:null, free:true}; }
   S.webBusy = false; liveStatus(); setCount();
 }
@@ -442,7 +443,7 @@ const targetGroup = () => (S.parse?.types||[]).map(t => TYPE_MIX[t]).find(Boolea
 async function tease(){       // value before the form: once the live search is back, show the three closest
   if (S.teased || (S.web?.companies || []).length < 3) return;
   S.teased = true;
-  await say(`<div class="reward"><p class="lead">The live search is back. Three of the closest so far:</p>
+  await say(`<div class="reward"><p class="lead">${UI.database ? "The search" : "The live search"} is back. Three of the closest so far:</p>
     <ul class="closest">${companies().slice(0, 3).map((c, i) => `<li style="animation-delay:${100 + i*80}ms"><b>${esc(c.name)}</b><span>${esc(c.conf ? "Confirmed" : c.country)}</span></li>`).join("")}</ul></div>`, 250);
 }
 
@@ -589,7 +590,7 @@ async function finale(){
   setStep(5);
   if (S.webBusy){
     const meanwhile = UI.roles ? inTheRoom() : ""; if (meanwhile) await say(meanwhile, 500);
-    await think(["Finishing the live market search", "Checking each company is the right type", "Putting your room together"],
+    await think([UI.database ? "Finishing the search" : "Finishing the live market search", "Checking each company is the right type", "Putting your room together"],
                 new Promise(r => { const iv = setInterval(() => { if (!S.webBusy){ clearInterval(iv); r(); } }, 300); }));
   }
   lightLayer(); setCount();
